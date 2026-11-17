@@ -4,6 +4,10 @@ sidebarTitle: "Filters & the map"
 description: "Filter the tables, and have the map show only what matches."
 ---
 
+Open a data table, then click **Filters** in its toolbar. The card stays open while you pan, select rows or open records. Use **Left of the map** or **In the tables** at its foot to choose where it sits. Full-screen tables keep it beside the rows.
+
+Close it with ×, Escape, or **Filters**. If another card covers it, **Filters** brings it back.
+
 ## Add a filter
 
 <Steps>
@@ -11,13 +15,13 @@ description: "Filter the tables, and have the map show only what matches."
     It's the first button above the table. Its number shows how many filters are on.
 
     <Frame>
-      <img src="/images/data-filters.webp" alt="The Filters popover on the Wells tab: the Saved line, a blank filter row, and quick filter pills with their counts" />
+      <img src="/images/live-data-filters.webp" alt="Filters beside the table: 1 sets which rows Table lists; 2 sets what Map shows. The image stops above the account’s private layer list." />
     </Frame>
   </Step>
   <Step title="Use a quick filter, or build your own">
-    **Quick** pills are one-click filters, with a count of how many rows each would match. For example, on Wells: *horizontal*, *vertical*, *producing*, *has W-10*, *has survey*.
+    **Quick filters** are checkboxes, with a count of how many rows each would match. For example, on Wells: *horizontal*, *vertical*, *producing*, *has W-10*, *has survey*.
 
-    For anything else, use the blank row at the top (once a filter is on, **+ Add filter** adds another). Choose a **Column**, then an operator (is, between, contains…) and a value. Common values appear as chips you can click. While you edit, the popover shows how many rows would match.
+    For anything else, use the blank row at the top (once a filter is on, **+ Add filter** adds another). Choose a **Column**, then an operator (is, between, contains…) and a value. Common values appear as chips you can click. While you edit, the card shows how many rows would match.
   </Step>
   <Step title="Edit or remove">
     Every filter stays in the list, where you can change it, or take it off with its **Remove**. **Clear all** removes them all.
@@ -28,14 +32,14 @@ The tab's filter box, at the top of the tables, counts as a filter too. It light
 
 ### Saved filters
 
-Save a set of filters to switch back to it later. The **Saved** line sits at the top of the Filters popover.
+Save a set of filters to switch back to it later. The **Saved filters** section sits at the top of the Filters card.
 
-- Build your filters, then click **+ Save as…**, name it, and press <kbd>Enter</kbd>.
+- Build your filters, then click **Save as…**, name it, and press <kbd>Enter</kbd>.
 - Click a saved filter to apply it. The one in effect is highlighted.
 - Change a filter you loaded, and it gets a dot: **Update “‹name›”** saves the change, **Save as new…** keeps both.
 - Each saved filter has **Rename** and **Delete** beside it. **Undo** brings back a deleted one.
 
-A saved filter belongs to one tab, and keeps that tab's filter box, filters and hidden-row pills. It doesn't keep **Scope** or the sort. Saved filters are yours: they follow your account to every project and device, and other people don't see them. You need to be signed in to save one.
+A saved filter belongs to one tab, and keeps that tab's filter box, filters and hidden-row pills. It doesn't keep the **Table lists** choice or the sort. Saved filters are yours: they follow your account to every project and device, and other people don't see them. You need to be signed in to save one.
 
 ### Rows that are hidden until you ask
 
@@ -63,10 +67,10 @@ With an Enterprise [project](/enterprise/projects) active, the project pill in t
 
 ## The map follows your filters
 
-**Filtered set**, beside **Filters**, sets where your filters and the tab's filter box apply. It's greyed out until one of them is on:
+At the top of **Filters**, **Table lists** chooses **In view** or **All**. **Map shows** chooses how the table's filters affect the map:
 
-- **Table + map**: the map shows only what matches. This stays on even after you close the tables.
-- **Table only**: the map is left alone.
+- **Only matches**: the map shows only what matches. This stays on even after you close the tables.
+- **Every well** (or **Every lease**, depending on the table): the table keeps its filters and the map shows every record again.
 
 What the map narrows to depends on the tab:
 
@@ -78,9 +82,9 @@ What the map narrows to depends on the tab:
 | **Fields** | Those fields' lease footprints. |
 | **Pads** | The matching detections on the **Satellite pads** layer. |
 | **Rigs** | The matching sites on the **Rig Watch** layer. |
-| **P-4**, **Frac** | Nothing: **Filtered set** stays on **Table only**. A transfer is an event, not a place; filter the Leases tab to put leases on the map. |
-| The Search tab | The search's matches, drawn in violet. **Only these on map** hides every other well, following the Search tab's own **Filters**. See [Search results](/maps/search-results#on-the-map). |
-| The Record tab | The record's wells or leases, while its band is on **Table + map** and the tables are open. A selected area's tab does the same on its Wells and Leases rows. See [The Record tab](/maps/data-panel#record-tab). |
+| **P-4**, **Frac** | Nothing: **Map shows** stays on **Everything** and is disabled. A transfer is an event, not a place; filter the Leases tab to put leases on the map. |
+| The Search tab | The search's matches, drawn in violet. **Show only these on map** hides every other well, following the Search tab's own **Filters**. See [Search results](/maps/search-results#on-the-map). |
+| The Record tab | The record's wells or leases, while its band is on **Only its wells** or **Only its leases** and the tables are open. A selected area's tab does the same on its Wells and Leases rows. See [The Record tab](/maps/data-panel#record-tab). |
 | **Compare** | Nothing changes. The map keeps following your own tab, and **Show on map** marks the compared records on top. |
 
 ### One tab shapes the map at a time
@@ -98,7 +102,7 @@ A badge at the bottom of the map tells you what's happening, with a count beside
 | **Map filtered** | The map is showing only what matches. Click **Edit filters** to change them. |
 | **Map filtered · off screen** | Everything that matches is outside your view. Click **Zoom to** to go there. |
 | **Map filtered · zoom in** | Too many rows match to filter the map at this zoom. |
-| **Filters not on the map** | You chose **Table only**. |
+| **Filters not on the map** | You chose **Every well**. |
 
 Filters on Operators and Fields show in the badge as leases. Filters on Pads and Rigs don't show in it.
 

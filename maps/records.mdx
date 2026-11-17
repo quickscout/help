@@ -11,7 +11,7 @@ Click a well, lease, operator or field, and its card opens: one panel with what 
 </Note>
 
 <Frame>
-  <img src="/images/well-card.webp" alt="The sample well’s card on the right of the map: its kind and status, its name, operator and field, the API with its Copy icon, county and district, the Highlight switch, the buttons Zoom to, Add plat, Watch, Compare, Edit and Report, then its Header block; the well marked in amber on the map with its name" />
+  <img src="/images/live-well-card.webp" alt="A well record card beside the map, with its operator, field and record actions." />
 </Frame>
 
 To find a record by name and open its card, follow [Find a record and open its card](/maps/search#find-a-record).
@@ -56,6 +56,14 @@ Every card is laid out the same way, from the top:
 - **The blocks.** The body of the card.
 - **The foot.** **Layout** and **Blocks**, which arrange the card (see [Row cards](/maps/row-cards#layouts)), and how recent its data is.
 
+### Expand production totals
+
+Expand **Totals** on a card to read crude and condensate separately, casinghead and gas-well gas, combined boe, gas/oil ratio and condensate yield. The view compares the last twelve months with the previous twelve and lists each year since 1993. Read the units alongside each figure; a combined boe total uses six mcf of gas per barrel.
+
+<Frame>
+  <img src="/images/live-totals.webp" alt="Expanded Totals: 1 restores the card after reading oil and gas components and annual figures." />
+</Frame>
+
 ## One card at a time
 
 One card shows at a time.
@@ -68,7 +76,7 @@ One card shows at a time.
 Opening a record from anywhere else starts afresh. Point at the arrows or the **×** to see their keys.
 
 <Frame>
-  <img src="/images/card-back-link.webp" alt="The lease card MABEE C NORTH, opened from the sample well’s card by the lease’s name: the link back to the well sits above the lease’s name" />
+  <img src="/images/live-card-back-link.webp" width="510" alt="The lease card MABEE C NORTH, opened from the sample well’s card by the lease’s name: the link back to the well sits above the lease’s name" />
 </Frame>
 
 ## While a record is read
@@ -122,7 +130,7 @@ The **Overview** layout has:
 | **Allocated totals** | This well's cumulative oil, gas and boe, and its latest rate. The note under it says how its share was worked out. |
 | **Wellbore** | The RRC drawing of the bore, from the W-2 and the survey. **Open in the wellbore builder** is at its foot. See [Wellbore Builder](/tools/wellbore-builder). |
 | **Formation tops** | The tops on this well: yours, your team's and the RRC's. **Edit tops**, or **Add a top**. See [Formation tops](/maps/formation-tops). |
-| **Perforations** | Every perforated interval, and the formation it's in. |
+| **Perforations** | Every perforated interval on the well's record. |
 | **Records** | Drill-stem tests, cores, tests, shows, completions, casing, log runs, analyses and notes on the well: yours, your team's and scout tickets'. See [Well records](/maps/depth-records). |
 | **Well logs** | The well's logs. See [Well logs on the map](/maps/well-logs). |
 | **Frac & stimulation** | Each treatment's proppant and water, its fluid system, service company and proppant type. |
@@ -178,7 +186,7 @@ The imagery begins in October 2014, so older wells have no site history.
 Click a production spike or a lease footprint on the map, the lease name in a well's popup, the lease's name on a well's card, a lease in a well card's **Leases** block, or a lease in search.
 
 <Frame>
-  <img src="/images/lease-card.webp" alt="The lease card for MABEE C NORTH on the right of the map: its operator, field, lease number with its Copy icon and county, then Zoom to, Watch, Deal draft and Compare, the Totals and Production blocks, and Layout and Blocks at its foot; the lease’s wells lit on the map" />
+  <img src="/images/live-lease-card.webp" alt="A lease card with 3D and Compare offsets marked. Compare offsets compares nearby leases in the same field." />
 </Frame>
 
 The operator's name under the title opens the operator's card, and the field's name opens the field's card. On the id line, the Copy icon beside the lease number copies the lease key, and the county opens the county's card. A lease in more than one county shows *+N* after the first; point at it to see the others.
@@ -188,6 +196,7 @@ The buttons:
 - **Zoom to** flies the map to the lease.
 - **Watch** adds the lease to your project's watchlist. **Deal draft** adds it to your deal draft. Both need a [paid plan](/get-started/plans), and **Watch** needs an active project too. When one can't be used it's greyed out; point at it to see why.
 - **Compare** puts the lease in the [compare tray](/maps/compare), and is pressed while it's there.
+- **Compare offsets** compares it with up to 11 nearby leases in the same field. See [Compare a lease with its offsets](/maps/compare#compare-a-lease-with-its-offsets).
 
 The lease card is made of blocks you can rearrange. Its **Overview** layout has:
 
@@ -196,12 +205,13 @@ The lease card is made of blocks you can rearrange. Its **Overview** layout has:
 - **Lease record**: field, county, type, footprint and the RRC's own figures. **Export**, at its foot, downloads the lease's production or its wells. See [Export one lease](/maps/exports#export-one-lease).
 - **Valuation & EUR**, with **Full valuation** for the full report: decline, cash flow and assumptions.
 - **Wells on lease**: every bore, with its status, test and share. Click one to open its card.
+- **Related leases**, below **Wells on lease**: other leases its wells have belonged to, what each produced, and the combined total.
 - **Filings & events** and **Operator history**. Click an operator in the history to open its card.
 - **Production forecast**.
 - **Mineral owners**: the county appraisal roll for the lease.
 - **Synopsis**, at the foot. See [Synopsis](#synopsis).
 
-**Blocks** adds more, such as **Well share**, **Wells rollup**, **Monthly volumes**, **Decline projections**, **Valuation snapshot** and **Related leases**. The other layouts are **Production**, **Acquisition** and **Land & title**. See [Row cards](/maps/row-cards#layouts).
+**Blocks** adds more, such as **Well share**, **Wells rollup**, **Monthly volumes**, **Decline projections**, **Valuation snapshot**. The other layouts are **Production**, **Acquisition** and **Land & title**. See [Row cards](/maps/row-cards#layouts).
 
 A lease that produced before 1993 also shows its **Historic production**. One that stopped producing before 1993 shows its **Archive record** and the **Bores on record** as well.
 
@@ -270,7 +280,7 @@ Its blocks:
 | **Totals** | The county's oil and gas since 1993, per day now and over the last 12 months, and the daily rate against a year ago. These are the RRC's own county figures. |
 | **Production** | The county's monthly oil and gas on the standard production chart. See [The Production block](/maps/row-cards#the-production-block). |
 | **Activity** | Permits, spuds, completions, first production, frac jobs and plugs, month by month for ten years. Each row sets the last 12 months against the 12 before; click one to chart it. |
-| **New wells** | The wells **Permitted** or **Completed** here in the last 12 months, newest first. Click one to open its card. |
+| **New wells** | The wells **Permitted** or **Completed** here in the last 12 months, newest first, with recent permits still awaiting approval. Point at a row to locate it on the map; open a well's card or use **Open table** for the full list. A pending filing may have only a filed point or survey abstract. |
 | **Operators** | Who produces here: each operator's boe/d, its share of the county, its change over 12 months, and its permits. Click one to open its card. |
 | **Fields** | Every RRC field in the county, over a pie of each one's share. **Daily** ranks them by what they make here per day, **Cumulative** by what they've made here in their life, and **Newest found** by their discovery, newest first. A field that reaches other counties has its life here estimated, marked ≈. Click a field, or its slice, to open its card. |
 | **P-4 transfers** | The P-4 filings that moved leases here: leases moved by year, then the **Filings**, **Buyers** or **Sellers**. Click a filing to open it, or a buyer or seller to open the operator. |
@@ -333,3 +343,7 @@ The land record drawer has **Zoom to abstract** and **Copy description**, then:
 <Note>
   Mineral owners come from the county appraisal rolls, which list interests on producing leases only. Unleased or non-producing minerals aren't on them. Survey lines are an approximation, **not a title opinion**.
 </Note>
+
+## See the wells in 3D
+
+On a supported computer with a paid Maps plan, **3D** opens beneath the area in view; on a lease card it opens that lease’s wells. See [3D subsurface](/maps/subsurface-3d) for views, path evidence and controls.

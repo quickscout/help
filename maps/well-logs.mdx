@@ -25,15 +25,17 @@ Each well with a log gets a capsule around its dot. The well's own dot and symbo
 | Solid blue capsule | *Your LAS* | A digital log you or your organization uploaded. |
 | Dashed blue capsule | *Your scan* | A scanned log you or your organization uploaded. |
 
-Once the layer is on, **Options** beside its name opens three switches:
+Once the layer is on, **Options** beside its name opens source switches and log-type choices:
 
 - **Regulatory catalogues**: the public catalogues' logs.
 - **Mine & my org**: logs you or your organization uploaded.
 - **LAS logs only**: hides the scans, leaving the digital logs.
 
 <Frame>
-  <img src="/images/maps-logs-layer.webp" alt="The Layers card with Logs on and its options open: Regulatory catalogues, Mine & my org and LAS logs only, and the key to the four capsules, over a map where olive capsules frame the wells with a log on record" />
+  <img src="/images/live-logs-options.webp" width="760" alt="Logs options: choose the source and log types, including gamma ray, resistivity, density, sonic and mud logs." />
 </Frame>
+
+Under **Log type**, choose resistivity, density, sonic, gamma ray, mud log or another listed type. A well appears if it has any selected type; no types selected means every type. Counts describe wells in view. **Clear** returns to every type.
 
 ## Open a well's log
 
@@ -44,7 +46,7 @@ Once the layer is on, **Options** beside its name opens three switches:
     Click **Layers**, then **Logs** in the **WELLS** group. Capsules appear around the wells that have a log.
 
     <Frame>
-      <img src="/images/open-a-log-1.webp" alt="Step 1: the Layers card open on the right of the map, with Logs switched on in the Wells group" />
+      <img src="/images/live-open-a-log-1.webp" alt="Step 1: the Layers card open on the right of the map, with Logs switched on in the Wells group" />
     </Frame>
   </Step>
   <Step title="Open the well's popup and choose Logs">
@@ -53,21 +55,21 @@ Once the layer is on, **Options** beside its name opens three switches:
     At the bottom of the popup, click **More**, then **Logs**.
 
     <Frame>
-      <img src="/images/open-a-log-2.webp" alt="Step 2: the popup of GWENDOLYN #2310D, a well with a digital log, its footer's More open on Logs, Documents, Land & owners and RRC GIS" />
+      <img src="/images/live-open-a-log-2.webp" width="518" alt="Step 2: the popup of GWENDOLYN #2310D, a well with a digital log, its footer's More open on Logs, Documents, Land &amp; owners and RRC GIS" />
     </Frame>
   </Step>
   <Step title="Read the log in the Log tab">
     The data tables open beside the map on a tab named **Log**, showing the well's best log. The band at the top names the well. Below it is the log itself: its curves for a LAS, or its scanned sections for a scan.
 
     <Frame>
-      <img src="/images/open-a-log-3.webp" alt="Step 3: GWENDOLYN #2310D's log in the Log tab beside the map: the band with the well's name, API, LAS, regulatory and the logged depths, and the curve tracks below it" />
+      <img src="/images/live-open-a-log-3.webp" alt="Step 3: GWENDOLYN #2310D's log in the Log tab beside the map: the band with the well's name, API, LAS, regulatory and the logged depths, and the curve tracks below it" />
     </Frame>
   </Step>
   <Step title="Drag down the strip to choose an interval">
     Press on the strip at the top of the interval you want and drag down to its base. The box over the strip gives its **TOP**, **BASE** and **THICK**, and **IN THE INTERVAL**, under the strip, gives each curve's range and average there.
 
     <Frame>
-      <img src="/images/open-a-log-4.webp" alt="Step 4: an interval chosen on the strip, 4,280 to 4,420 ft, its Top, Base and Thick over the strip and In the interval listing each curve below it" />
+      <img src="/images/live-open-a-log-4.webp" width="811" alt="Step 4: an interval chosen on the strip, 4,280 to 4,420 ft, its Top, Base and Thick over the strip and In the interval listing each curve below it" />
     </Frame>
   </Step>
 </Steps>
@@ -179,7 +181,7 @@ While a tool is on, the **Tool** button names it. Choose it again, or press its 
 The tops you pick here are the well's tops, not just this log's. They show on the well's card, on the [Formation tops](/maps/formation-tops) layer and in the [cross-section](/maps/cross-section), and your organization sees them. Drag one of your own tops to move it, or click it to change or delete it.
 
 <Frame>
-  <img src="/images/maps-logs-tool-menu.webp" alt="The Log tab's Tool menu open over the band: Pick interval (I), Pick tops (T), Add top (A) and Add interval" />
+  <img src="/images/live-log-tools.webp" width="811" alt="The Log tab's Tool menu open over the band: Pick interval (I), Pick tops (T), Add top (A) and Add interval" />
 </Frame>
 
 ### The View menu
@@ -203,21 +205,20 @@ With a [paid plan](/get-started/plans), the space beside the strip is a chat abo
 
 Without a paid plan, the space says *Asking about a log needs a paid plan. The curves and the sections read as they are.*
 
-{/* catalogue: the section below covers the regulatory catalogues' digital logs, which may still be preview-only in production. Confirm they open there before publishing; if not, gate this section. */}
-
 ## Regulatory logs in the viewer
 
 With a [paid plan](/get-started/plans), the regulatory catalogues' digital (LAS) logs open in the **Log** tab, the same as your own. Without one, the tab says *The regulatory log catalogues need a paid plan.*
 
 Under the strip of a well with one of these logs, **PETROPHYSICS** works out each zone the log covers. It starts folded; click its heading to open it.
 
-- Each zone gives its depths and four figures: **φe** (effective porosity), **Sw** (water saturation), **Vsh** (shale volume) and **net pay**.
+- Each zone gives its depths and the available figures: **φe** (effective porosity), **Sw** (water saturation), **Vsh** (shale volume) and **net pay**.
+- If a figure cannot be supported, read the reason in its place, such as *cased hole* or *along the lateral*. A dash also means no figure is available, not zero. A lateral's along-hole feet are not vertical net-pay thickness.
 - *Rw low* beside a zone means the formation-water resistivity behind its water saturation is a low-confidence estimate.
-- Click a zone to move the interval to it.
+- Click a zone to move the interval to it. A row marked *another log* opens the log those figures came from, at that zone.
 - A last line names any bypassed pay, pay the well's perforations may have missed, such as *Bypassed pay: 7,412–7,440 ft · 28 ft · φe 12% · Sw 38%.*
 
 <Frame>
-  <img src="/images/maps-logs-petrophysics.webp" alt="Petrophysics unfolded under GWENDOLYN #2310D's log: each zone's depths with its effective porosity, water saturation, shale volume and net pay" />
+  <img src="/images/live-log-petrophysics.webp" width="811" alt="Petrophysics unfolded under GWENDOLYN #2310D's log: five zones with depths, available shale-volume figures, and dashes where figures are unavailable" />
 </Frame>
 
 ## Troubleshooting

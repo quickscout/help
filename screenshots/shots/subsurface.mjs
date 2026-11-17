@@ -42,7 +42,7 @@ async function logsOn(page, { gear = false, card = false } = {}) {
     await page.waitForTimeout(800);
     const settings = page.getByRole('button', { name: 'Logs options', exact: true });
     await settings.click();
-    const mine = page.getByText('Mine & my org', { exact: true }).locator('xpath=..').getByRole('switch');
+    const mine = page.getByRole('switch', { name: 'Mine & my org', exact: true });
     await mine.waitFor({ state: 'attached', timeout: 15_000 });
     if (await mine.isChecked()) await mine.uncheck({ force: true });
     await page.waitForTimeout(800);
@@ -305,7 +305,7 @@ export default [
                     await noOwnWells(page, clip);
                     return clip;
                 },
-                annotate: [{ at: `.qs-wp ${H.popupLogs}`, n: 2, side: 'bottom' }],
+                annotate: [{ at: `.qs-wp ${H.popupLogs}`, n: 2, side: 'right' }],
             },
             {
                 name: 'open-a-log-3',
@@ -421,7 +421,7 @@ export default [
     },
     {
         name: 'maps-logs-petrophysics',
-        alt: "Petrophysics unfolded under GWENDOLYN #2310D's log: each zone's depths with its effective porosity, water saturation, shale volume and net pay",
+        alt: "Petrophysics unfolded under GWENDOLYN #2310D's log: five zones with depths, available shale-volume figures, and dashes where figures are unavailable",
         auth: true,
         path: `/maps?${GWEN_VIEW}`,
         run: async (page) => {

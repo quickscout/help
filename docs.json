@@ -61,6 +61,7 @@
       {
         "group": "Subsurface",
         "pages": [
+          "maps/subsurface-3d",
           "maps/well-logs",
           "maps/cross-section",
           "maps/formation-tops",

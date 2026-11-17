@@ -8,7 +8,10 @@
     "shots:login": "node screenshots/login.mjs",
     "shots": "node screenshots/shots.mjs",
     "validate": "mint validate",
-    "labels": "node scripts/check-labels.mjs"
+    "labels": "node scripts/check-labels.mjs",
+    "shots:test": "node --test screenshots/lib.test.mjs",
+    "shots:check": "node screenshots/check-captures.mjs",
+    "preview:check": "node screenshots/preview-check.mjs"
   },
   "devDependencies": {
     "mint": "^4.0.0",

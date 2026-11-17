@@ -149,10 +149,10 @@ In the report's **Wells** section, **Download all *N* wells (CSV)** has every we
 
 <Steps>
   <Step title="Open the data tables and pick a tab">
-    Click the **Tables** handle on the map's right edge, then **Wells**, **Leases**, **Operators**, **Fields** or another tab. **Frac**, **Pads** and **Rigs** aren't shown at first: add them with **Add tab** at the end of the tab row. See [Data tables](/maps/data-panel).
+    Click the **Tables** handle on the map's right edge, then **Wells**, **Leases**, **Operators**, **Fields** or another tab. **Frac**, **Pads** and **Rigs** aren't shown at first: open them under **More** in the tab row. See [Data tables](/maps/data-panel).
   </Step>
   <Step title="Narrow the rows to what you want">
-    Use [Filters](/maps/filters), the tab's filter box, and **Scope**. **In view** lists only what's on the map. **All** lists everything your filters match, on the map or off it.
+    Use [Filters](/maps/filters), the tab's filter box, and **Table lists**. **In view** lists only what's on the map. **All** lists everything your filters match, on the map or off it.
 
     The footer tells you how many rows you have, for example *1–39 of 578 leases*. That's what an export will carry.
   </Step>
@@ -160,10 +160,10 @@ In the report's **Wells** section, **Download all *N* wells (CSV)** has every we
     With rows ticked, every export carries only those rows.
   </Step>
   <Step title="Click Export and pick a format">
-    **Export** is at the top right of the tables, beside **Full screen**. On a narrow panel it moves to a second line, under the tabs. Each option says what it will export: *578 leases × 19 columns — this view, built here*, or *3 selected* when rows are ticked.
+    **Export** is in the table's toolbar, beside **View**. Each option says what it will export: *578 leases × 19 columns — this view, built here*, or *3 selected* when rows are ticked.
 
     <Frame>
-      <img src="/images/data-export-leases.webp" alt="The Export menu on the Leases tab: the production window, then Table CSV, Production CSV and DRI" />
+      <img src="/images/live-export-leases.webp" width="821" alt="The Export menu on the Leases tab: the production window, then Table CSV, Production CSV and DRI" />
     </Frame>
   </Step>
   <Step title="Watch the footer">
@@ -172,7 +172,7 @@ In the report's **Wells** section, **Download all *N* wells (CSV)** has every we
 </Steps>
 
 <Tip>
-  **Table CSV** carries the columns you have showing, in the order they're in, sorted the way the table is. Missing a column? Add it under **Columns**, or pick one of its **Views**, then export again.
+  **Table CSV** carries the columns you have showing, in the order they're in, sorted the way the table is. Missing a column? Add it under **View**, or pick one of its **Views**, then export again.
 </Tip>
 
 Whichever format you pick, the file matches what the table lists. If a filter can't be passed along to an industry format (a search, for example), QuickScout sends the exact list of wells instead, and says so. You never get more than the table showed.
@@ -180,7 +180,7 @@ Whichever format you pick, the file matches what the table lists. If a filter ca
 ### Wells tab
 
 <Frame>
-  <img src="/images/data-export.webp" alt="The Export menu on the Wells tab, listing Table CSV, GeoGraphix ASCII4, OpenWorks OWX and DRI" />
+  <img src="/images/live-export-wells.webp" width="821" alt="The Export menu on the Wells tab, listing Table CSV, GeoGraphix ASCII4, OpenWorks OWX and DRI" />
 </Frame>
 
 | Format | What you get |
@@ -217,10 +217,10 @@ These tabs export **Table CSV — the rows on screen**. On P-4, **Rows** chooses
 
 ### Shortcuts for ticked rows
 
-Tick rows and a bar opens under the rows, just above the table's footer. It has the exports you'll use most, and copies the rows' IDs:
+Tick rows and a bar opens under the rows, just above the table's footer. **Export CSV** stays visible. Open **More actions** for the other exports and actions when the bar is too narrow to show them all.
 
 <Frame>
-  <img src="/images/data-selection.webp" alt="Three leases ticked, and the bar under the rows: Export CSV, Export production, Compare production, Add to compare and Copy lease keys, with the Enterprise actions greyed out" />
+  <img src="/images/live-export-selection.webp" width="821" alt="Three leases selected: 1 exports their CSV; More actions holds the remaining selection actions." />
 </Frame>
 
 | Tab | Export | Copy |
@@ -252,7 +252,7 @@ The **Selected area** card and every county's card have **Export**. It writes wh
     **Export** is among the buttons under the card's name. The Export card opens under it, with each kind of data on a row of its own and how many there are, such as *970 wells* or *450 leases*.
 
     <Frame>
-      <img src="/images/selection-export.webp" alt="The Export card open under the Selected area card’s Export button: Wells, Monthly production, Land grid, Leases and Outline, each with its count and its format buttons, and the foot with how many files and Download" />
+      <img src="/images/live-area-export.webp" alt="The selected area Export card: 1 opens the report; the rows below offer data and map files." />
     </Frame>
   </Step>
   <Step title="Pick the formats on each row">
@@ -331,11 +331,11 @@ To open a county's card, click the place control (📍) at the top centre of the
 Open the operator's, the field's or the county's card and click **Show wells**. Every one of its wells opens in a tab of its own, the [Record tab](/maps/data-panel#record-tab). Click **Export**, at the top right of the tables, for the same formats as the [Wells tab](#wells-tab).
 
 <Frame>
-  <img src="/images/record-tab-export.webp" alt="Diamondback E&P’s wells on the Record tab after Show wells on its card, with the Export menu open: Table CSV, GeoGraphix ASCII4, OpenWorks OWX and DRI" />
+  <img src="/images/live-record-export.webp" alt="Export from an operator’s Record tab: the same formats as Wells, for this record’s rows." />
 </Frame>
 
 - **Show leases** opens the record's leases instead, with the [Leases tab](#leases-tab) formats, including **Production CSV — a row per lease-month** and **DRI v2.4 production (.dri)**. **Rows** switches between the two.
-- The tab starts on the whole record. If you set **Scope** to **In view**, the export carries only what's in view.
+- The tab starts on the whole record. If you set **Table lists** to **In view**, the export carries only what's in view.
 - Your own Wells and Leases tabs and their filters stay as they are, and the card stays open.
 
 Searching for an operator, field or lease number opens the same tab with its wells. See [Search by number](/maps/search#search-by-number).
@@ -397,12 +397,12 @@ CSV files are made to open cleanly in Excel, a database or a GIS:
     On a **Selected area** card or a county's card, **Export** is among the buttons under its name. See [Export an area or a county](#export-an-area-or-a-county).
   </Accordion>
   <Accordion title="I can't find the Frac, Pads or Rigs tab">
-    They aren't shown at first. Click **Add tab** at the end of the tab row and pick one.
+    They aren't shown at first. Click **More** in the tab row and pick one.
   </Accordion>
   <Accordion title="An option is greyed out">
     The line under the option says why:
 
-    - ***Nothing to export***, or every option greyed: the table has no rows. Loosen your filters, or switch **Scope** to **All**.
+    - ***Nothing to export***, or every option greyed: the table has no rows. Loosen your filters, or switch **Table lists** to **All**.
     - ***The production window runs backwards***: the **From** month is after the **To** month.
     - ***Reading the lease's wells…***: wait a moment. A big lease takes a few seconds.
     - ***No wells on record for this lease***: there's nothing to put in a wells file. The production exports still work.
@@ -410,7 +410,7 @@ CSV files are made to open cleanly in Excel, a database or a GIS:
   </Accordion>
   <Accordion title="The file has fewer wells than I expected">
     - Historic wells are left out of OWX and DRI files, and out of a lease's ASCII4 file.
-    - Check **Scope**. **In view** exports only what's on the map; **All** exports everything your filters match.
+    - Check **Table lists**. **In view** exports only what's on the map; **All** exports everything your filters match.
     - Check whether rows are ticked. With rows ticked, exports carry only those rows. **Clear** unticks them.
     - In an area's or a county's ASCII4 and OWX files, wells from old maps are left out, because they have no API number. They're in its shapefile and CSV.
     - A well the server couldn't write, even on its own, is left out and named: in the table's footer, or on the Export card and in the zip's `README.txt`.
@@ -421,7 +421,7 @@ CSV files are made to open cleanly in Excel, a database or a GIS:
     If it says the files are past the 4 GB a single zip can hold, drop a format or two (OWX and the CSVs are the largest) and download again.
   </Accordion>
   <Accordion title="A column is missing from my CSV">
-    **Table CSV** exports the columns you have showing. Open **Columns**, tick what you need (or pick one of the **Views**), and export again.
+    **Table CSV** exports the columns you have showing. Open **View**, tick what you need (or pick one of the **Views**), and export again.
   </Accordion>
   <Accordion title="It says no production is reported">
     The lease reported nothing in the window you chose. Widen the **Production window**, or choose **All history**.
@@ -463,3 +463,7 @@ In the [Enterprise workspace](/enterprise/overview):
 | Files you've uploaded | **Files**: the download icon on a document |
 | A dataset | **Datasets** → **Local datasets**: **Export as CSV**, **Export as JSON** or **Export as Parquet** |
 */}
+
+## Print a selected area report
+
+On the Selected area card, choose **Export** → **Open report**. Review its sheets and choose **Print or save as PDF**. The report includes the area’s map, figures and charts, with optional lease and well appendices. See [Print an area report](/maps/selection#print-an-area-report).

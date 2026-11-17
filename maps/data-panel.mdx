@@ -11,11 +11,11 @@ The data tables sit beside the map. You need to be signed in to use them.
 - The **×** (**Close the tables**) closes them.
 
 <Frame>
-  <img src="/images/data-panel.webp" alt="The Wells table open beside the map, listing the wells in view by cumulative oil" />
+  <img src="/images/live-data-panel.webp" alt="Data tables: 1 opens more tables; 2 opens the current table’s Filters." />
 </Frame>
 
 <Tip>
-  Every button keeps its words at any width. When the tables are narrow, the toolbar wraps onto more lines, and the tabs fold into one button named after the tab you're on. Click it for every tab with its count, and for **Add or arrange tabs**.
+  The tab you are reading stays visible. **More** lists tables that do not fit in the bar and tables you have not added to it. **Customize tabs** chooses and arranges your usual tabs. The toolbar keeps its action labels as the panel narrows.
 </Tip>
 
 ## Tabs
@@ -26,34 +26,30 @@ The data tables sit beside the map. You need to be signed in to use them.
 | **Leases** | One row per lease (district + lease number). For gas, one row is one well. |
 | **Operators** | One row per operator, totalled over its leases in view. See [Operators & Fields](/maps/operators-fields#operators). |
 | **Fields** | One row per RRC field, with its lifetime totals and how much the map can place. See [Operators & Fields](/maps/operators-fields#fields). |
-| **P-4** | Operator transfers. Switch **Rows** to see one row per **Transfers** or per **Filings**. |
+| **P-4** | Operator transfers. Choose **Transfers** or **Filings** under **View**. |
 | **Frac** | One row per FracFocus treatment. |
 | **Pads** | New ground detected from satellite imagery. |
 | **Rigs** | Sites watched by radar for rigs and frac spreads. |
 | **My wells** | The wells you and your team have corrected or added in [My Wells](/maps/my-wells). Open it from **Open the grid →** under *My wells* in My Data, **Open the grid** on the **Layers** card, or **My wells table** in the well editor. |
-| Search | What your search found, on a tab named after your words, such as *“pioneer”*. See [Search results](/maps/search-results). |
+| Search | What your search found, on the **Search** tab. See [Search results](/maps/search-results). |
 | Record | One record's wells, leases or P-4 transfers, or everything inside an area you selected, on a tab named after it. See [The Record tab](#record-tab). |
 | **Compare** | The records in your compare tray, side by side. See [Compare](/maps/compare). |
 | **Log** | One well log opened from the map. See [Well logs on the map](/maps/well-logs). |
 | **Deals** | Your deals, part of the Enterprise workspace (called Prospect in some places). It comes with a [paid plan](/get-started/plans). |
 
-Every tab except Pads and Rigs shows its statewide row count; **My wells** and **Deals** count yours. A dot on a tab means it has filters on.
+A dot on a tab means it has filters on. Read the number of matching rows in the footer.
 
 Four tabs come and go: the Search tab, the Record tab, **Compare** and **Log**. Each sits after your own tabs, with its own symbol, only while it has something to show: a search is on, a record is open, the compare tray holds something, or a log is open. They never change your own tabs or their filters. They're never saved either, so they're gone on your next visit. (The records in your compare tray are kept; see [Compare](/maps/compare).)
 
 ### Choose your tabs
 
-**Wells**, **Leases**, **Operators**, **Fields**, **P-4** and **Deals** are shown at first. To add **Frac**, **Pads** or **Rigs**, click **Add tab** at the end of the tab row (its number counts the tabs you can add) and pick one under **Add a tab**. **My wells** isn't in that list; it joins the row when you open it from My Data, the Layers card or the well editor.
+Use **More** to open another table. In the same picker, **Customize tabs** lets you choose the tables kept in the bar and reorder them with the move controls or by dragging. At least one table stays in the bar. These choices are remembered for your account and project.
 
-The same popover arranges your tabs. Under **Your tabs, in order**, **Move up** and **Move down** move a tab, and **Remove** takes it off the row. You can also drag a tab by its grip, or press <kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd>. The last tab can't be removed. Your tabs are remembered for your account and project.
-
-Running a search opens the panel on the Search tab. See [Search results](/maps/search-results).
-
-Each tab keeps its place when you switch away and come back: its scroll position and ticked rows, as long as its rows haven't changed. Its search, filters and sort are kept too.
-
-<span id="record-tab" />
+**My wells** joins the tables when opened from My Data, the Layers card or the well editor. Search, Record, Compare and Log are temporary tabs for your current work.
 
 ## The Record tab
+
+<span id="record-tab" />
 
 Some buttons list one record's rows in a tab of their own, the Record tab, named after that record:
 
@@ -66,50 +62,40 @@ Some buttons list one record's rows in a tab of their own, the Record tab, named
 
 The card you came from stays open, and your own tabs and their filters are left exactly as they were.
 
-An area you [select on the map](/maps/selection) gets the same tab. **Table**, on its **Selected area** card, opens the **Selected area** tab with everything inside the area. The card's lists open it too: a row of its **Wells by status**, for example, lists just those wells. **Rows** there switches between the area's **Wells**, **Leases**, **Operators**, **Fields**, **Frac jobs** and **Transfers**. See [Its rows in the data tables](/maps/selection#its-rows-in-the-data-tables).
+An area you [select on the map](/maps/selection) gets the same tab. **Table**, on its **Selected area** card, opens the **Selected area** tab with everything inside the area. The card's lists open it too: a row of its **Wells by status**, for example, lists just those wells. Under **View**, **Rows** switches between the area's **Wells**, **Leases**, **Operators**, **Fields**, **Frac jobs** and **Transfers**. See [Its rows in the data tables](/maps/selection#its-rows-in-the-data-tables).
 
 <Frame>
-  <img src="/images/record-tab.webp" alt="A field’s Record tab after Show wells on its card: the band with Field, BENEDUM (SPRABERRY) and its RRC number, the note that your own tabs are untouched, On the map with Table + map, and Close, over the field’s wells" />
+  <img src="/images/live-record-tab.webp" alt="An operator’s Record tab: its wells, with Table lists and Map shows controls that belong to this record." />
 </Frame>
 
 The band at the top of the tab says:
 
 - What the record is (*Field*, *Operator*, *Lease*, *County*, *P-4 filing*), its name, and its number, such as *RRC 23366500*. For a selected area, its size stands in place of a name.
-- *All of its wells. Your own tabs and their filters are untouched.* The tab always opens on the whole record, with **Scope** on **All**. If you set **Scope** to **In view**, the note reads *Only its wells in view — not the whole field.*, and **Show all of them** puts the rest back.
-- **On the map**, on the Wells and Leases rows: **Table + map** (the start) shows only the record's wells or leases on the map while you're on the tab with the tables open. Close the tables and the map goes back to your own tab's filters; open them again and the Record tab takes the map back. **Table only** leaves the map as your own tabs have it.
+- *All of its wells. Your own tabs and their filters are untouched.* The tab always opens on the whole record, with **Table lists** on **All**. If you set **Table lists** to **In view**, the note reads *Only its wells in view — not the whole field.*, and **Show all of them** puts the rest back.
+- **Map shows**, on the Wells and Leases rows: **Only its wells** or **Only its leases** (the starting choice) shows just those records while the tables are open. Close the tables and your own tab's filters take over; open them and the Record tab takes the map back. **Every well** or **Every lease** leaves the map as your own tabs have it.
 - **Close** ends the tab. Your own tab comes back as you left it, and so does the map.
 
-**Rows** switches between the record's **Wells** and **Leases**; a P-4 filing lists its **Transfers**. Filter, sort, select and [export](/maps/exports#export-from-the-data-tables) them as on any other tab. Those filters belong to the Record tab and go when you close it.
+Under **View**, **Rows** switches between the record's **Wells** and **Leases**; a P-4 filing lists its **Transfers**. Filter, sort, select and [export](/maps/exports#export-from-the-data-tables) them as on any other tab. Those filters belong to the Record tab and go when you close it.
 
 One record at a time: opening another record's rows replaces the one on the tab. Running a search takes the screen, but the Record tab stays on the tab row, one click away.
 
 ## The top row
 
+The top row holds table tabs, **More**, **Full screen** / **Show map**, and **Close the tables**. The toolbar below belongs to the table you are reading.
+
 <Frame>
-  <img src="/images/data-toolbar.webp" alt="The tables filling the window: tabs with their counts and symbols, the filter box, and the toolbar with its labels" />
+  <img src="/images/live-data-toolbar.webp" width="820" alt="The table toolbar keeps Filters, Sort, View and Export together; 1 opens View settings." />
 </Frame>
-
-Beside the tabs:
-
-- A filter box for the tab you're on. For example, Wells reads *Filter by API, well, operator, lease, field…* and looks in those columns. Type at least two characters. Several words must all match; put a phrase in quotes to keep it together. What you type counts as a filter. The Search tab has none: its results have their own **Filters**.
-- **Export** downloads what the table is listing, as CSV, or as GeoGraphix, OpenWorks and DRI files. See [Export data](/maps/exports#export-from-the-data-tables).
-- **Full screen** and **×**.
-
-On a narrow panel, the filter box, **Export** and **Full screen** move to a line of their own under the tabs.
 
 ## The toolbar
 
-From left to right:
+- The filter box searches the table's columns. Several words must all match; quotation marks keep a phrase together. The Search tab has its own controls instead.
+- **Filters** opens the persistent card. It holds column filters and quick choices, plus **Table lists** (**In view** / **All**) where available. See [Filters & the map](/maps/filters).
+- **Sort** orders the rows by a column, or by distance where available.
+- **View** holds row type, analysis, column choices and row height. Choose a ready-made view or select individual columns; use **Charts and analysis** there for charts and type curves.
+- **Export** downloads the rows you are reading. See [Export data](/maps/exports#export-from-the-data-tables).
 
-- **Filters**: narrow the rows. Its number counts the filters that are on. See [Filters & the map](/maps/filters).
-- **Filtered set**: whether the filters apply to **Table + map** or **Table only**. It's always there, greyed out until a filter or a search is on. See [The map follows your filters](/maps/filters#the-map-follows-your-filters).
-- **Scope**: **In view** shows only rows inside the map's visible area. **All** shows every row the filters match, not just the ones in view, and dims the rows that are off the map. Wells and the Record tab start on All; the other tabs start on In view.
-- **Sort**: order rows by any column on screen, **Ascending** or **Descending**, or choose **None**. Wells, Fields, Frac, Pads and Rigs can also sort by **Nearest the map center**. The button reads your choice, such as *Sort: Cum oil ↓*.
-- **Rows**: on P-4, **Transfers** or **Filings**; on a Record tab, **Wells** or **Leases**. A selected area's tab has six kinds of row, so **Rows** is a menu there. Scope stays the same when you switch.
-- **Columns**, at the right, with how many columns are showing, such as *33/62*: pick one of the **Views** (ready-made column sets, like *Screening*, or *Production* on Leases), or tick columns yourself. Each column shows how filled-in it is. **Row height** switches between **Compact** and **Roomy**.
-- **Analyze**, at the far right: charts, type curves and more over these rows. See [Analyze](/maps/charts).
-
-On P-4, a **Transfer window** band above the rows narrows transfers by date: **All**, **Since 2021**, **2011–2020**, **1993–2010** or **Pre-1993**.
+On P-4, choose Transfers or Filings under **View**. Its transfer window narrows dates, and **Counties** identifies where transfers occurred; use the county filter for an exact county match.
 
 ### Column headers
 
@@ -146,14 +132,14 @@ Hover a row and the map marks it in amber with a pulsing pin: a well's path, a l
 When that spot is out of sight, off the screen or under the tables or a card, a chip at the edge of the map points to it, with the row's name and how far away it is. Click the chip to move the map there. While a card is open, its row keeps its chip, so you can always find the record you're reading.
 
 <Frame>
-  <img src="/images/table-hover-chip.webp" alt="The pointer on SACROC UNIT in the Leases table, with Scope on All, and the chip at the edge of the map pointing to the lease: an arrow, its name and how far away it is" />
+  <img src="/images/live-table-hover.webp" alt="A lease row points to its location on the map; the table and map keep the same selection." />
 </Frame>
 
 ## Select rows
 
 Tick the checkboxes to select rows. <kbd>Shift</kbd>-click selects a run of rows. The checkbox in the header selects every row in the view (**Select all *N* wells in this view**).
 
-A bar opens under the rows, just above the footer, so ticking a row never moves the table. What it offers depends on the tab:
+A bar opens under the rows, just above the footer, so ticking a row never moves the table. When space is short, **More actions** holds the actions beside **Export CSV**. What it offers depends on the tab:
 
 | Tab | Actions |
 |---|---|

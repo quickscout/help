@@ -1,6 +1,105 @@
-# Help coverage audit — 2026-10-15, brought forward 2026-10-22, 2026-10-24 and 2026-11-02
+# Help coverage audit
 
-Maintainer record. It is excluded from publishing by `.mintignore`.
+Maintainer record, excluded from publishing by `.mintignore`.
+
+## 2026-11-16: public guides against production
+
+**Scope and evidence.** Reviewed all 42 pages in the public navigation, including the new 3D guide. Changed 34 pages and retained eight after reviewing their instructions against the deployed changes. The 17 hidden Enterprise and Workbooks pages are byte-for-byte unchanged. The starting help revision was `8dcb61b`.
+
+Production `https://quickscout.io/api/health` identified version 3.2.0, commit `fc4a7aa` (`fc4a7aa3` in Strawn). Each new capture checked that revision. The local Strawn checkout was `eb53092b`; its later Lidar layer is excluded. Files, Workbooks, My documents, map Geology/petrophysics and Owner Portal v2 remain unadvertised because they ship dark. Petrophysics in a well card and the Log tab is live and is documented separately from the hidden map layer.
+
+**Status.** The public-guide refresh is complete. All 42 public guides were checked against the deployed source; 73 new annotated screenshots were captured on production and visually reviewed. This includes the signed-in tables, records, selection, exports, logs and 3D views. Six optional illustrations that require saved account data remain text-only; their instructions are included below and in the guides.
+
+### Page coverage
+
+Source shorthand: `M` = `src/app/(app)/maps/`, `P` = `src/app/(app)/(main)/`; `lib/` = `src/lib/`, all in Strawn at the production revision. Source review is evidence of the implemented behavior, not a claim that every authenticated interaction was exercised.
+
+| Guide | Result | What was checked or changed | Main source |
+|---|---|---|---|
+| `index` | Updated | Current map capture and links to the new tasks. | `M help/anchors.ts; lib/hub/releases.ts` |
+| `whats-new` | Updated | November changes, with existing sections retained. | `lib/hub/releases.ts; deployed changes through fc4a7aa` |
+| `get-started/sign-in` | Updated | Current account and sign-in destinations. | `P _portal/; lib/hub/places.ts` |
+| `get-started/plans` | Updated | Full and Ask access; 3D; current pricing comes from Account. | `lib/account/view.ts; lib/ask/; M subsurface/entry/buttonState.ts` |
+| `get-started/billing` | Updated | Review before changes; team signup by email while team checkout is off. | `lib/account/; P billing/` |
+| `maps/exports` | Updated | Current toolbar, batched area files and selected-area report. | `M area-export/; selection/report/; data-table/` |
+| `maps/printing` | Updated | Area report and landscape PDF workflow. | `M selection/report/; area-export/` |
+| `maps/tour` | Updated | Current chrome, phone layout, start drawer and 3D. | `M phone/; help/anchors.ts; subsurface/entry/` |
+| `maps/search` | Updated | Current record results and Search tab hand-off. | `M search/; data-table/datasets/search/` |
+| `maps/search-results` | Rewritten | Best match, type lists, persistent Filters and map footer. | `M data-table/datasets/search/, especially SearchFooter.tsx` |
+| `maps/layers` | Updated | Surface owners, Seismic clicks, Logs choices and current Layers card. | `M layers/; logs/LogsLayerPanel.tsx; surface-owners/` |
+| `maps/settings` | Updated | Current Settings capture, card side and popup choices. | `M controls/dropdowns/settings-dropdown.tsx; workspace/mapPrefsStore.ts` |
+| `maps/production-panel` | Updated | Current panel; removed obsolete percentile-band description. | `M components/drawer-contexts/production/` |
+| `maps/drilling-timeline` | Retained | No guide change needed for the deployed timeline controls. | `M timeline/DrillingTimeline.tsx` |
+| `maps/well-labels` | Retained | Settings entry, fields, presets and placement remain current. | `M config/well-labels.ts` |
+| `maps/operator-field-layers` | Retained | Layer settings remain distinct from the open record’s Show on map. | `M layers/initialize-operator-polygons-layer.tsx; layers/initialize-field-polygons-layer.tsx` |
+| `maps/plats` | Retained | Placement, layer controls and removal still match. | `M plats/` |
+| `maps/alerts` | Retained | The shared form and its alert types were checked on production. The detailed server-provided narrowing labels retain the earlier evidence noted below. | `lib/alerts/; P alerts/composer/; see 2026-11-02 audit` |
+| `maps/records` | Updated | Expanded Totals, related leases, county New wells, popup and 3D. | `M data-table/inspector/; data-table/datasets/; subsurface/entry/Lease3DVerb.tsx` |
+| `maps/selection` | Updated | Owner blocks and holes; well list; producing rings; history; report. | `M selection/; data-table/datasets/selection/; selection/report/` |
+| `maps/compare` | Updated | Compare offsets and cumulative Months on production. | `M compare/useCompareOffsets.tsx; data-table/datasets/leases/offsets.ts; data-table/compare/milestones.ts` |
+| `maps/my-wells` | Updated | Reader’s values follow records, exports and lease 3D. | `M data-table/datasets/wells/openWell.ts; subsurface/entry/leaseMembers.ts` |
+| `maps/my-data` | Retained | Kinds, import, layers and saved data instructions remain current. | `M components/drawer-contexts/my-data/` |
+| `maps/subsurface-3d` | New | Area structure and lease views, camera, path evidence and limits. | `M subsurface/entry/; subsurface/scene/chrome/; subsurface/scene/modules/` |
+| `maps/well-logs` | Updated | Log types and petrophysics caveats; removed misleading figures image. | `M logs/LogsLayerPanel.tsx; logs/PetroZones.tsx; data-table/inspector/rockWater/` |
+| `maps/cross-section` | Updated | Resizable share of the map; link to 3D. | `M xsection/; P prospect/cross-section/` |
+| `maps/formation-tops` | Updated | Current Layers terminology and removed stale layer capture. | `M components/drawer-contexts/my-data/TopsHome.tsx; layers/` |
+| `maps/depth-records` | Text-only cleanup | Existing record kinds and editing flow remain current; an optional illustration needing saved records was omitted. | `src/app/components/well-record/; M data-table/inspector/report/RecordsBlocks.tsx` |
+| `maps/ask-the-map` | Updated | Full access, answer-time map actions and current chat behavior. | `M agent/actions/settle.ts; lib/ask/` |
+| `maps/pages` | Updated | Full and credits; current Your pages list, search and sort. | `src/app/(app)/artifacts/ArtifactIndex.tsx; ArtifactChat.tsx; ArtifactViewer.tsx` |
+| `maps/data-panel` | Updated | More, Customize tabs, toolbar and Record tab map controls. | `M data-table/; data-table/datasets/record/RecordBand.tsx` |
+| `maps/operators-fields` | Updated | Current table opening and card behavior; removed stale captures. | `M data-table/datasets/operators/; data-table/datasets/fields/` |
+| `maps/filters` | Updated | Persistent Filters, Table lists and Map shows; saved-filter limits. | `M data-table/engine/mapLinkText.ts; data-table/datasets/record/RecordBand.tsx` |
+| `maps/row-cards` | Updated | Lease 3D and Compare offsets; current card instructions. | `M data-table/inspector/; data-table/datasets/leases/` |
+| `maps/charts` | Updated | View → Charts and analysis; current table controls. | `M data-table/` |
+| `maps/offline` | Updated | Operators server answers; lighter devices; old copy during refresh. | `M data-table/engine/snapshotDb.ts; engine/serverMode.ts; utils/lite-map.ts` |
+| `tools/alerts` | Rewritten | One map and side panel, findings windows, history and form. | `P alerts/; lib/alerts/footprint.ts` |
+| `tools/well-report` | Retained | Report and download controls remain current. | `P wells/components/well-report/` |
+| `tools/wellbore-builder` | Retained | Builder and export instructions remain current. | `P wellbore/` |
+| `tools/dashboard` | Rewritten | Texas activity, well profile and personal findings. | `P dashboard/` |
+| `tools/ask` | Rewritten | Current Ask page, Full gate, sources, edit/retry and history. | `P ask/; lib/ask/` |
+| `owners/overview` | Updated | Production legacy portal; removed marketplace directions. | `P owners/page.tsx; owners/LegacyOwnersPortal.tsx` |
+
+### Screenshots
+
+Seventy-three new annotated WebP images were captured from `https://quickscout.io` at `fc4a7aa`: 13 without an account and 60 after production login. They cover current navigation, Search, filters, tables and exports, record cards, comparison, selected areas and reports, 3D, logs and petrophysics, cross-sections, layers, Alerts, Ask, Dashboard, Your pages and the legacy Owner Portal. Every image was inspected for legible controls, correct callouts, loading states and private data. The signed-out state is identified where it affects the instructions.
+
+`screenshots/production-captures.json` records each reviewed image's URL, commit, capture time, viewport, crop where used, dimensions and SHA-256 hash. Most desktop captures use 1440 CSS pixels across; the comparison close-up uses a narrower window. Phone uses an iPhone device profile at 390 × 844. Images are 2×. Narrow panels have matching display widths to avoid enlarging them in the guide. Callouts point to actual rendered controls and retain their real access state.
+
+Older referenced images were reviewed in contact sheets. Close-ups whose instructional controls still match were retained. Images with obsolete tabs, toolbar labels, card controls, layer names or petrophysics figures were replaced or removed from their guides. Old assets were not deleted. Retained older images are not represented as captures from today's build.
+
+The capture harness now fails on missing required login, no matching recipes, build mismatch, capture failure or cleanup failure. It waits for visible loading placeholders to settle. Annotation targets must fit the crop; badges stay inside it. A successful capture replaces every matching marker and alt text, including shared images. The known-write block includes Ask, account and billing routes. Private layer names, property rows and account details were kept out of frame; the alert form's telephone number uses its example number, identified in the alt text. No account changes, saved fixtures or credit-spending requests were made in this pass.
+
+### Examples kept as written instructions
+
+These six optional illustrations require saved demo data that was not available in the signed-in account. Their sections remain usable as written instructions. Their placeholder markers were removed; they are not unfinished capture recipes.
+
+| Guide | Optional illustration | Reason |
+|---|---|---|
+| `maps/my-wells` | A saved correction (`correct-a-well-4`) | Would write a well correction to the account. |
+| `maps/my-wells` | CSV column mapping (`my-wells-import-map-columns`) | Reaching the mapping screen creates a server-side import. |
+| `maps/my-wells` | My Wells layer (`live-my-wells-layers`) | The layer appears after the account has a saved well. |
+| `maps/formation-tops` | Saved private picks (`maps-tops-my-data`) | Needs an uploaded or saved set of tops. |
+| `maps/depth-records` | Well records card (`maps-depth-records-card`) | Needs saved depth records suitable for a public example. |
+| `maps/pages` | Shared page (`pages-view-only`) | Needs a saved and shared page; creating one with Ask spends credits. |
+
+All current read-only production recipes were exercised. A future illustration for these six examples should use an approved demo fixture and its cleanup recipe.
+
+### Verification
+
+- Mintlify validation passed; the internal link check found no broken links.
+- The final preview checked 32 page/viewport/theme combinations: 3D, selection, Search results, data tables, well logs, comparison, Alerts and Owner Portal at 1440 × 900 and 390 × 844, in light and dark themes. All images loaded; no page overflow or browser errors were reported. Representative rendered pages were visually reviewed in both themes and widths.
+- Three capture-helper tests passed: shared embeds and alt escaping, write blocking versus read requests, and crop-boundary rejection.
+- All 73 reviewed image hashes match, every linked local image exists, and `npm run shots:check -- --complete` reports zero pending placements on public pages. Every referenced `live-` image must have a reviewed manifest entry.
+- Existing public guide paths and section anchors are retained, including `maps/data-panel#record-tab`. The 17 hidden Enterprise and Workbooks pages are unchanged.
+- Label review reported 59 unmatched labels among 3,312 bold spans on 59 pages. These are a review list, not a passing test: 11 are on unchanged hidden Enterprise pages; the rest are dynamic labels/counts, schema or server-provided fields, CSS casing, entity spelling or browser print choices. The main alert form and alert types were checked on production; its detailed narrowing labels retain the November 2 evidence. The obsolete Your pages search label and incorrect free-account Ask guidance found during review were corrected.
+
+No Strawn application changes, dependency changes, commit, push or publication were made.
+
+---
+
+## Earlier audits
+
+These are historical records. Their local capture environments, release status and open issues describe those dates; the November 16 section above records the current pass.
 
 ## 2026-11-02: `maps/alerts`
 

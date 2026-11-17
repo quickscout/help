@@ -9,7 +9,7 @@
 //
 // Each shot writes images/<name>.webp. When a page has a `{/* screenshot: <name> … */}` marker,
 // the marker is swapped for a <Frame> showing the image. Re-running a shot overwrites the image
-// and leaves the page alone.
+// and updates its alt text wherever it is used.
 //
 // These pictures are published, so a shot shows nothing that is only the account's business:
 // the Enterprise shots use one project (PROJECT below) and take the others off the rail,
@@ -22,7 +22,7 @@
 
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AUTH_FILE, BASE_URL, ROOT, VIEWPORT, authState, blockWrites, clearAnnotations, drawAnnotations, embed } from './lib.mjs';
 
@@ -56,11 +56,21 @@ if (twice.length) throw new Error(`shot names used twice: ${[...new Set(twice)].
 
 const named = (s) => [s.name, ...(s.steps ?? []).map((step) => step.name)];
 const todo = SHOTS.filter((s) => only.length === 0 || only.some((o) => named(s).some((n) => n.includes(o))));
+if (!todo.length) throw new Error('No screenshot names matched.');
 const haveAuth = existsSync(AUTH_FILE);
 if (todo.some((s) => s.auth) && !haveAuth) {
-    console.warn(`No saved session for ${BASE_URL} — signed-in shots will be skipped. Run: npm run shots:login\n`);
+    throw new Error(`No saved session for ${BASE_URL}. Run npm run shots:login before capturing signed-in pages.`);
 }
 
+mkdirSync(join(ROOT, 'screenshots', '.auth'), { recursive: true });
+const runId = new Date().toISOString().replace(/[:.]/g, '-');
+const evidence = { capturedAt: new Date().toISOString(), baseUrl: BASE_URL, build: null, shots: [] };
+const health = await fetch(BASE_URL + '/api/health', { signal: AbortSignal.timeout(15_000) });
+if (!health.ok) throw new Error('Cannot identify the app build');
+evidence.build = await health.json();
+if (typeof evidence.build.commit !== 'string') throw new Error('App health did not name a commit');
+if (process.env.EXPECT_COMMIT && !evidence.build.commit.startsWith(process.env.EXPECT_COMMIT)) throw new Error(`Expected ${process.env.EXPECT_COMMIT}; found ${evidence.build.commit}`);
+console.log(`Capturing ${BASE_URL} at ${evidence.build.commit}`);
 const browser = await chromium.launch({
     // Mapbox needs WebGL; headless Chromium only has it through SwiftShader.
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
@@ -69,12 +79,9 @@ const browser = await chromium.launch({
 const failed = [];
 const writesSeen = new Set();
 for (const shot of todo) {
-    if (shot.auth && !haveAuth) {
-        console.log(`– ${shot.name} (skipped: not signed in)`);
-        continue;
-    }
     const context = await browser.newContext({
-        viewport: VIEWPORT,
+        ...(shot.device ?? {}),
+        viewport: shot.viewport ?? shot.device?.viewport ?? VIEWPORT,
         deviceScaleFactor: 2,
         colorScheme: 'light',
         storageState: shot.auth ? authState() : undefined,
@@ -82,6 +89,7 @@ for (const shot of todo) {
     // The account's saved map workspace (camera, open panels, tabs) is neither loaded nor
     // written: shots start from a clean map framed by their URL, and the account is untouched.
     await context.route('**/api/v1/core/map-state**', (route) => route.abort());
+    if (shot.prepare) await shot.prepare(context);
     await context.route(/sentry\.io|ingest\.sentry/, (route) => route.abort());
     await blockWrites(context, writesSeen, shot.allowWrites ?? null);
 
@@ -126,21 +134,24 @@ for (const shot of todo) {
             const clip = (await step.run(page)) ?? undefined;
             if (step.annotate) {
                 const marks = typeof step.annotate === 'function' ? await step.annotate(page) : step.annotate;
-                await drawAnnotations(page, marks);
+                await drawAnnotations(page, marks, clip);
             }
             // WebP, not PNG: a map is a photograph to a compressor, and a PNG of one runs to 5 MB.
             const png = await page.screenshot({ clip });
             await clearAnnotations(page);
             await sharp(png).webp({ quality: 86 }).toFile(join(ROOT, 'images', `${step.name}.webp`));
+            evidence.shots.push({ name: step.name, path: shot.path, viewport: page.viewportSize(), clip, alt: step.alt, annotated: !!step.annotate });
+            writeFileSync(join(ROOT, 'screenshots', '.auth', `capture-${runId}.json`), JSON.stringify(evidence, null, 2));
             const placed = embed(step);
             console.log(`✓ ${step.name}${placed ? `  → placed in ${placed}` : ''}`);
         }
     } catch (err) {
         failed.push(current);
+        writeFileSync(join(ROOT, 'screenshots', '.auth', `FAILED-${current}.txt`), await page.locator('body').innerText().catch(() => ''));
         await page.screenshot({ path: join(ROOT, 'screenshots', '.auth', `FAILED-${current}.png`) }).catch(() => {});
         console.log(`✗ ${current}: ${err.message.split('\n')[0]}`);
     } finally {
-        if (shot.after) await shot.after(page).catch((err) => console.log(`  ! tidying after ${shot.name}: ${err.message.split('\n')[0]}`));
+        if (shot.after) await shot.after(page).catch((err) => { failed.push(`${shot.name}: cleanup`); console.log(`  ! tidying after ${shot.name}: ${err.message.split('\n')[0]}`); });
         await context.close();
     }
 }

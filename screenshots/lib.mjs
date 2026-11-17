@@ -87,8 +87,7 @@ export async function openMapControl(page, name) {
 
 // ─── helpers: data tables ────────────────────────────────────────────────────
 
-/** Opens the tables. `wide` drags them to their widest beside the map — at the default width the
- *  toolbar is icons only and a row shows four columns. */
+/** Opens the tables. `wide` makes room for more columns beside the map. */
 export async function openTables(page, { wide = true } = {}) {
     await page.getByRole('button', { name: 'Show data tables' }).click();
     await rowsSteady(page);
@@ -104,7 +103,9 @@ export async function openTables(page, { wide = true } = {}) {
 /** Wells in view, biggest producers first: rows a reader recognises, not the statewide list's
  *  first page of "%MARQUEE CORPORATION". */
 export async function wellsInViewByCumOil(page) {
-    await page.getByRole('radiogroup', { name: 'Scope', exact: true }).getByRole('radio', { name: 'In view' }).click();
+    await (await tableFilters(page)).click();
+    await page.getByRole('radiogroup', { name: 'Table lists', exact: true }).getByRole('radio', { name: 'In view' }).click();
+    await (await tableFilters(page)).click();
     await rowsSteady(page);
     await page.getByRole('button', { name: /^Sort:/ }).click();
     await page.getByText('Cum oil bbl', { exact: true }).first().click();
@@ -160,14 +161,13 @@ export async function clickFirstRow(page) {
     await row.click();
 }
 
-/** A table tab, rows loaded — through the folded "Tables —" menu when the strip has no room for
- *  its tabs. */
+/** A table tab, rows loaded — through More when it is not in the strip. */
 export async function openTab(page, name) {
     const tab = page.getByRole('tab', { name: new RegExp(`^${name}`) });
     if (await tab.first().isVisible().catch(() => false)) await tab.first().click();
     else {
-        await page.locator('button[aria-label^="Tables —"]').click();
-        await page.locator('[role="menuitemradio"]').filter({ hasText: new RegExp(`^${name}`) }).first().click();
+        await page.getByRole('button', { name: 'More tables', exact: true }).click();
+        await page.getByRole('listbox', { name: 'Tables', exact: true }).getByRole('option', { name: new RegExp(`^${name}`) }).first().click();
     }
     await page.waitForTimeout(3_000);
     await rowsSteady(page);
@@ -177,9 +177,11 @@ export const pickTab = openTab;
 
 export const openLeasesTab = (page) => openTab(page, 'Leases');
 
-/** Opens the analysis panel (Analyze, at the end of the toolbar) on its Charts tab. */
+/** Opens View → Charts and analysis on its Charts tab. */
 export async function openAnalyze(page) {
-    await page.getByRole('button', { name: 'Analyze', exact: true }).click();
+    await page.getByRole('button', { name: 'View settings', exact: true }).click();
+    await page.getByRole('switch', { name: 'Charts and analysis', exact: true }).check({ force: true });
+    await page.keyboard.press('Escape');
     await page.waitForTimeout(2_000);
     const charts = page.getByRole('tab', { name: 'Charts', exact: true });
     if (await charts.isVisible().catch(() => false)) await charts.click();
@@ -369,6 +371,7 @@ export const H = {
     settings: '[data-help="rail.settings"]',
     print: '[data-help="rail.print"]',
     section: '[data-help="rail.section"]',
+    subsurface: '[data-help="rail.subsurface"]',
     ask: '[data-help="rail.ask"]',
     basemap: '[data-help="dock.basemap"]',
     status: '[data-help="dock.status"]',
@@ -387,20 +390,20 @@ export const H = {
     popupCompare: '.qs-wp-cmp',
 };
 
-export async function drawAnnotations(page, marks) {
+export async function drawAnnotations(page, marks, clip = null) {
+    const view = clip ?? { x: 0, y: 0, ...page.viewportSize() };
     const boxes = [];
     for (const mark of marks) {
         const target = typeof mark.at === 'function' ? mark.at(page) : page.locator(mark.at).first();
         const box = await target.boundingBox({ timeout: 15_000 }).catch(() => null);
         if (!box) throw new Error(`annotation ${mark.n ?? ''} has nothing to point at: ${typeof mark.at === 'function' ? mark.at.toString() : mark.at}`);
+        if (box.width <= 0 || box.height <= 0 || box.x < view.x || box.y < view.y || box.x + box.width > view.x + view.width || box.y + box.height > view.y + view.height) throw new Error(`annotation ${mark.n ?? ''} is outside the capture`);
         boxes.push({ ...box, n: mark.n ?? null, label: mark.label ?? null, kind: mark.kind ?? 'ring', side: mark.side ?? 'corner', pad: mark.pad ?? 4 });
     }
-    await page.evaluate(({ boxes, color, halo, ink }) => {
+    await page.evaluate(({ boxes, view, color, halo, ink }) => {
         const root = document.createElement('div');
         root.id = 'qs-shot-annotations';
         root.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none;font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;';
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
         const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
         const BADGE = 26;
         for (const b of boxes) {
@@ -422,8 +425,8 @@ export async function drawAnnotations(page, marks) {
             if (b.side === 'right') { bx = x + w + 6; by = y + h / 2 - BADGE / 2; }
             if (b.side === 'top') { bx = x + w / 2 - BADGE / 2; by = y - BADGE - 6; }
             if (b.side === 'bottom') { bx = x + w / 2 - BADGE / 2; by = y + h + 6; }
-            bx = clamp(bx, 4, vw - BADGE - 4);
-            by = clamp(by, 4, vh - BADGE - 4);
+            bx = clamp(bx, view.x + 4, view.x + view.width - BADGE - 4);
+            by = clamp(by, view.y + 4, view.y + view.height - BADGE - 4);
             const badge = document.createElement('div');
             badge.style.cssText = `position:absolute;left:${bx}px;top:${by}px;height:${BADGE}px;min-width:${BADGE}px;padding:0 ${b.n == null ? 10 : 0}px;box-sizing:border-box;border-radius:${BADGE / 2}px;background:${color};color:${ink};border:2px solid ${ink};box-shadow:0 2px 6px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;`;
             badge.textContent = b.n != null ? String(b.n) : b.label;
@@ -437,7 +440,14 @@ export async function drawAnnotations(page, marks) {
             root.appendChild(badge);
         }
         document.body.appendChild(root);
-    }, { boxes, ...ANNOTATION });
+        // Labels can be wider than a number; keep the complete badge inside a cropped image too.
+        for (const badge of root.children) {
+            if (!badge.textContent) continue;
+            const box = badge.getBoundingClientRect();
+            if (box.width > view.width - 8) throw new Error('Annotation label is wider than the capture');
+            badge.style.left = `${clamp(box.x, view.x + 4, view.x + view.width - box.width - 4)}px`;
+        }
+    }, { boxes, view, ...ANNOTATION });
 }
 
 export async function clearAnnotations(page) {
@@ -452,7 +462,7 @@ export async function clearAnnotations(page) {
 // this list goes through (some reads are POSTs) and is printed once, so a new one gets noticed.
 // The tops map and the cross-section READ by POST (`tops/section`, `/surface`, `/formations`,
 // `/points`), so those go through.
-export const BLOCKED_WRITES = /\/api\/v1\/(?:well-edits|tops(?!\/(?:section|surface|formations|points)\b)|intervals|lithology|logs\/preferences|map\/chats?|map\/synopsis|artifacts|workbooks|deals|owners\/claims|alerts|watchlist|plats)\b/;
+export const BLOCKED_WRITES = /\/api\/v1\/(?:well-edits|tops(?!\/(?:section|surface|formations|points)\b)|intervals|lithology|logs\/preferences|map\/chats?|ask\/(?:chat|chats)|account|billing|checkout|stripe|map\/synopsis|artifacts|workbooks|deals|owners\/claims|alerts|watchlist|plats)\b/;
 
 export async function blockWrites(context, seen, allow = null) {
     await context.route('**/api/**', (route) => {
@@ -481,29 +491,32 @@ export function mdxFiles(dir) {
     });
 }
 
-export function embed(shot) {
+export function embed(shot, root = ROOT) {
+    const changed = [];
     // The marker's own indent carries onto every line of the frame, so one inside a <Step> stays there.
     // `(?![\w-])`, not `\b`: "well-report" must not claim the "well-report-options" marker.
-    const marker = new RegExp(`^([ \\t]*)\\{/\\* screenshot: ${shot.name}(?![\\w-])[^*]*\\*/\\}`, 'm');
-    const alt = shot.alt.replace(/"/g, '&quot;');
-    for (const file of mdxFiles(ROOT)) {
+    const name = shot.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const marker = new RegExp(`^([ \\t]*)\\{/\\* screenshot: ${name}(?![\\w-])[^*]*\\*/\\}`, 'gm');
+    const alt = shot.alt.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    for (const file of mdxFiles(root)) {
         const text = readFileSync(file, 'utf8');
-        if (!marker.test(text)) continue;
         const frame = (pad) => `${pad}<Frame>\n${pad}  <img src="/images/${shot.name}.webp" alt="${alt}" />\n${pad}</Frame>`;
-        writeFileSync(file, text.replace(marker, (_, pad) => frame(pad)));
-        return file.slice(ROOT.length + 1);
+        const next = text.replace(marker, (_, pad) => frame(pad));
+        if (next === text) continue;
+        writeFileSync(file, next);
+        changed.push(file.slice(root.length + 1));
     }
     // Already placed: the picture changed, so its words follow the shot's.
-    const placed = new RegExp(`(<img src="/images/${shot.name}\\.webp" alt=")([^"]*)(")`, 'g');
-    for (const file of mdxFiles(ROOT)) {
+    const placed = new RegExp(`<img\\b[^>]*\\bsrc="/images/${name}\\.webp"[^>]*>`, 'g');
+    for (const file of mdxFiles(root)) {
         const text = readFileSync(file, 'utf8');
-        const next = text.replace(placed, (all, head, old, tail) => (old === alt ? all : head + alt + tail));
+        const next = text.replace(placed, (tag) => tag.replace(/\balt="[^"]*"/, `alt="${alt}"`));
         if (next !== text) {
             writeFileSync(file, next);
-            return `${file.slice(ROOT.length + 1)} (alt updated)`;
+            changed.push(`${file.slice(root.length + 1)} (alt updated)`);
         }
     }
-    return null;
+    return changed.join(', ') || null;
 }
 
 // ─── help-demo fixtures ──────────────────────────────────────────────────────
@@ -543,16 +556,28 @@ export async function parkPointer(page) {
     await page.waitForTimeout(400);
 }
 
-/** The capture account is Enterprise; readers of these pages mostly are not. Grey out what they
- *  would see greyed out, as it would look to them. */
-export const ENTERPRISE_ACTIONS = ['Watch', 'Deal draft', 'Add to watchlist', 'Add to project scope', 'New project from these', 'Add to deal draft', 'New project'];
-export async function greyEnterprise(page) {
-    await page.evaluate((labels) => {
-        for (const button of document.querySelectorAll('button')) {
-            if (labels.includes(button.textContent.trim()) || labels.includes(button.getAttribute('aria-label') ?? '')) button.disabled = true;
-        }
-    }, ENTERPRISE_ACTIONS);
+/** Visible loading placeholders must stay gone before an instructional capture is taken. */
+export async function settledUi(page, selector = 'body', timeout = 180_000) {
+    const deadline = Date.now() + timeout;
+    let stable = 0;
+    while (Date.now() < deadline) {
+        const pending = await page.locator(selector).evaluateAll((roots) => roots.some((root) =>
+            [...root.querySelectorAll('[class*="skel"], [class*="Skeleton"], [aria-busy="true"], [aria-label="Counting"]')].some((el) => {
+                const r = el.getBoundingClientRect();
+                return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && getComputedStyle(el).visibility !== 'hidden';
+            }),
+        ));
+        if (pending) stable = 0;
+        else if (!stable) stable = Date.now();
+        else if (Date.now() - stable > 4_000) return;
+        await page.waitForTimeout(500);
+    }
+    throw new Error(`Visible loading placeholders did not settle in ${selector}`);
 }
+
+/** Kept for older recipes. A capture must show the account's actual access, never simulated gates. */
+export const ENTERPRISE_ACTIONS = ['Watch', 'Deal draft', 'Add to watchlist', 'Add to project scope', 'New project from these', 'Add to deal draft', 'New project'];
+export async function greyEnterprise() {}
 
 /** Every email address on screen reads `you@company.com` — the account's own is never published. */
 export async function maskEmails(page) {
@@ -699,13 +724,17 @@ export function around(b, pad, page = VIEWPORT) {
     return { x, y, width: right - x, height: bottom - y };
 }
 
-/** Drags the tables' handle out to x = 560, as `openTables` does: the Search tab's toolbar then has room
- *  for every word, and its rows their columns. */
+/** Widen through the splitter's keyboard control. A drag can miss while the opening panel moves. */
 export async function widenPanel(page) {
-    const handle = await page.getByRole('button', { name: 'Hide data tables' }).boundingBox();
-    await page.mouse.move(handle.x + handle.width / 2, 200);
-    await page.mouse.down();
-    await page.mouse.move(560, 200, { steps: 12 });
-    await page.mouse.up();
-    await page.waitForTimeout(2_500);
+    const handle = page.getByRole('button', { name: 'Hide data tables', exact: true });
+    await handle.waitFor();
+    for (let attempt = 0; attempt < 20; attempt++) {
+        const panel = await page.locator('#maps-data-panel').boundingBox();
+        if (panel && panel.x <= 640) break;
+        await handle.press('ArrowLeft');
+        await page.waitForTimeout(200);
+    }
+    await page.waitForFunction(() => document.querySelector('#maps-data-panel')?.getBoundingClientRect().x <= 640);
+    await page.evaluate(() => window.getSelection()?.removeAllRanges());
+    await page.waitForTimeout(1_000);
 }

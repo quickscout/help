@@ -1,7 +1,7 @@
 ---
 title: "Select an area"
 sidebarTitle: "Select an area"
-description: "Draw a box or a shape, or pick wells or survey tracts, and see everything inside it on one card: its production, operators, fields and wells, with the rows in the data tables."
+description: "Draw a box or a shape, or pick wells, survey tracts or owner blocks, and see everything inside it on one card: its production, operators, fields and wells, with the rows in the data tables."
 ---
 
 **Select** gathers everything inside an area of the map: its wells, leases, operators, fields, frac jobs and P-4 transfers. They're added up on one card, the **Selected area** card, and listed in the data tables on a tab of their own.
@@ -20,7 +20,7 @@ description: "Draw a box or a shape, or pick wells or survey tracts, and see eve
     A bar at the bottom of the map says what to do next.
 
     <Frame>
-      <img src="/images/selection-hint.webp" alt="The bottom of the map over Midland with Select on: the bar with Box pressed, Shape, Wells and Survey, Drag a box over the area and Cancel, and Select lit in the draw tools" />
+      <img src="/images/live-selection-tools.webp" width="469" alt="1: Select offers Box, Shape, Wells, Survey and Owner blocks; choose a mode before drawing or picking." />
     </Frame>
   </Step>
   <Step title="Choose how to select, and select">
@@ -31,7 +31,9 @@ description: "Draw a box or a shape, or pick wells or survey tracts, and see eve
     - **Wells**: click wells to pick them, and click one again to drop it. Click **Done** when you have them all. The selection is exactly those wells.
     - **Survey**: click tracts of the original Texas land survey, then **Done**. If the bar says *Zoom in to see the survey grid*, zoom in until the tracts are drawn.
 
-    **Cancel**, or <kbd>Esc</kbd>, stops without selecting. **Saved** appears beside the four once you've [saved an area](#add-reshape-save-and-compare).
+    - **Owner blocks**: click contiguous owner blocks, then **Done**. Land inside a block that belongs to someone else is excluded. You can also click **Select block** on a surface-owner card.
+
+    **Cancel**, or <kbd>Esc</kbd>, stops without selecting. **Saved** appears beside the modes once you've [saved an area](#add-reshape-save-and-compare).
 
     You don't need the tool for a box: hold <kbd>Shift</kbd> and drag on the map at any time.
   </Step>
@@ -51,12 +53,12 @@ When your map is filtered, a box takes only the wells your map shows. The bar sa
 ## The Selected area card
 
 <Frame>
-  <img src="/images/selection-card.webp" alt="The Selected area card beside the map over Midland: Selected area · Box with Clear, the counties and the acres, Everything in the area, the buttons Zoom to, Show on map, Narrow, Table, Cross section and Export, and the Totals block" />
+  <img src="/images/live-area-card.webp" alt="The Selected area card: its narrowing, record actions and production totals beside the selected map area." />
 </Frame>
 
 At the top:
 
-- **Selected area** and the kind: *Box*, *Shape*, *Wells*, *Tracts*, or *Joined* for one put together with **Add an area**.
+- **Selected area** and the kind: *Box*, *Shape*, *Wells*, *Tracts*, *Owner blocks*, or *Joined* for one put together with **Add an area**.
 - **Clear** takes the selection away: the outline, the card and its tab. ✕ only closes the card, and the selection stays on the map.
 - The title is the counties the area's wells are in, most wells first. Survey tracts are named instead, such as *Sections 22, 27 · Blk 39 T1S · T&P RR CO*, and picked wells read like *3 wells you picked*.
 - Its size, in acres and square miles.
@@ -80,12 +82,12 @@ Every figure on the card is the area's own. Production comes from the area's lea
 | Block | What it shows |
 |---|---|
 | **Totals** | What the area makes per day now, from how many wells on how many leases; its oil and gas since 1993, per day now and over 12 months; and the change from a year ago. |
-| **Historic production** | What the area has made since its fields were found, before and since 1993, **By field** or **By lease**. It counts leases closed before 1993, and shares out each field's production that no lease record places, so those figures are marked ≈. |
+| **Historic production** | What the area has made since its fields were found, before and since 1993, **By field** or **By lease**, sortable by **Depth, ft**, **Oil** and **Gas**. It counts leases closed before 1993, and shares out each field's production that no lease record places, so those figures are marked ≈. |
 | **Production** | The area's oil and gas, month by month, on the standard production chart. |
-| **By lease** | Which leases make the area's oil or gas, a band each, and every lease with what it has made since 1993. |
+| **By lease** | Which leases make the area's oil or gas, a band each. The list starts with **Per day now**; choose **Since 1993** to rank by cumulative production. |
 | **Operators** | Who produces here: each operator's share of the area's production now, its change over a year, its wells here and its permits. A row opens the operator. |
 | **Activity** | Permits, spuds, completions, first production and frac jobs on the area's wells, month by month for ten years. **Alert me about new activity here** starts an [alert](/maps/alerts) for the area. |
-| **Wells by status** | The area's wells by their map symbol, and the ones permitted but not drilled, or spudded but not completed. A row lists those wells in the data tables. |
+| **Wells by status** | The area's wells by their map symbol, and the ones permitted but not drilled, or spudded but not completed. Expand the block to list the wells themselves, search them, choose a status, and open a well's card or its rows in the tables. |
 | **First and newest wells** | Every well drilled here, **Oldest** or **Newest** first, with the likely discovery well of each field marked. A date worked out from the wells around it is marked ≈. |
 
 More blocks are in the card's **Blocks** list: **Fields**, **New wells**, **Type curve**, **Frac**, **P-4 transfers**, **Valuation** (needs the lease valuation add-on), **Formations** and **Documents**. **Blocks** and **Layout** are at the foot of the card; see [Record cards](/maps/row-cards) for how blocks are arranged.
@@ -107,12 +109,14 @@ The foot says how many wells you're keeping, such as *19 of 117 wells*, with **R
 Narrowing changes everything at once: every block, the rows in the tables, and the map, where the area's other wells fade.
 
 <Frame>
-  <img src="/images/selection-narrow.webp" alt="Narrow the selection, open beside the Selected area card: Wellbore with Both pressed, the area’s wells by map symbol with their counts, the First production years and the start of the Operators list" />
+  <img src="/images/live-area-narrow.webp" alt="Narrow the selection: 1 chooses Both, Horizontal or Vertical; the other choices have counts for this area." />
 </Frame>
 
 ## Show it on the map
 
-**Show on map** has three switches:
+**Producing wells**, under **Production**, sizes a ring at each producing well by its allocated daily oil, gas or boe. This starts on. These well estimates can add to less than the card’s Totals, which count each lease whole. Use the measure and label controls to choose what the map shows.
+
+**Show on map** also controls the outline and the other wells:
 
 - **Outline**: the area's edge.
 - **Dim the rest**: the map outside the area, faded.
@@ -125,12 +129,12 @@ For picked wells, **Rings** marks each one instead of an outline, and **Only mat
 **Table** opens the **Selected area** tab in the [data tables](/maps/data-panel). It works like a [Record tab](/maps/data-panel#record-tab):
 
 - The band says *Everything in the selected area. Your own tabs and their filters are untouched.* For picked wells it says *Every well you picked.*, and a narrowed selection says how far, such as *19 of 117 wells, narrowed on its card.*
-- **Rows** switches between the area's **Wells**, **Leases**, **Operators**, **Fields**, **Frac jobs** and **Transfers**.
-- **On the map**: **Table + map** shows only the rows' wells or leases on the map while you're on the tab. **Table only** leaves the map as it was.
+- Under **View**, **Rows** switches between the area's **Wells**, **Leases**, **Operators**, **Fields**, **Frac jobs** and **Transfers**.
+- **Map shows**: **Only its wells** (or **Only its leases**) shows just those records while you're on the tab. **Every well** (or **Every lease**) leaves the map to your own tabs and filters.
 - **Close** ends the tab. Your own tab comes back as you left it.
 
 <Frame>
-  <img src="/images/selection-tab.webp" alt="The Selected area tab in the data tables: the band with Selected area, the area’s size and Everything in the selected area, On the map with Table + map, and Close, the Rows choice, and the area’s wells" />
+  <img src="/images/live-area-tab.webp" alt="The Selected area tab lists the area’s wells. 1 opens View, where Rows switches to leases and other record types." />
 </Frame>
 
 ## Export
@@ -147,12 +151,22 @@ For picked wells, **Rings** marks each one instead of an outline, and **Only mat
 | **Operators**, **Fields**, **Frac jobs**, **P-4 transfers** | **CSV** |
 
 <Frame>
-  <img src="/images/selection-export.webp" alt="The Export card open under the Selected area card’s Export button: Wells, Monthly production, Land grid, Leases and Outline, each with its count and its format buttons, and the foot with how many files and Download" />
+  <img src="/images/live-area-export.webp" alt="The selected area Export card: 1 opens the report; the rows below offer data and map files." />
 </Frame>
 
 Press the formats you want, then click **Download**. Everything comes in one zip, with a `README.txt` that says what each file holds. There's no limit on how many wells or leases. A narrowed selection exports the wells you narrowed it to, and their leases, while the land grid and the outline are the whole area's. Wells you picked one by one have no outline.
 
 You can close the card while the files are written: a row at the bottom of the map says how far along the export is, with **Open** and **Cancel**. See [Export an area or a county](/maps/exports#export-an-area-or-a-county) for what's in each file, the coordinates they use, and what to do if an export stops.
+
+### Print an area report
+
+In **Export**, choose **Open report**. It opens over Maps with the selected area's figures, map, production charts and optional lease and well appendices. Wait for its reads and page layout to finish.
+
+<Frame>
+  <img src="/images/live-area-report.webp" alt="The selected area report: the first landscape sheet and the Print or save as PDF control above it." />
+</Frame>
+
+Choose which appendices to include, then **Print or save as PDF**. The browser's print dialog prints the report alone, on landscape letter sheets; choose its PDF destination to save a copy. **Back to the map** or Escape returns to the selection.
 
 ## Add, reshape, save and compare
 
@@ -172,7 +186,7 @@ The selection stays on the map when you close its card, and it's still there the
 - click **Select**, which shows the well count while the card is closed, or press <kbd>S</kbd>.
 
 <Frame>
-  <img src="/images/selection-tag.webp" alt="The map over Midland with the selected area’s outline, the tag at its top corner with the well count, Open and ×, and Select in the draw tools wearing the same count" />
+  <img src="/images/live-area-tag.webp" alt="1: The selected area’s tag remains on the map after its card closes. Open returns to the card." />
 </Frame>
 
 **Clear**, on the card or the × on the tag, takes the selection away. *Selection cleared* shows at the bottom of the map with **Undo** for a few seconds.

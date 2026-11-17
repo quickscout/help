@@ -1,0 +1,1433 @@
+{
+  "reviewedOn": "2026-11-16",
+  "note": "73 production captures (13 signed out, 60 signed in), visually reviewed for callouts, loading states and private data. No saved fixtures or credit-spending requests were made.",
+  "images": [
+    {
+      "name": "live-3d-area",
+      "path": "/maps?box2d=BOX(-102.31%2032.255%2C-102.12%2032.365)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "A formation structure beneath the area, with the 3D controls and Back to map.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T16:42:49.686Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-3d-area.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "f71a2d9713c6c30c6950d1fedd6aab91ddcf0b6af1ce37c5537044bc1a110df4"
+    },
+    {
+      "name": "live-3d-lease",
+      "path": "/maps?lease_no=55260&district_name=08&state_id=42&box2d=BOX(-102.3%2031.8%2C-102%2032)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "A lease in 3D: the wells list names each path; Overview, Top, Side and Gun barrel change the view.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T16:42:49.686Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-3d-lease.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "75fc1f3d7b3fd33bb23b4e3412bf239a66e5a55947bfc6209f0e19bfcaa7c6ff"
+    },
+    {
+      "name": "live-alert-form",
+      "path": "/alerts",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "alt": "New alert beside its map: 1 chooses what to watch; 2 chooses where or who; 3 chooses delivery. The phone number is an example; nothing has been saved.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T18:19:37.015Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-alert-form.webp",
+      "width": 2880,
+      "height": 2200,
+      "sha256": "2b2e86dc95b970f8b5198be3acc76f3b25d214064ed08fdb30362adc6edd7d89"
+    },
+    {
+      "name": "live-alerts",
+      "path": "/alerts",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Your alerts beside the map, with the list filtered to Help demo. 1 searches the list; 2 starts a new alert.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:09:59.164Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-alerts.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "de83f5b646162e69b6eea018c76413fd7e6ee12957bcdae14ca9ba1675aca5b8"
+    },
+    {
+      "name": "live-area-card",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "The Selected area card: its narrowing, record actions and production totals beside the selected map area.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T16:42:49.686Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-area-card.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "197f829a152e97e8ad7af690e9971368b82b9165e05ca45509360a24d8169b1b"
+    },
+    {
+      "name": "live-area-export",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "The selected area Export card: 1 opens the report; the rows below offer data and map files.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T16:42:49.686Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-area-export.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "26f33bf7280784d019e9fa3cd8aa413e5b381938ef0f84c48e54c454de0a5e47"
+    },
+    {
+      "name": "live-area-narrow",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Narrow the selection: 1 chooses Both, Horizontal or Vertical; the other choices have counts for this area.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T18:19:37.015Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-area-narrow.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "efd7cc9b3e6e2a19832898ff83ba8b1739453a71025c252468a242d1caab1ec8"
+    },
+    {
+      "name": "live-area-report",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "The selected area report: the first landscape sheet and the Print or save as PDF control above it.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T16:42:49.686Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-area-report.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "5039b0fb757c589c5253ae62a5a8c4641c1b3f4aa333d1307d79f54792e74602"
+    },
+    {
+      "name": "live-area-tab",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 72,
+        "y": 0,
+        "width": 1368,
+        "height": 520
+      },
+      "alt": "The Selected area tab lists the area’s wells. 1 opens View, where Rows switches to leases and other record types.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T18:19:37.015Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-area-tab.webp",
+      "width": 2736,
+      "height": 1040,
+      "sha256": "77eb0942dd49169c3f973f5048d3c7a8739291fe569874e32e66e483fea0b445"
+    },
+    {
+      "name": "live-area-tag",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "1: The selected area’s tag remains on the map after its card closes. Open returns to the card.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T18:19:37.015Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-area-tag.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "ca085bf0b82b6a5926fa8441ea865b5a083c3da60a432f4f67b13d5e7cf866b9"
+    },
+    {
+      "name": "live-ask",
+      "path": "/ask",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Ask before sign-in: the new-chat examples and the question box; Sign in to ask begins sign-in.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T14:26:45.415Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-ask.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "0b2110cde86b5e8e2accfad957fb57faf2c961b9e9cbdb5c41044fa3cfef0d14"
+    },
+    {
+      "name": "live-card-back-link",
+      "path": "/maps?box2d=BOX(-102.2317%2032.2498%2C-102.0417%2032.3556)&api=4231740219",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 930,
+        "y": 0,
+        "width": 510,
+        "height": 440
+      },
+      "alt": "The lease card MABEE C NORTH, opened from the sample well’s card by the lease’s name: the link back to the well sits above the lease’s name",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:07:16.219Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-card-back-link.webp",
+      "width": 1020,
+      "height": 880,
+      "sha256": "f9ffcd215918742484b11f6ab5427978a937985420c0b7204ea35b2887d3260a"
+    },
+    {
+      "name": "live-chart",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "A scatter of lateral length against cumulative oil above the Wells table",
+      "annotated": true,
+      "capturedAt": "2026-11-16T18:45:37.971Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-chart.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "2be63fe602dfcd55dad8411dd196968c56932a99484948a72f07f50d60157d4e"
+    },
+    {
+      "name": "live-compare-offsets",
+      "path": "/maps?lease_no=55260&district_name=08&state_id=42&box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Months on production compares the lease and its offsets at 3, 6, 9, 12, 18 and 24 months.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:18:23.244Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-compare-offsets.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "b136885d54829e2fc4b9092248fa26ad1c7d26570765c1a7d90cb2039eee4880"
+    },
+    {
+      "name": "live-compare-tab-facts",
+      "path": "/maps?box2d=BOX(-102.2317%2032.2498%2C-102.0417%2032.3556)&api=4231740219",
+      "viewport": {
+        "width": 1040,
+        "height": 900
+      },
+      "clip": {
+        "x": 72,
+        "y": 0,
+        "width": 968,
+        "height": 640
+      },
+      "alt": "The facts grid for three wells: each column with its number, View well, Baseline and Remove, one well chosen as the baseline, and under every other figure its difference from it, with ▲ where it is better",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:14:01.815Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-compare-tab-facts.webp",
+      "width": 1936,
+      "height": 1280,
+      "sha256": "a606ba0741a4932602409e4f23923d8e4618c7f3432bcdb070e0fbdaab1c7ec2"
+    },
+    {
+      "name": "live-compare-wells-1",
+      "path": "/maps?box2d=BOX(-102.2317%2032.2498%2C-102.0417%2032.3556)&api=4231740219",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "The sample well’s card with Compare pressed, and the compare tray at the foot of the map holding that well",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:14:01.815Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-compare-wells-1.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "a07161a1fa1d1c8dc7999da66d6a9168549b1977d21fd21517b53cb3fc855236"
+    },
+    {
+      "name": "live-compare-wells-2",
+      "path": "/maps?box2d=BOX(-102.2317%2032.2498%2C-102.0417%2032.3556)&api=4231740219",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Another well’s popup on the map, with View well, Compare and More, and the compare tray below holding the first well",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:14:01.815Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-compare-wells-2.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "7fb2613bdd01dc80adf35155f5bb6e4b5e6db36a36045edae20656774a047ba2"
+    },
+    {
+      "name": "live-compare-wells-3",
+      "path": "/maps?box2d=BOX(-102.2317%2032.2498%2C-102.0417%2032.3556)&api=4231740219",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 66,
+        "y": 726,
+        "width": 1360,
+        "height": 174
+      },
+      "alt": "The compare tray holding three wells, each with its name and a line about it, and the Compare 3 wells, Zoom to, Clear and Hide buttons",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:14:01.815Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-compare-wells-3.webp",
+      "width": 2720,
+      "height": 348,
+      "sha256": "1b2a460479b2bcee94b452cbc69af24813ea1c43c6c4e8e856e44673d8bc1dab"
+    },
+    {
+      "name": "live-compare-wells-4",
+      "path": "/maps?box2d=BOX(-102.2317%2032.2498%2C-102.0417%2032.3556)&api=4231740219",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 619,
+        "y": 0,
+        "width": 821,
+        "height": 870
+      },
+      "alt": "The Compare tab for the three wells: the band, the Production controls and their cumulative oil overlaid, then the facts grid with a column for each well and its differences from the first",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:14:01.815Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-compare-wells-4.webp",
+      "width": 1642,
+      "height": 1740,
+      "sha256": "9861baed46a16ff70946e5aa27b63d85324a28716ec0fe7e1e11ba005f56eddf"
+    },
+    {
+      "name": "live-cross-section",
+      "path": "/maps?box2d=BOX(-102.692%2032.2018%2C-102.542%2032.2818)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "A cross-section of four wells in Andrews County on Subsea, with Lithology on: the wells across the top, the ruler from A to A′, each formation carried from well to well, the Show row and the foot, and the wells ringed and joined by a dashed line on the map above",
+      "annotated": true,
+      "capturedAt": "2026-11-16T16:24:36.902Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-cross-section.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "f3da02d0710a27c90d22707132648f368a850a212f479d5a94e1dc4de2465b0b"
+    },
+    {
+      "name": "live-dashboard",
+      "path": "/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Texas activity: statewide figures and the Horizontal or Vertical choice, with an introduction to Your alerts for a signed-out visitor.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T14:26:45.415Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-dashboard.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "f7346cfc323622ca1c6c7c62039b9176f4d34f056309023b0669403838550b9f"
+    },
+    {
+      "name": "live-data-filters",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 60,
+        "y": 60,
+        "width": 1380,
+        "height": 665
+      },
+      "alt": "Filters beside the table: 1 sets which rows Table lists; 2 sets what Map shows. The image stops above the account’s private layer list.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T19:41:01.435Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-data-filters.webp",
+      "width": 2760,
+      "height": 1330,
+      "sha256": "4661a0dd8d2f3c280cdbecaf8b290a37ead658bdaae60f83523097778552465d"
+    },
+    {
+      "name": "live-data-panel",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Data tables: 1 opens more tables; 2 opens the current table’s Filters.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T19:41:01.435Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-data-panel.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "1f7dfe8bc39d614bbb90caa549fefca34a37c02ade8fed09ef848201cbe0ccb7"
+    },
+    {
+      "name": "live-data-toolbar",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 619,
+        "y": 0,
+        "width": 820,
+        "height": 230
+      },
+      "alt": "The table toolbar keeps Filters, Sort, View and Export together; 1 opens View settings.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T19:41:01.435Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-data-toolbar.webp",
+      "width": 1640,
+      "height": 460,
+      "sha256": "edaa6d0d9827e86c3bb4a7ae937ba4cca6f40f01174d024d965ac4cc702b2818"
+    },
+    {
+      "name": "live-export-leases",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 619,
+        "y": 0,
+        "width": 821,
+        "height": 420
+      },
+      "alt": "The Export menu on the Leases tab: the production window, then Table CSV, Production CSV and DRI",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:07:16.219Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-export-leases.webp",
+      "width": 1642,
+      "height": 840,
+      "sha256": "4d55c3b09138945b956435297ed7692be898138a4f772b9f9c9f7fdfd828acd8"
+    },
+    {
+      "name": "live-export-selection",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 619,
+        "y": 0,
+        "width": 821,
+        "height": 900
+      },
+      "alt": "Three leases selected: 1 exports their CSV; More actions holds the remaining selection actions.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:07:16.219Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-export-selection.webp",
+      "width": 1642,
+      "height": 1800,
+      "sha256": "1ad3013aefcf273ee438ff332dab786de8535be95bb11fcb2fd4e7903bf2d43e"
+    },
+    {
+      "name": "live-export-wells",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 619,
+        "y": 0,
+        "width": 821,
+        "height": 420
+      },
+      "alt": "The Export menu on the Wells tab, listing Table CSV, GeoGraphix ASCII4, OpenWorks OWX and DRI",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:07:16.219Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-export-wells.webp",
+      "width": 1642,
+      "height": 840,
+      "sha256": "7c84799ed5aec000a9855549db958e81902fd52424359f3c0a5ffa83f99e7db5"
+    },
+    {
+      "name": "live-field-card",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "A field’s card beside the Fields table: Zoom to, Show on map, Add layer, Show leases, Show wells and Compare, then its Totals, Production and By lease blocks",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:07:16.219Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-field-card.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "aeecf939c498cd688af9fef93fbf858726f3c7103b75a7a6798d767e4a2685be"
+    },
+    {
+      "name": "live-fields-hover",
+      "path": "/maps?box2d=BOX(-102.2%2031.84%2C-102.02%2031.95)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Hovering the Parks field: each of its leases a bubble sized by lifetime oil, the biggest labelled, and the readout at the bottom left summing up the field",
+      "annotated": true,
+      "capturedAt": "2026-11-16T18:45:37.971Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-fields-hover.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "6a7e5560d4b225a4d1a593bc483218d19013819ebbfd8199d0321ace846678ea"
+    },
+    {
+      "name": "live-fields-table",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 600,
+        "y": 0,
+        "width": 840,
+        "height": 900
+      },
+      "alt": "The Fields tab over Midland County: RRC lifetime totals, the share the map can place, and the gap",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:07:16.219Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-fields-table.webp",
+      "width": 1680,
+      "height": 1800,
+      "sha256": "c7aee9eea942968b849fde26783f3c3437a0120209744255954a7b1868654454"
+    },
+    {
+      "name": "live-find-a-record-4",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "A lease opened from the search panel: its record card, with production and record actions.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:12:45.891Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-find-a-record-4.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "25b0136b84c01533acaf74127a3df8219a82ba5f654076f6ecde7f80322fdba6"
+    },
+    {
+      "name": "live-heatmap",
+      "path": "/maps?box2d=BOX(-102.7%2031.55%2C-101.3%2032.6)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "The Well Heatmap over the Midland Basin, with its metric menu and color legend",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:07:16.219Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-heatmap.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "b4d0a67ecb07c4d7aaf9daa4053963f781ac1be147db7bee831baa5d715239f7"
+    },
+    {
+      "name": "live-layers",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 1010,
+        "y": 0,
+        "width": 430,
+        "height": 900
+      },
+      "alt": "Layers in the production map: 1 opens Layers; 2 filters the list by name.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T14:26:45.415Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-layers.webp",
+      "width": 860,
+      "height": 1800,
+      "sha256": "da211c068cee153901a14dcd66482bfab9e86038190a76505095ca198de40295"
+    },
+    {
+      "name": "live-lease-card",
+      "path": "/maps?lease_no=55260&district_name=08&state_id=42&box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "A lease card with 3D and Compare offsets marked. Compare offsets compares nearby leases in the same field.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:18:23.244Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-lease-card.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "1968652a14b9fd7f4f31a654eca6cfc786ebbd34392a5915d918ca918ebfa3c8"
+    },
+    {
+      "name": "live-log-petrophysics",
+      "path": "/maps?box2d=BOX(-102.34%2031.86%2C-102.2%2031.925)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 629,
+        "y": 0,
+        "width": 811,
+        "height": 548
+      },
+      "alt": "Petrophysics unfolded under GWENDOLYN #2310D's log: five zones with depths, available shale-volume figures, and dashes where figures are unavailable",
+      "annotated": true,
+      "capturedAt": "2026-11-16T18:19:37.015Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-log-petrophysics.webp",
+      "width": 1622,
+      "height": 1096,
+      "sha256": "55043ca5a583f926637b1d1ea4ecadf12ec088cf2d2df89287959ace865cc073"
+    },
+    {
+      "name": "live-log-tools",
+      "path": "/maps?box2d=BOX(-102.34%2031.86%2C-102.2%2031.925)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 629,
+        "y": 0,
+        "width": 811,
+        "height": 548
+      },
+      "alt": "The Log tab's Tool menu open over the band: Pick interval (I), Pick tops (T), Add top (A) and Add interval",
+      "annotated": true,
+      "capturedAt": "2026-11-16T18:19:37.015Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-log-tools.webp",
+      "width": 1622,
+      "height": 1096,
+      "sha256": "3536854da49488fa87772294c487265ddc31d041b0a9f5c603fd607a5d0be0b3"
+    },
+    {
+      "name": "live-logs-options",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 680,
+        "y": 0,
+        "width": 760,
+        "height": 900
+      },
+      "alt": "Logs options: choose the source and log types, including gamma ray, resistivity, density, sonic and mud logs.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T15:03:02.325Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-logs-options.webp",
+      "width": 1520,
+      "height": 1800,
+      "sha256": "f2b5bbf3f9d76d1aab758f5f027af6dfaab9ecdd890698a20ae093deb863f959"
+    },
+    {
+      "name": "live-map-filters",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 820,
+        "y": 0,
+        "width": 620,
+        "height": 900
+      },
+      "alt": "The map’s Filters card: well types, wellbore and Any column narrow what the map draws.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:09:59.164Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-map-filters.webp",
+      "width": 1240,
+      "height": 1800,
+      "sha256": "b7d31f2ed39b199d7937cacfe41b1c22be73d2e1ee3d270928da973e0174fed7"
+    },
+    {
+      "name": "live-open-a-log-1",
+      "path": "/maps?box2d=BOX(-102.34%2031.86%2C-102.2%2031.925)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Step 1: the Layers card open on the right of the map, with Logs switched on in the Wells group",
+      "annotated": true,
+      "capturedAt": "2026-11-16T19:33:44.375Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-open-a-log-1.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "4c638739c17cab17904bf546118c8f83aaefd74bdd1f064fad20e225ebca3ddd"
+    },
+    {
+      "name": "live-open-a-log-2",
+      "path": "/maps?box2d=BOX(-102.34%2031.86%2C-102.2%2031.925)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 419,
+        "y": 185,
+        "width": 518,
+        "height": 588
+      },
+      "alt": "Step 2: the popup of GWENDOLYN #2310D, a well with a digital log, its footer's More open on Logs, Documents, Land & owners and RRC GIS",
+      "annotated": true,
+      "capturedAt": "2026-11-16T19:33:44.375Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-open-a-log-2.webp",
+      "width": 1036,
+      "height": 1176,
+      "sha256": "1d2f90edac14ec53b2e411bd95433f32f83d92459c78cfb3df7edbbea3e52f32"
+    },
+    {
+      "name": "live-open-a-log-3",
+      "path": "/maps?box2d=BOX(-102.34%2031.86%2C-102.2%2031.925)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 548
+      },
+      "alt": "Step 3: GWENDOLYN #2310D's log in the Log tab beside the map: the band with the well's name, API, LAS, regulatory and the logged depths, and the curve tracks below it",
+      "annotated": true,
+      "capturedAt": "2026-11-16T19:33:44.375Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-open-a-log-3.webp",
+      "width": 2880,
+      "height": 1096,
+      "sha256": "35118d4b473c4671d04f990039831318978b07759d4b12b50fa2b9b57b55acc8"
+    },
+    {
+      "name": "live-open-a-log-4",
+      "path": "/maps?box2d=BOX(-102.34%2031.86%2C-102.2%2031.925)",
+      "viewport": {
+        "width": 1440,
+        "height": 1250
+      },
+      "clip": {
+        "x": 629,
+        "y": 0,
+        "width": 811,
+        "height": 740
+      },
+      "alt": "Step 4: an interval chosen on the strip, 4,280 to 4,420 ft, its Top, Base and Thick over the strip and In the interval listing each curve below it",
+      "annotated": true,
+      "capturedAt": "2026-11-16T19:33:44.375Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-open-a-log-4.webp",
+      "width": 1622,
+      "height": 1480,
+      "sha256": "bf26cea3b39085f84952cdc19ec41089b50c72595f784c20b6a616225d83e93e"
+    },
+    {
+      "name": "live-operator-card",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "An operator’s card beside the Operators table: Zoom to, Show on map, Add layer, Show leases, Show wells and Compare, then its Totals, Production and By lease blocks",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:07:16.219Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-operator-card.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "fa106e0fd1b1e618f0a9d49024967ccf86babf527e8181bdb3f55828698acb0f"
+    },
+    {
+      "name": "live-operators-table",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 600,
+        "y": 0,
+        "width": 840,
+        "height": 900
+      },
+      "alt": "The Operators tab over Midland County: each operator totalled over its leases in view, biggest boe/d first",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:07:16.219Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-operators-table.webp",
+      "width": 1680,
+      "height": 1800,
+      "sha256": "68d80e93831348558ae8e92f3f90c6f360874e463f871b45f31e8436436fd844"
+    },
+    {
+      "name": "live-overview",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "The current Maps screen: 1 left rail; 2 search; 3 place; 4 Layers, Filters, Settings and Print; 5 Cross section; 6 Ask; 7 basemap and status; 8 draw and zoom tools; 9 Tables; 10 3D.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T15:21:15.838Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-overview.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "ee6e21f5dea404ba0b825001cf1e5b2ed416cb4f2e505756afff477c53c4a08b"
+    },
+    {
+      "name": "live-owners-portal",
+      "path": "/owners",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 288
+      },
+      "alt": "The Owner Portal’s tabs: 1 opens your Properties; Search finds producing mineral properties to add.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T18:19:37.015Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-owners-portal.webp",
+      "width": 2880,
+      "height": 576,
+      "sha256": "f34415791a298f4976ef61f8256e3ed36ae2f42fdded74e35624b0b073b55519"
+    },
+    {
+      "name": "live-owners-search",
+      "path": "/owners",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "The Owner Portal’s Search tab: 1 chooses Search; 2 searches for producing mineral properties.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:09:59.164Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-owners-search.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "5d1cde20964bc1e273298efbcfb8515f5d4b00b7696e6c7d7a3e276107226dba"
+    },
+    {
+      "name": "live-pages-index",
+      "path": "/artifacts",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 100,
+        "y": 70,
+        "width": 1240,
+        "height": 300
+      },
+      "alt": "Your pages, searched for Help demo: 1 searches titles; 2 chooses the list; 3 changes the sort. This account has no matching pages.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T19:33:44.375Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-pages-index.webp",
+      "width": 2480,
+      "height": 600,
+      "sha256": "9391114ee5380cd79914d70c007b9969f021a5138bcf36599064c0155f93f1d4"
+    },
+    {
+      "name": "live-phone",
+      "path": "/maps?box2d=BOX(-102.31%2032.255%2C-102.12%2032.365)",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "alt": "Maps on a phone: the map fills the screen above the search-or-ask box and Layers and Account controls.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T15:55:25.577Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-phone.webp",
+      "width": 780,
+      "height": 1688,
+      "sha256": "bb32f70e742c1c5a6162f78972a6e9481202f8f16ce745b935bc3e0c5e16b8a2"
+    },
+    {
+      "name": "live-popup",
+      "path": "/maps?box2d=BOX(-102.34%2031.86%2C-102.2%2031.925)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 449,
+        "y": 205,
+        "width": 443,
+        "height": 558
+      },
+      "alt": "A well popup: 1 identifies the operator; 2 identifies the field; 3 opens the well card. This screenshot shows a signed-out visit.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T15:21:15.838Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-popup.webp",
+      "width": 886,
+      "height": 1116,
+      "sha256": "ce93d0fd605909486f8845022d4022821fe90f6497cac01b6762d2bcb9b95977"
+    },
+    {
+      "name": "live-production-panel",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Production in view: 1 locks this area while you pan elsewhere.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T16:24:36.902Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-production-panel.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "fbbbe7cc437453587077bcaa1c2bf67f78c3c77aecaee5d7658503c84bb35ffa"
+    },
+    {
+      "name": "live-production-units",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Production units on the map: 1 switches the layer on; estimated producing units are colored across the survey tracts.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:09:59.164Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-production-units.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "55c589853193aaf3a18b9c4142a42cf99cc7e8d8954937ff01780e94a9049075"
+    },
+    {
+      "name": "live-record-export",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)&operator_no=217012",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 72,
+        "y": 0,
+        "width": 1368,
+        "height": 600
+      },
+      "alt": "Export from an operator’s Record tab: the same formats as Wells, for this record’s rows.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:07:16.219Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-record-export.webp",
+      "width": 2736,
+      "height": 1200,
+      "sha256": "5ac026a77c49a37c133bfdfec26537d8b4e5f2f1d3b455a4c38260b1b1d5ed4c"
+    },
+    {
+      "name": "live-record-tab",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)&operator_no=217012",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 72,
+        "y": 0,
+        "width": 1368,
+        "height": 500
+      },
+      "alt": "An operator’s Record tab: its wells, with Table lists and Map shows controls that belong to this record.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:07:16.219Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-record-tab.webp",
+      "width": 2736,
+      "height": 1000,
+      "sha256": "619d571ce286074b5e2c6eb27eb91f9a81e7257ed0c7ea333f2916d1f55a042a"
+    },
+    {
+      "name": "live-reference-layers",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 1010,
+        "y": 0,
+        "width": 430,
+        "height": 900
+      },
+      "alt": "Reference layers: Surface owners and Seismic coverage, below the other map layers.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T14:26:45.415Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-reference-layers.webp",
+      "width": 860,
+      "height": 1800,
+      "sha256": "2c2c393bbc4ba924e3aafccfbea93e0a90d91bfb492b633071d2cd28ddaf0218"
+    },
+    {
+      "name": "live-row-card",
+      "path": "/maps?box2d=BOX(-102.025%2032.0488%2C-101.785%2032.1826)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 122,
+        "y": 0,
+        "width": 1318,
+        "height": 900
+      },
+      "alt": "A permit’s card open beside the Wells table: its verbs, the Layout and Blocks menus, and the blocks of the Permit layout",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:07:16.219Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-row-card.webp",
+      "width": 2636,
+      "height": 1800,
+      "sha256": "d13370732fa17956c08f963b169b73b7c95f4bd018cdf4b1a0148b8715be8f14"
+    },
+    {
+      "name": "live-search-all",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Search results with the result-type tabs, Filters and the map footer marked.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:48:36.481Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-search-all.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "b1c637705f6b019b2afee087d04329fb5eca5f647536033db8f93a99d05cb453"
+    },
+    {
+      "name": "live-search-area",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "3: A drawn area limits the producing leases; Search area in the footer names the outline.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:48:36.481Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-search-area.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "10594e11d9467fb3ed8c207a9d760a9cebe9b009b50cc8470d226b41fc9d3384"
+    },
+    {
+      "name": "live-search-drill",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "An operator opened within Search: 1 returns to the original search; the type tabs list the operator’s records.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:48:36.481Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-search-drill.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "cbb6d912b70ae3ae813007f61b47ac8898c3157c4fca55e5493fcdd6253b5fc4"
+    },
+    {
+      "name": "live-search-filter",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "2: Producing is selected in the Search Filters card; the lease list and its count follow that choice.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:48:36.481Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-search-filter.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "761526c47a8d552e8de980500d8ab8bf80b414bad7ed409d299f35e673f8e5cc"
+    },
+    {
+      "name": "live-search-leases",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "1: Leases shows the full ranked list for pioneer, with its own Filters and Sort controls.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:48:36.481Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-search-leases.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "24148909cd0c5640baeb8f092e52835b866652febb47128178749c10509526de"
+    },
+    {
+      "name": "live-search-map",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "5: Show only these on map isolates the matching leases’ wells; Zoom to all frames them.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:48:36.481Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-search-map.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "019622c3357ff9317d7f47e98f1eda6c2bdcb1fb660b8aaf64da150d9b2bb975"
+    },
+    {
+      "name": "live-search-sort",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "4: Sort the producing leases by Daily boe, from High to low.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:48:36.481Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-search-sort.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "ad00c895c399dbacdf14ba8ec4aa82ece1a1a75c9be3002bb408d2a26b2cda44"
+    },
+    {
+      "name": "live-seismic",
+      "path": "/maps?box2d=BOX(-104%2030%2C-99%2033)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Seismic coverage on the production map, with the matching layer enabled in Layers.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T15:03:02.325Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-seismic.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "75523b4495943526e5588da1955950a823a875523b68655ac2a65d2651ffa92d"
+    },
+    {
+      "name": "live-selection-tools",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 422,
+        "y": 752,
+        "width": 469,
+        "height": 88
+      },
+      "alt": "1: Select offers Box, Shape, Wells, Survey and Owner blocks; choose a mode before drawing or picking.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T15:46:10.872Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-selection-tools.webp",
+      "width": 938,
+      "height": 176,
+      "sha256": "cd21743207ff83bb8c51da2639ec7b719ff41fda23bfddcdb203772a5f405102"
+    },
+    {
+      "name": "live-settings",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 1340
+      },
+      "clip": {
+        "x": 994,
+        "y": 0,
+        "width": 446,
+        "height": 965
+      },
+      "alt": "The Settings card: Appearance, Record cards with Right and Left, Place production, Status bar, Well popup with On click or On hover and Standard, Large or Extra large, Well marks, Well labels, and Map data… under Support",
+      "annotated": true,
+      "capturedAt": "2026-11-16T15:21:15.838Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-settings.webp",
+      "width": 892,
+      "height": 1930,
+      "sha256": "d2abc8b00649c61e94946d47c0fdbf3ce5765e4e7f089f27b875ed1941b53d3d"
+    },
+    {
+      "name": "live-start",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 960,
+        "height": 900
+      },
+      "alt": "The start drawer before sign-in: 1 chooses a county; 2 opens the Permian Basin; 3 turns on Surface owners. RRC-number lookups ask for sign-in.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T15:25:20.915Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-start.webp",
+      "width": 1920,
+      "height": 1800,
+      "sha256": "a7bf59012756bdda03e2975c9773f899433af77f747ece9a5a5a63a1730ec0e6"
+    },
+    {
+      "name": "live-style-wells",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "The Layers card with the Wells row’s style panel open and TD chosen: its colour ramp, Quantile, Equal and Custom breaks and the classes with how many wells fall in each; on the map, the wells coloured by TD, and the legend",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:07:16.219Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-style-wells.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "7238f64bdaacc66b799a149126a38eaf443c3ea861cea3241880f79113189f61"
+    },
+    {
+      "name": "live-surface-owners",
+      "path": "/maps?box2d=BOX(-102.7%2031.55%2C-101.3%2032.6)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Surface owners: 1 opens its options for owner blocks, smallest size and parcels.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T15:03:02.325Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-surface-owners.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "010a04603fa6b48db4222aac99e269337b8f58bf68f8b5ab5dff29afdae4f2f8"
+    },
+    {
+      "name": "live-table-hover",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "A lease row points to its location on the map; the table and map keep the same selection.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T19:35:05.602Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-table-hover.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "d00957ed0f6795de0d3df168d5ce7eaf19808fed4cffe89c830d1de0a84c198b"
+    },
+    {
+      "name": "live-tops-layer",
+      "path": "/maps?box2d=BOX(-103%2031.98%2C-102.3%2032.5)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "Formation tops contouring the San Andres structure across Andrews County, with its options open: the formation, Structure, Isopach or Depth, whose picks, Only wells the map shows, Contour every, and the legend saying how many wells it was built from",
+      "annotated": true,
+      "capturedAt": "2026-11-16T17:07:16.219Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-tops-layer.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "dde44002aed82caea93e0a0d798ecd1d1610ba28d4ee8c6d463bf5794219f7bf"
+    },
+    {
+      "name": "live-totals",
+      "path": "/maps?lease_no=55260&district_name=08&state_id=42&box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 30,
+        "y": 25,
+        "width": 1380,
+        "height": 360
+      },
+      "alt": "Expanded Totals: 1 restores the card after reading oil and gas components and annual figures.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T22:18:23.244Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-totals.webp",
+      "width": 2760,
+      "height": 720,
+      "sha256": "bcaea6a876135759fd39f1a12d6135b639eef5471c44bbf1021e69fb5529724d"
+    },
+    {
+      "name": "live-well-card",
+      "path": "/maps?box2d=BOX(-102.31%2032.255%2C-102.12%2032.365)&api=4231740219",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "alt": "A well record card beside the map, with its operator, field and record actions.",
+      "annotated": true,
+      "capturedAt": "2026-11-16T16:24:36.902Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "fc4a7aa",
+      "file": "images/live-well-card.webp",
+      "width": 2880,
+      "height": 1800,
+      "sha256": "3ec4c020743f898500fa785e5c49665fe342ca09072fca71bb8318aa7142c365"
+    }
+  ]
+}

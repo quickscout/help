@@ -9,7 +9,7 @@ Anyone can look around the map without an account. Search results and the data t
 ## The screen at a glance
 
 <Frame>
-  <img src="/images/maps-overview-annotated.webp" alt="The Maps screen over Midland County, numbered: 1 the left rail, 2 the search box, 3 the place control, 4 Layers, Filters, Settings and Print, 5 Cross section, 6 Ask, 7 the map style and status bar, 8 the draw tools and zoom, 9 the Tables handle" />
+  <img src="/images/live-overview.webp" alt="The current Maps screen: 1 left rail; 2 search; 3 place; 4 Layers, Filters, Settings and Print; 5 Cross section; 6 Ask; 7 basemap and status; 8 draw and zoom tools; 9 Tables; 10 3D." />
 </Frame>
 
 | # | Part | What it's for |
@@ -23,6 +23,7 @@ Anyone can look around the map without an account. Search results and the data t
 | 7 | [Bottom of the map](#bottom-of-the-map) | The background map, and the status bar. |
 | 8 | [Bottom of the map](#bottom-of-the-map) | Measuring, sketching, selecting an area, and zoom. |
 | 9 | [Data tables](#data-tables) | The **Tables** handle. |
+| 10 | [3D](#see-the-wells-in-3d) | Formation structure and well paths on a supported computer with a paid plan. |
 
 ## Left rail
 
@@ -49,7 +50,7 @@ The rail on the left opens panels in a card on the left of the map, called a dra
 The start drawer opens by itself the first time you load Maps in a session. Click the QuickScout logo, at the left end of the search box, to bring it back; click it again to close it.
 
 <Frame>
-  <img src="/images/maps-start-drawer.webp" alt="The start drawer, with Go to place, Go to RRC record, Basins and Saved scopes" />
+  <img src="/images/live-start.webp" alt="The start drawer before sign-in: 1 chooses a county; 2 opens the Permian Basin; 3 turns on Surface owners. RRC-number lookups ask for sign-in." />
 </Frame>
 
 - **GO TO — PLACE**: a county, an abstract within it, or a latitude and longitude.
@@ -57,7 +58,7 @@ The start drawer opens by itself the first time you load Maps in a session. Clic
 - **BASINS**: click a basin to frame it. **Show counties** is a switch: while it's on, every county in these basins is shaded on the map.
 - **SAVED SCOPES**: destinations you've saved on this device. **Save**, beside **Go to …**, saves one, and stays lit while that destination is saved. A scope's **×** removes it.
 - **RECENTS**: once you've opened records, the last few of them, and **See all**.
-- At the bottom: **Clear** empties what you've typed, and the **Go to …** button names where it will take you. **New leases** lists leases that recently started producing, **Surface tracts** turns that layer on or off, and **Alerts** opens your alerts.
+- At the bottom: **Clear** empties what you've typed, and the **Go to …** button names where it will take you. **New leases** lists leases that recently started producing, **Surface owners** turns that layer on or off, and **Alerts** opens your alerts.
 - At the top: links to the **Homepage**, the **Dashboard** and **Maps (previous)**, the earlier version of Maps.
 
 To find something by name, use [Search](/maps/search) instead.
@@ -90,7 +91,7 @@ Click a button to open its card; click it again, click outside, press <kbd>Esc</
 Below them, each on its own:
 
 - **Cross section** (<kbd>X</kbd>): click wells on the map, in order, and see them side by side as a cross-section. The number on the button counts its wells. This needs a paid plan. See [Cross-sections](/maps/cross-section).
-- **Ask**: ask about what's in view. Ask opens in a column on the right of the map, and its answers can mark wells, switch layers and open records. It needs a free account, and each question uses credits. See [The Ask column](/maps/ask-the-map#the-ask-column).
+- **Ask**: ask about what's in view. Ask opens in a column on the right of the map, and its answers can mark wells, switch layers and open records. Sending needs a plan that includes Full, and each question uses Ask credits. See [The Ask column](/maps/ask-the-map#the-ask-column).
 
 Every button keeps its label at every window size. On a short window the buttons get shorter, and on the shortest, **Cross section** and **Ask** move up into the group with **Layers** and **Print**.
 
@@ -104,7 +105,7 @@ Every button keeps its label at every window size. On a short window the buttons
 - On a short window the draw tools fold into one **Draw** button. Click it for the tools.
 - **+** and **−** zoom.
 - Along the bottom, the compare tray appears once you add a well, lease, operator, field or selected area to compare. **Compare *N* wells** (or leases, fields, operators or areas) opens the comparison. See [The compare tray](/maps/compare#the-compare-tray).
-- At the bottom centre, a badge appears while filters shape the map; see [The badge on the map](/maps/filters#the-badge-on-the-map). After **Ask** changes the map, an **Ask** row there lets you **Undo** it; see [Undo what the agent changed](/maps/ask-the-map#undo-what-the-agent-changed). While you select an area, the bar there offers **Box**, **Shape**, **Wells** and **Survey**.
+- At the bottom centre, a badge appears while filters shape the map; see [The badge on the map](/maps/filters#the-badge-on-the-map). After **Ask** changes the map, an **Ask** row there lets you **Undo** it; see [Undo what the agent changed](/maps/ask-the-map#undo-what-the-agent-changed). While you select an area, the bar there offers **Box**, **Shape**, **Wells**, **Survey** and **Owner blocks**.
 
 ## Data tables
 
@@ -128,13 +129,13 @@ The tables are also where you export wells, leases and production in bulk. To ex
 ### The well popup
 
 <Frame>
-  <img src="/images/well-popup.webp" alt="The popup of a producing horizontal well, GWENDOLYN #2310D, in the Standard size: its status with Edit, its operator, field and API with its Copy icon, the lease's totals to date, per day now and over 12 months, the wellbore with All perforations and tops, the dates, and View well, Compare and More" />
+  <img src="/images/live-popup.webp" width="443" alt="A well popup: 1 identifies the operator; 2 identifies the field; 3 opens the well card. This screenshot shows a signed-out visit." />
 </Frame>
 
 - At the top: the kind of well and its status, **Edit** and **✕**. Then its lease and well number, its operator, its field, and its API, county and district. Click the lease, operator, field or county to open its card. The Copy icon beside the API copies it.
 - **Edit**: correct this well's data, or add your own. Your team sees your changes. This needs a paid plan; see [My Wells](/maps/my-wells).
 - The lease's production, oil in bbl and gas in mcf: **To date**, **Per day now** and the last **12 months**. The RRC reports oil by lease, so every well on a lease shows the same figures. You need to be signed in to see them.
-- The wellbore: total depth, lateral length and elevation, and where the well is perforated and in what. **All perforations and tops** opens both lists in the popup, with **Edit tops** for your formation tops; see [Formation tops](/maps/formation-tops).
+- The wellbore: total depth, lateral length and elevation, and where the well is perforated. **Zone** names the reservoir from the field's filed name, when it names one; it is not inferred from the perforations. **All perforations and tops** opens both lists in the popup, with **Edit tops** for your formation tops; see [Formation tops](/maps/formation-tops).
 - The well's dates: permitted, spudded, plugged, completed, and its first and last production. A date that isn't on file shows a dash.
 - At the bottom: **View well** opens the well's card and closes the popup. **Compare** puts the well in the compare tray, and stays lit while it's there. **More** holds the rest:
   - **Logs** opens the well's log beside the map, or the well's card at its logs when there's nothing to open there; see [Well logs on the map](/maps/well-logs). It reads *None* when the well has no logs on file.
@@ -143,3 +144,17 @@ The tables are also where you export wells, leases and production in bulk. To ex
   - **RRC GIS** opens the well in the RRC's own map viewer, in a new tab.
 
 To make the popup bigger or smaller, choose its size under **WELL POPUP** in [Settings](/maps/settings#well-popup): **Standard**, the default, **Large** or **Extra large**. Every size shows the same facts in the same places.
+
+## See the wells in 3D
+
+On a supported computer with a paid Maps plan, **3D** opens beneath the area in view; on a lease card it opens that lease’s wells. See [3D subsurface](/maps/subsurface-3d) for views, path evidence and controls.
+
+## Maps on a phone
+
+A phone has its own full-screen map layout. The box at the bottom searches or asks; **Layers** and **Account** sit beside it. Ask's answer appears above the box. Opening a record fills the screen with its card; **‹ Map** takes you back.
+
+<Frame>
+  <img src="/images/live-phone.webp" width="390" alt="Maps on a phone: the map fills the screen above the search-or-ask box and Layers and Account controls." />
+</Frame>
+
+An iPad keeps the desktop layout. Narrowing a desktop window does not turn it into the phone layout. 3D is not offered on phones or iPads.

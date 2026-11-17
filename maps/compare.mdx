@@ -19,28 +19,28 @@ Set up to 12 wells side by side, or 12 leases, fields, operators or selected are
     Open a well's [card](/maps/records) and click **Compare**. The button is now pressed, and the compare tray appears at the foot of the map with the well in it.
 
     <Frame>
-      <img src="/images/compare-wells-1.webp" alt="The sample well’s card with Compare pressed, and the compare tray at the foot of the map holding that well" />
+      <img src="/images/live-compare-wells-1.webp" alt="The sample well’s card with Compare pressed, and the compare tray at the foot of the map holding that well" />
     </Frame>
   </Step>
   <Step title="Add the wells to set beside it">
     Click another well on the map and click **Compare** in its popup, or open its card and click **Compare** there. Each well joins the tray, in the order you add them.
 
     <Frame>
-      <img src="/images/compare-wells-2.webp" alt="Another well’s popup on the map, with View well, Compare and More, and the compare tray below holding the first well" />
+      <img src="/images/live-compare-wells-2.webp" alt="Another well’s popup on the map, with View well, Compare and More, and the compare tray below holding the first well" />
     </Frame>
   </Step>
   <Step title="Open the comparison">
     Click **Compare *N* wells** on the tray, such as *Compare 3 wells*. The **Compare** tab opens beside the map, and the data tables open with it if they were shut.
 
     <Frame>
-      <img src="/images/compare-wells-3.webp" alt="The compare tray holding three wells, each with its name and a line about it, and the Compare 3 wells, Zoom to, Clear and Hide buttons" />
+      <img src="/images/live-compare-wells-3.webp" alt="The compare tray holding three wells, each with its name and a line about it, and the Compare 3 wells, Zoom to, Clear and Hide buttons" />
     </Frame>
   </Step>
   <Step title="Read the comparison">
     The **Production** chart draws the wells on one plot, each from its first producing month. The line under the controls says what's drawn. Under the chart, the facts grid puts each well in a column, with every figure's difference from the first well.
 
     <Frame>
-      <img src="/images/compare-wells-4.webp" alt="The Compare tab for the three wells: the band, the Production controls and their cumulative oil overlaid, then the facts grid with a column for each well and its differences from the first" />
+      <img src="/images/live-compare-wells-4.webp" width="821" alt="The Compare tab for the three wells: the band, the Production controls and their cumulative oil overlaid, then the facts grid with a column for each well and its differences from the first" />
     </Frame>
   </Step>
 </Steps>
@@ -60,6 +60,16 @@ Set up to 12 wells side by side, or 12 leases, fields, operators or selected are
 | Ask | Ask it to compare wells, leases, fields or operators, and it fills the tray. See [The place card and Ask](/maps/ask-the-map). |
 
 To take a record out, click the same button again (**Compare**, or **Remove from compare** in the search panel), or the record's **×** on the tray.
+
+## Compare a lease with its offsets
+
+On a lease's card, click **Compare offsets**. QuickScout finds up to 11 nearby leases in the same field with monthly production on file, adds them with your lease, and opens the comparison.
+
+These replace the leases already in the tray. Wells, fields and operators stay. If leases were replaced, **Undo** in the message restores them. The message also tells you when the field has fewer offsets to compare.
+
+<Frame>
+  <img src="/images/live-compare-offsets.webp" alt="Months on production compares the lease and its offsets at 3, 6, 9, 12, 18 and 24 months." />
+</Frame>
 
 ## The compare tray
 
@@ -86,7 +96,7 @@ When the drawer and the tables leave the map too little room, the tray shows onl
 
 ## The Compare tab
 
-**Compare *N* wells**, on the tray, opens the tab. While the tray holds records, a **Compare** tab also sits on the row of table tabs, with how many records it holds. The tab never changes your own tabs or their filters.
+**Compare *N* wells**, on the tray, opens the tab. While the tray holds records, a **Compare** tab also sits on the row of table tabs. The tab never changes your own tabs or their filters.
 
 The band at the top says what's compared, such as *Compare 3 wells*, with the kind chips when the tray holds more than one kind. Then:
 
@@ -113,6 +123,12 @@ At first the chart is **Overlaid**, **Cum**, **Log**, **Oil**, **From first mont
 
 A record that can't be drawn one way says why. An operator, a field or an area has no lateral total, so it isn't drawn **Per 1,000 ft**. An area's production is its leases', each counted whole.
 
+### Months on production
+
+For leases, **Months on production** reads cumulative production at 3, 6, 9, 12, 18 and 24 months. It follows the chart's phase and normalization. **Export CSV** saves oil, gas and boe at each point, with the units in the column names.
+
+Month 1 is the first reported month with oil or gas, including a part month. A missing month adds nothing. A lease that has not reached a point says so; one that started before 1993 has no first month in this monthly record and says why its figures are unavailable.
+
 ### Map
 
 **Map**, below the chart, is closed at first. Open it to see the records as numbered dots on a small map, in their colors. An operator has no one place on the map, so operators have none.
@@ -120,7 +136,7 @@ A record that can't be drawn one way says why. An operator, a field or an area h
 ### The facts grid
 
 <Frame>
-  <img src="/images/compare-tab-facts.webp" alt="The facts grid for three wells: each column with its number, View well, Baseline and Remove, one well chosen as the baseline, and under every other figure its difference from it, with ▲ where it is better" />
+  <img src="/images/live-compare-tab-facts.webp" alt="The facts grid for three wells: each column with its number, View well, Baseline and Remove, one well chosen as the baseline, and under every other figure its difference from it, with ▲ where it is better" />
 </Frame>
 
 - One column per record, in the tray's order. Each column head has the record's number (①, ②…), its mark and its name, and **View well** (or **View lease**, **View field**, **View operator** or **View area**), **Baseline** and **Remove**. **View area** makes the area the selection on the map and opens its card.
@@ -144,6 +160,6 @@ What's in the tray is remembered for your account and project. It's still there 
 
 ## Compare production, in Analyze
 
-The Leases table has a quicker chart of its own. Tick up to 12 leases and click **Compare production** in the selection bar: **Analyze** opens a **Compare** tab with their monthly production on one chart. It charts only the ticked leases, and goes when you close it. See [Compare production](/maps/charts#compare-production).
+The Leases table has a quicker chart of its own. Tick up to 12 leases and click **Compare production** in the selection bar: the analysis panel opens a **Compare** tab with their monthly production on one chart. It charts only the ticked leases, and goes when you close it. See [Compare production](/maps/charts#compare-production).
 
 The compare tray is different: it holds wells, leases, fields, operators and areas, keeps them until you take them out, and sets their facts side by side as well as their production.

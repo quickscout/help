@@ -4,51 +4,39 @@ sidebarTitle: "Search results"
 description: "Read what a search found, drill into an operator, field or lease, narrow with filters, sort, and show only the matches on the map."
 ---
 
-Type in the [search box](/maps/search) and press <kbd>Enter</kbd>. The data tables open on a Search tab named after your words, such as *“chisholm”*. It lists every lease, well, field and operator your words found, and marks the best match.
+Type in the [search box](/maps/search) and press <kbd>Enter</kbd>. The data tables open on the **Search** tab. It lists every lease, well, field and operator your words found, and marks the best match.
 
 You need a free account to see search results. See [Plans & access](/get-started/plans).
 
 <Frame>
-  <img src="/images/maps-search-results.webp" alt="The Search tab for Pioneer beside the map: the result count, Searching Statewide and the best match, the All, Leases, Wells, Fields and Operators tabs, Filters, Sort, Only these on map and Zoom to all, then the Leases and Wells sections" />
+  <img src="/images/live-search-all.webp" alt="Search results with the result-type tabs, Filters and the map footer marked." />
 </Frame>
 
 The Search tab has its own filters and sort, so your Wells and Leases tabs and their filters stay as they were. It stays on the tab strip while the search is on. Clearing the search removes it, and it isn't kept for your next visit.
 
 ## The heading
 
-- The count: *128 results for “chisholm”*, or *40 leases for “chisholm”* on a type tab. A **+** after the number means there were too many wells to count.
-- Where it searches: *Searching Statewide*. Click **Statewide** to search only the part of the map you can see now; the line then reads *Searching the map area*, and clicking **the map area** searches all of Texas again. A county, a circle or an area you drew is named instead, such as *Searching Dickens County*.
-- The best match: **Best match**, then the mark and name of the record QuickScout thinks you were after, such as a producing operator whose name starts with your words, or the busiest producing lease on screen. Click its name to open it the way its row does. Its row in the list says **Best match** too.
+The strip tab reads **Search**. The heading shows your search words; after you drill into a result, it shows the way back and the record you opened. Counts are on the type tabs. The best result is marked **Best match** in its row.
+
+Where you search is controlled by **Search area** in the footer. Click **Statewide** to use the **Visible map**, or click **Visible map** to return to statewide results. A visible-map area is fixed when chosen; panning does not silently change it.
 
 ## Type tabs
 
-Under the heading: **All**, **Leases**, **Wells**, **Fields** and **Operators**, each with how many it holds. A tab with nothing in it is greyed out.
+**All**, **Leases**, **Wells**, **Fields** and **Operators** show their result counts. A type with no results is greyed out.
 
 ### All
 
-Four sections, in the same order as the search panel: **Leases**, **Wells**, **Fields** and **Operators**. Each lists its first few results, the ones named for your words first. **See all** and the section's count, such as *See all 115*, opens that type's tab.
-
-Big counts are explained under the rows. A search for *chisholm* may find 115 leases of which only 24 are called Chisholm; the line under them then reads *91 leases run by the operators below*. Click the line to open the Leases tab at those 91. Other lines say *… in the fields below*, *… in the fields or run by the operators below*, *… that match on another column*, and under Fields, *… fields of the leases above*.
+The section containing the best match comes first. Each section shows a preview and says how much is visible, for example *Showing 4 of 81 · View all ›*. **View all** opens that type's full list.
 
 ### Leases and Wells
 
-Each lists everything **All** counted for it, in two lists:
-
-- **Named “‹words›”**: the ones whose own name has your words.
-- **Not named “‹words›”**: the ones that matched another way. A line under the heading says how, such as *Matched on their operator.*, *Matched on their field.* or *Matched on another detail (county or number).*
-
-Each list shows 25 at a time. **Show 25 more** adds the next 25.
-
-On the **Wells** tab, wells you've corrected or added in [My Wells](/maps/my-wells) come first, under **Your wells**.
+Each type is one list. With **Best match** sorting, records named for your words come before records matched through another detail. **Show 25 more** extends the list.
 
 ### Fields and Operators
 
-- **Fields** lists every field holding a lease your words matched. Fields named for your words come first; the rest follow under **Not named “‹words›”**, with a line such as *Matched on their leases' operators.* Each field says how many of its leases matched, such as *8 of 15 leases*.
-- **Operators** lists the operators whose names have your words.
+Fields and operators use the same list layout. A field can match through its leases, even when its own name differs from your words.
 
-<Tip>
-  Search again while a type tab is open, and the new search opens on the same tab.
-</Tip>
+**Exact matches only** keeps records named for your search words. It is a name restriction, not a promise that every other detail is identical. The control does not narrow the members of a record you have drilled into.
 
 ## What a row shows
 
@@ -66,7 +54,7 @@ When the list is wide, for example after **Full screen**, the rows line up in co
 - To open its card instead, hover the row and click **Open operator**, **Open field** or **Open lease** at its right end, or hold <kbd>⇧</kbd> and click the row.
 
 <Frame>
-  <img src="/images/search-results-drill.webp" alt="The Search tab for chisholm, drilled into CHISHOLM OPERATING, INC.: the way back to “chisholm”, Open operator, and the operator’s leases, wells and fields" />
+  <img src="/images/live-search-drill.webp" alt="An operator opened within Search: 1 returns to the original search; the type tabs list the operator’s records." />
 </Frame>
 
 At a drill level, the top of the tab shows the way back: your words, then each level you came through, such as *← “chisholm” › CHISHOLM OPERATING*. Click your words or a level to go back up, or press <kbd>Backspace</kbd> or <kbd>Alt</kbd> + <kbd>←</kbd>. **Open operator** (or **Open field**, **Open lease**) beside the name opens its card.
@@ -79,21 +67,21 @@ Click **Filters**, under the type tabs. Each tab has its own:
 
 | Tab | Filters |
 |---|---|
-| **All** | **County**, **Operator**, **Status**, **Area** |
-| **Leases** | **County**, **Operator**, **Field**, **Status**, **Daily boe**, **Area** |
-| **Wells** | **County**, **Operator**, **Field**, **Status**, **Well type**, **Wellbore**, **Last produced**, **Area** |
-| **Fields** | **County**, **Operator**, **Status**, **Daily boe**, **Area** |
-| **Operators** | **County**, **Field**, **Status**, **Daily boe**, **Area** |
+| **All** | **County**, **Operator**, **Status**, **Search area** |
+| **Leases** | **County**, **Operator**, **Field**, **Status**, **Daily boe**, **Search area** |
+| **Wells** | **County**, **Operator**, **Field**, **Status**, **Well type**, **Wellbore**, **Last produced**, **Search area** |
+| **Fields** | **County**, **Operator**, **Status**, **Daily boe**, **Search area** |
+| **Operators** | **County**, **Field**, **Status**, **Daily boe**, **Search area** |
 
 - Tick a value to keep only those results. Each value says how many results it would leave. Ticking two values in one filter keeps either one; ticks in different filters narrow each other.
 - A long list shows its top five; **Show all** and its count lists the rest. The box at the top, such as *Find a county, operator or field…*, finds a value in every filter at once.
 - **Status** is **Producing** or **Not producing**. **Daily boe** comes in bands from *1,000+ boe/d* down to *Under 10 boe/d* and *No current rate*.
 - **Last produced** (Wells) has a bar for each year. Click a bar, or drag across several for a range.
-- **Area** is one of **Statewide**, **In current map view**, **Within 50 mi of map center**, **Within 100 mi of map center** and **An area you draw on the map**. A map view or circle is fixed when you pick it; moving the map afterwards doesn't change it.
+- **Search area** is one of **Statewide**, **Visible map**, **Within 50 mi of map center**, **Within 100 mi of map center** and **An area you draw on the map**. A map view or circle is fixed when you pick it; moving the map afterwards doesn't change it.
 
-What you've picked shows as chips under the buttons, such as *Irion Co.*, *Producing* or *Map area*. Each chip's **×** removes it, and **Clear all** removes them all. A pick that doesn't apply to the tab you're on stays as a faded chip that says where it does, such as *· wells only*.
+The **Filters** button counts the active choices. Open the card to change or remove them; **Clear all** removes the refinements.
 
-On a narrow panel the filters open over the results. To get back to the list, click the button at the bottom, such as *Show 166 leases*, or **Close** at the top. On a wide panel they stand beside the results instead; click **Filters** again to put them away.
+Filters uses the tables’ persistent card. Keep it **Left of the map** or **In the tables** with the choice at its foot. It stays open while you pan, open a record or change tabs. Close it with its ×, Escape, or **Filters**.
 
 <Note>
   These filters belong to the search. Your own Wells and Leases filters, and the map's **Filters** card, aren't changed.
@@ -101,9 +89,9 @@ On a narrow panel the filters open over the results. To get back to the list, cl
 
 ### Draw an area
 
-Choose **An area you draw on the map** under **Area**. Click the map to place each corner, then double-click to finish. While you draw, clicking the map doesn't open wells; <kbd>Esc</kbd> gives up.
+Choose **An area you draw on the map** under **Search area**. Click the map to place each corner, then double-click to finish. While you draw, clicking the map doesn't open wells; <kbd>Esc</kbd> gives up.
 
-The results narrow to the area. A dashed violet outline marks it on the map, its chip reads *Drawn area*, and the heading says *Searching the area you drew*. Click the chip's **×** to remove it.
+The results narrow to the area. A dashed violet outline marks it on the map, and the footer names the drawn area. Click that name to open **Filters**, then choose another **Search area**, such as **Statewide**.
 
 The outline narrows only this search. To gather everything inside an area of the map on one card, use [Select an area](/maps/selection) instead.
 
@@ -116,35 +104,35 @@ The outline narrows only this search. To gather everything inside an area of the
     Search for a name, such as *pioneer*, and press <kbd>Enter</kbd>. On the Search tab, click **Leases**.
 
     <Frame>
-      <img src="/images/narrow-results-1.webp" alt="The Search tab for pioneer on its Leases tab: the leases named “pioneer”, then the ones not named for it, with how they matched" />
+      <img src="/images/live-search-leases.webp" alt="1: Leases shows the full ranked list for pioneer, with its own Filters and Sort controls." />
     </Frame>
   </Step>
   <Step title="Keep only producing leases">
     Click **Filters**. Under **Status**, tick **Producing**. The list and its count update at once.
 
     <Frame>
-      <img src="/images/narrow-results-2.webp" alt="The Search tab’s Filters over the Leases list, with Producing ticked under Status and the count updated" />
+      <img src="/images/live-search-filter.webp" alt="2: Producing is selected in the Search Filters card; the lease list and its count follow that choice." />
     </Frame>
   </Step>
   <Step title="Draw your area">
-    Under **Area**, choose **An area you draw on the map**. Click the map at each corner, then double-click to finish.
+    Under **Search area**, choose **An area you draw on the map**. Click the map at each corner, then double-click to finish.
 
     <Frame>
-      <img src="/images/narrow-results-3.webp" alt="A dashed violet outline drawn on the map, the results narrowed to the area you drew, and the Producing and Drawn area chips under the Search tab’s buttons" />
+      <img src="/images/live-search-area.webp" alt="3: A drawn area limits the producing leases; Search area in the footer names the outline." />
     </Frame>
   </Step>
   <Step title="Sort by today's rate">
     Click **Sort**, choose **Daily boe**, and keep **High to low**. The busiest leases are now at the top.
 
     <Frame>
-      <img src="/images/narrow-results-4.webp" alt="The Sort menu over the narrowed Leases list: Best match, Daily boe chosen, Cumulative boe, Distance from map center and Name, with High to low and Low to high" />
+      <img src="/images/live-search-sort.webp" alt="4: Sort the producing leases by Daily boe, from High to low." />
     </Frame>
   </Step>
   <Step title="Show only these on the map">
-    Click **Only these on map**. Every other well is hidden, so only these leases' wells are drawn. Click **Zoom to all** to frame them.
+    Click **Show only these on map**. Every other well is hidden, so only these leases' wells are drawn. Click **Zoom to all** to frame them.
 
     <Frame>
-      <img src="/images/narrow-results-5.webp" alt="Only these on map lit in the Search tab’s toolbar, and the map framed on the search’s wells inside the drawn area, every other well hidden" />
+      <img src="/images/live-search-map.webp" alt="5: Show only these on map isolates the matching leases’ wells; Zoom to all frames them." />
     </Frame>
   </Step>
 </Steps>
@@ -155,22 +143,22 @@ Click **Sort**. The button says the order in force, such as *Sort: Best match*.
 
 | Sort | Order |
 |---|---|
-| **Best match** | Named first, then what is on screen. The Leases, Wells and Fields tabs keep their **Named** and **Not named** lists. |
+| **Best match** | Named first, then what is on screen. Each type remains one list. |
 | **Daily boe** | Today's rate: **High to low** or **Low to high**. Anything producing comes before what isn't, either way. |
 | **Cumulative boe** | Lifetime production, **High to low** or **Low to high**. Wells tab only. |
 | **Distance from map center** | **Nearest first** or **Farthest first**. Re-sorts as you pan. |
 | **Name** | **A to Z** or **Z to A**. |
 
-On a type tab, any order but **Best match** makes one ranked list, with a line over it saying what it is, such as *228 leases · highest daily boe first*. A line under that says how many are named for your words and how the rest matched. On **All**, each section lists its first few in that order.
+Every type tab is one ranked list. On **All**, each section previews its results in the chosen order.
 
 ## On the map
 
-The matches are always drawn in violet on the map; see [While a search is on](/maps/search#while-a-search-is-on). The Search tab adds two buttons at the right end of its toolbar:
+The matches are always drawn in violet on the map; see [While a search is on](/maps/search#while-a-search-is-on). The Search tab keeps its map controls in the footer:
 
-- **Only these on map** hides every other well, so only the search's wells are drawn. Click it again to bring the other wells back. It works for up to 30,000 wells; narrow a bigger search first. When a search is too broad to mark on the map at all, the button's place reads *Too many to mark on the map*.
+- **Show only these on map** hides every other well, so only the search's wells are drawn. Click it again to bring the other wells back. It works for up to 30,000 wells; narrow a bigger search first. When a search is too broad to mark on the map at all, a note in the footer says *Too many to mark on the map*.
 - **Zoom to all** moves the map to take in every match.
 
-On a narrow panel the toolbar wraps onto a second line, so both buttons are still there.
+The footer uses a second line when its controls cannot fit on one line.
 
 Filters, sorting and drilling down never move the map. **Zoom to all** is the only button here that does.
 
@@ -186,7 +174,9 @@ Hover a row and click **Compare** at its right end, or press <kbd>c</kbd> on a r
 
 ## While map data downloads
 
-The search reads map data kept on this device. Until that has downloaded, you still get results, read over your connection. **Only these on map** waits for the download, and a note under the list says *The map can show only these once its data has loaded.* The count in the search box, such as *57 of 829 on screen*, arrives once the download finishes too. If you have wells of your own in [My Wells](/maps/my-wells), the note may say *Your wells are not searched until the map’s data has loaded.* instead.
+The search can read data kept on this device or ask the server over your connection. While a copy downloads, **Show only these on map** may wait for it; the footer explains why. The count in the search box, such as *57 of 829 on screen*, can arrive later too.
+
+If this device cannot keep map data, or you have turned that option off, the footer says so. Waiting will not enable the control in that case. See [Map data on this device](/maps/offline) for the available choices. If a server answer leaves out your [My Wells](/maps/my-wells) changes, the search names that limitation.
 
 If the results can't be read at all, the tab shows one note, *The search is waiting for its files.*, with the reason and what to do: **Download now**, **Try again**, or **Map data…**. When the QuickScout server isn't answering, the note says so instead. See [Map data on this device](/maps/offline).
 
@@ -197,12 +187,12 @@ If the results can't be read at all, the tab shows one note, *The search is wait
     Check the spelling, or try fewer words. A search needs at least three letters.
   </Accordion>
   <Accordion title="Nothing matches with these filters">
-    Your picks left nothing. Click **Clear filters** in the message, or remove chips one at a time with their **×**.
+    Your picks left nothing. Click **Clear filters** in the message, or open **Filters** to remove individual choices.
   </Accordion>
   <Accordion title="A type tab is greyed out">
     Nothing of that type matched your words. Try **All**, or search with fewer words.
   </Accordion>
-  <Accordion title="Only these on map is greyed out">
+  <Accordion title="Show only these on map is greyed out">
     Either the matches aren't on the map yet (give it a moment, or see [While map data downloads](#while-map-data-downloads)), or there are more than 30,000 wells. Narrow the search with **Filters** first.
   </Accordion>
   <Accordion title="The search is waiting for its files">

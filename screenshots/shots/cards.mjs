@@ -488,7 +488,7 @@ export default [
                     await greyEnterprise(page);
                     await parkPointer(page);
                 },
-                annotate: [{ at: '[aria-label="Row detail"] button[aria-label="Compare"][aria-pressed="true"]', n: 1, side: 'right' }],
+                annotate: [{ at: '[aria-label="Row detail"] button[aria-label="Compare"][aria-pressed="true"]', n: 1, side: 'bottom' }],
             },
             {
                 name: 'compare-wells-2',
@@ -534,14 +534,14 @@ export default [
                     await page.locator(H.tray).getByRole('button', { name: 'Compare 3 wells' }).click();
                     await page.getByRole('button', { name: 'Differences only' }).waitFor({ timeout: 60_000 });
                     await widePanel(page);
-                    await page.locator('[class*="compareGrid"][class*="__delta"]').first().waitFor({ timeout: 120_000 });
+                    await page.locator('[class*="compareGrid"][class*="delta"]').first().waitFor({ timeout: 120_000 });
                     await page.waitForFunction(() => !document.querySelector('#maps-data-panel [aria-label="reading"]'), null, { timeout: 120_000 }).catch(() => {});
                     await page.waitForTimeout(4_000);
                     await parkPointer(page);
                     // The footer's note on where the rows were read is left out of frame.
                     return panelClip(page, 870);
                 },
-                annotate: [{ at: '[class*="compareGrid"][class*="__delta"]', n: 4, side: 'bottom' }],
+                annotate: [{ at: '[class*="compareGrid"][class*="delta"]', n: 4, side: 'left' }],
             },
             {
                 name: 'compare-tab-facts',
@@ -571,7 +571,7 @@ export default [
                 },
                 annotate: [
                     { at: '[role="columnheader"] button[aria-pressed="true"]', n: 1, side: 'bottom' },
-                    { at: (page) => page.locator('[class*="compareGrid"][class*="__delta"]').filter({ hasText: '▲' }).first(), n: 2, side: 'left' },
+                    { at: (page) => page.locator('[class*="compareGrid"][class*="delta"]').filter({ hasText: '▲' }).first(), n: 2, side: 'left' },
                 ],
             },
         ],

@@ -9,15 +9,19 @@ npm install
 npm run dev -- --port 3333 --no-open
 npm run validate
 npm run check
+npm run shots:test
+npm run shots:check
 ```
 
 Reuse an existing preview if one is running. Strict validation must finish without warnings or errors; the link check must find no broken internal links. Also review changed pages at desktop and narrow widths.
+
+With the preview running on port 3333, `npm run preview:check` checks five representative guides at desktop and phone widths, in light and dark themes. Pass page paths to check other guides, for example `npm run preview:check -- maps/tour maps/compare`. It checks loaded images, horizontal overflow and browser errors, and saves full-page images under ignored `screenshots/.auth/preview/` for visual review. These are screenshots of the help site, not replacements for app captures.
 
 ## Keep guides useful
 
 - Start with the task, required access and shortest path to a result. Use the app's exact button labels.
 - Keep paragraphs short. Put optional controls after the main steps; use tables for comparisons and accordions for troubleshooting.
-- Verify behavior in the sibling `strawn` app. Its code is the source of truth; internal design documents and API contracts can lag implementation.
+- Read the deployed commit from `https://quickscout.io/api/health`, then verify behavior at that revision in the sibling `strawn` app. Local HEAD may include unreleased changes. Code is the source of truth; internal design documents and API contracts can lag implementation.
 - Check sign-in and plan gates, defaults, limits, saved settings and failure messages. Don't imply planned features are available.
 - Keep existing page paths and section anchors when editing: the app and customers link to them.
 - Add new pages to `docs.json` and link them from the related task guide.
@@ -39,25 +43,31 @@ Keep MDX comments outside lists and tables, with blank lines on either side. Bef
 
 ## Screenshots
 
-`screenshots/shots.mjs` captures the running app with Playwright and writes WebP images at 2× resolution. Controls are opened by their accessible button names.
+`screenshots/shots.mjs` captures the running app with Playwright and writes WebP images at 2× resolution. Controls are opened by their accessible button names. Use production for public guides; `screenshots/shots/production.mjs` contains the current production recipes.
 
 ```bash
 npx playwright install chromium
-BASE_URL=http://localhost:3004 npm run shots:login
-BASE_URL=http://localhost:3004 npm run shots -- maps-layers maps-printing maps-well-labels
+npm run shots:login
+SHOTS_MODULE=production EXPECT_COMMIT=fc4a7aa npm run shots -- live-layers live-logs-options live-phone
 ```
 
-Use the existing local app server to capture checkout behavior. Without `BASE_URL`, captures use `https://quickscout.io`; its login is separate. Login sessions and failure images live in ignored `screenshots/.auth/`. Never commit them.
+Replace `EXPECT_COMMIT` with the production revision being reviewed. The runner checks `/api/health` before opening the browser and fails on a different build, no matching shot names, a missing required session, a failed capture or failed cleanup. A walkthrough name runs all its steps. Selecting one of its step names also runs the whole walkthrough.
 
-A `{/* screenshot: <name> — note */}` marker is replaced with a `<Frame>` when its capture succeeds. Later runs replace the image, and update the alt text if the shot's has changed. A missing demo fixture is a reason to leave a marker, not invent a screenshot.
+Without `BASE_URL`, captures use `https://quickscout.io`. A local app can be selected with `BASE_URL=http://localhost:3004`; it has a separate login and must not be used as evidence of what has shipped. Login sessions, per-run capture records and failure images live in ignored `screenshots/.auth/`. Never commit them. `AUDIT.md` records the production walkthroughs exercised and any examples deliberately left as written instructions.
+
+A `{/* screenshot: <name> — note */}` marker is replaced with a `<Frame>` when its capture succeeds, on every page that uses it. Later runs replace the image and update its alt text everywhere. Instructions must stand on their own. If an optional image requires unavailable demo data, keep the section text-only and record that decision in `AUDIT.md`; never invent the interface or its data.
+
+Review every image at its published size for accurate callouts, legible text, loading states and private data. After review, record its URL, deployed commit, capture time, viewport, crop, dimensions and SHA-256 hash in `screenshots/production-captures.json`, using the corresponding ignored `capture-*.json` record. `npm run shots:check` verifies the reviewed hashes and linked image files and reports remaining markers. `npm run shots:check -- --complete` also fails if any public screenshot placement remains pending.
 
 ### Annotated walkthroughs
 
-A shot's `annotate` list draws a ring and a numbered badge on each control it names, just before the capture. On a walkthrough page, a step's number is its badge's number. Point at controls through the app's help anchors (`data-help="…"`, listed in strawn's `src/app/(app)/maps/help/anchors.ts` and mirrored as `H` in `shots.mjs`): the in-app Help points at the same ones, so a guide and the app agree. Rename an anchor in both repositories together.
+A shot's `annotate` list draws a ring and, when space allows, a numbered badge on each control it names, just before the capture. On a walkthrough page, a numbered badge matches its step. Use a ring alone when a badge would cover useful information. Point at controls through the app's help anchors (`data-help="…"`, listed in strawn's `src/app/(app)/maps/help/anchors.ts` and mirrored as `H` in `screenshots/lib.mjs`): the in-app Help points at the same ones, so a guide and the app agree. Rename an anchor in both repositories together.
+
+Annotations must fit inside the captured crop. The helper rejects a missing or clipped target and keeps its badges inside the image. Also check that badges leave nearby labels and figures readable. Change the crop or callout placement when it fails; do not redraw the app to make a screenshot fit. Access controls retain their actual state. Phone captures use a phone device profile, since a narrow desktop browser does not show the phone UI.
 
 ### Writes and demo fixtures
 
-The capture script blocks saved map-workspace reads and writes, and every other write a shot could make by walking through a feature (well edits, tops, depth records, Ask turns, synopses, pages, deals, claims, alerts). Any other non-GET request is printed once, so a new one gets noticed.
+The capture script blocks saved map-workspace reads and writes and known write routes for well edits, tops, depth records, Ask turns, synopses, pages, deals, claims, alerts, account changes and billing. Other non-GET requests are printed once for review; this is not a blanket block on every possible write. The production recipes added on 2026-11-16 require no saved fixtures or credit-spending requests.
 
 A picture that needs something saved in the account (a well of your own, a correction, an Ask answer, a published page) makes it inside its own shot and takes it away again in the shot's `after`: the shot lets only that route through the write block (`allowWrites`), names what it makes **Help demo — …** (a well: lease *HELP DEMO*), and records it in `screenshots/.auth/fixtures.json` until it is gone. A run that dies part-way leaves the record behind: remove what it lists by hand (a trashed page stays in the account's Trash for 30 days). Ask turns use the account's credits, so the Ask shots spend one turn per run.
 
