@@ -6,29 +6,39 @@ description: "See what the map view holds at a glance, and ask the map assistant
 
 Two tools answer the question "what's here?":
 
-- The place card lists the leases producing in the view, the busiest operators and fields, and two questions worth asking. It's free.
+- The place card summarizes the wells and leases in view, including a typical Texas well’s first years on production. It’s free.
 - **Ask** is the map's assistant. Type a question in plain English. It answers in a column beside the map, and can fly the map, switch layers, mark wells and open records when its answer is ready. Each question uses credits.
 
 <Note>
   - The place control and **Zoom to county** work for everyone, signed in or not.
   - The card's lists and production figures need a free account. See [Sign in](/get-started/sign-in).
   - Ask needs Full and available Ask credits.
-  - Opening a well, lease, operator, field or county card needs a [paid plan](/get-started/plans). That includes **View county**.
+  - A [paid plan](/get-started/plans) opens record cards directly from the map, including **View county**. With a free account, you can open them while the data tables or another record card are open.
 </Note>
 
 <span id="the-summary" />
 
 ## The place card
 
-The place control sits at the top centre of the map. It names the county you're looking at, with its RRC district above, or the basin or play when you're zoomed out. Beside the name is what the wells in view produce, like *Oil 632 bbl/d · Gas 40 mcf/d*. Where nothing in view produces, it says *No production*.
+The place control sits at the top centre of the map. It names the county you're looking at, with its district where available, or the basin or play when you're zoomed out. Beside the name is what the wells in view produce, like *Oil 632 bbl/d · Gas 40 mcf/d*. Where applicable, it can name water or carbon dioxide separately.
 
 Click it to open the place card. Click it again, click outside the card, press <kbd>Esc</kbd> or click the card's **✕** to close it. Opening a card on the right side of the map, such as **Layers**, closes it too.
 
+On a narrow window the control shrinks to its 📍 pin. Click the pin for the same card, which then names the place and what it produces at its top.
+
 <Frame>
-  <img src="/images/place-panel.webp" alt="The place card: the size of the view with Zoom to county and View county, two questions to ask, the leases in view ranked by boe/d and counted whole, and the busiest operators and fields" />
+  <img src="/images/live-place-entry.webp" alt="The Midland County place control opens This view. Zoom to county fits the county, and Sign in opens access to the production figures." />
 </Frame>
 
-On a narrow window the control shrinks to its 📍 pin. Click the pin for the same card, which then names the place and what it produces at its top.
+### How wells here produce
+
+In a Texas view, this opening section compares cumulative production per well at the same number of months on production. Choose **Oil**, **Gas** or **BOE**, then **Horizontal** or **Vertical**, and **1 yr**, **2 yr** or **5 yr**. The headline gives the middle well's total at that point. P50 is the middle, and the band from P10 to P90 contains the middle eight in ten.
+
+The chart follows one group through the whole window. It uses Texas leases old enough to reach that window and divides each month's volume by the number of wells the lease reported. A stopped lease stays at its last total. Leases that added wells during the window are left out. Ten qualifying leases are needed for a band. With five to nine, you see individual lines and the middle line. With fewer, the card explains why a curve is unavailable.
+
+<Frame>
+  <img src="/images/live-place-curves.webp" alt="How wells here produce shows the middle well and the band containing eight in ten wells. Well type and time on production set the comparison." />
+</Frame>
 
 <span id="fit-county-and-open-county" />
 
@@ -41,7 +51,7 @@ The card's top line gives the size of the view, like *12 × 9 mi view* or *3 cou
 
 ### Two questions to ask
 
-Under the top line are two questions written for this view, like *What produces around here?* or *Who is most active in Midland County?* Click one to put it to [Ask](#ask-a-question).
+The card offers two questions written for this view, like *What produces around here?* or *Who is most active in Midland County?* Click one to put it to [Ask](#ask-a-question).
 
 ### Leases in view
 
@@ -71,13 +81,15 @@ Neither appears where nothing in view is producing.
 
 ### Signed out
 
-Signed out, the card keeps its top line and its two questions. In place of the lists it says *Sign in to see what's in this view — its leases, what each produces, and the operators and fields busiest here.* Click **Sign in**.
+Signed out, the card keeps the place and its suggested questions. Choose **Sign in** to see the production curves, leases, operators and fields.
 
 <Tip>
   To see one rate in boe/d instead of oil and gas side by side, open **Settings** on the right side of the map and choose **boe/d** under **PLACE PRODUCTION**. **Oil & gas** goes back. See [Map settings](/maps/settings).
 </Tip>
 
 ## Ask a question
+
+On a phone, type into **Search or ask** at the foot of the map. The answer appears over the map, with its follow-up questions. For files Ask can make, use [Ask on the web](/tools/ask). The steps below use the desktop Ask column.
 
 Ask reads what's on your screen: the map view, the layers that are on, the table that's open and its filters, the record card that's open, and your compare tray. So frame the area first, then ask.
 
@@ -94,39 +106,24 @@ You can start a question from:
   <Step title="Frame the area, then click Ask">
     Pan and zoom until the map shows what you want to ask about. Then click **Ask** on the right side of the map. The Ask column opens beside the map, ready for your question.
 
-    <Frame>
-      <img src="/images/ask-the-view-1.webp" alt="Step 1: the Ask column opened beside the map over Midland County, empty, with its introduction and suggested questions above the question box, and Ask on the right side of the map" />
-    </Frame>
   </Step>
   <Step title="Type your question and press Enter">
     Ask in plain words, like *Which operators permitted horizontal wells here in the last 90 days?* Press <kbd>Enter</kbd> to send it. <kbd>Shift</kbd> <kbd>Enter</kbd> starts a new line.
 
     You can also click one of the suggested questions above the box.
 
-    <Frame>
-      <img src="/images/ask-the-view-2.webp" alt="Step 2: a question typed in the Ask column’s box, ready to send" />
-    </Frame>
   </Step>
   <Step title="Read the answer and look at the map">
     While Ask works, one line says what it is doing. Its map changes arrive with the completed answer: the final search's drawings, requested records and tables, and one final camera position. Earlier search steps can offer a button to show their results if you want them.
 
-    <Frame>
-      <img src="/images/ask-the-view-3.webp" alt="Step 3: the answer in the Ask column, with the Worked row and the line naming what it did to the map, with Undo; on the map, the labels it wrote beside the wells it named" />
-    </Frame>
   </Step>
   <Step title="Open what it found, or ask a follow-up">
     Click a numbered label to open its card. In a ranked set of wells, whose labels carry each well's rank and value, click the well itself, then **View well** in its popup. Under the answer, click a follow-up question, or type your own. The agent remembers everything earlier in the thread.
 
-    <Frame>
-      <img src="/images/ask-the-view-4.webp" alt="Step 4: the follow-up questions under the answer" />
-    </Frame>
   </Step>
   <Step title="Take its changes off when you're done">
     **Undo** on the answer's map line takes that answer's changes off. To take off everything the agent changed, click **Undo** on the **Ask** row at the bottom of the map, or start a **New thread**.
 
-    <Frame>
-      <img src="/images/ask-the-view-5.webp" alt="Step 5: the Ask row at the bottom of the map, with the question and Undo, and New thread in the Ask column’s header" />
-    </Frame>
   </Step>
 </Steps>
 
@@ -170,7 +167,7 @@ Under that row, one line names what the answer did to the map, like *Show 26 wel
 
 The answer itself can hold:
 
-- Charts, well maps, well searches (*‹N› wells matched*, with **View on map**) and [pages](/maps/pages). **Expand** shows a chart or map full size.
+- Charts, well maps, well searches (*‹N› wells matched*, with **View on map**) and [files Ask makes](/maps/pages). **Expand** shows a chart or map full size.
 - Legends for the colours it drew on the map. **MARKS** has **Clear marks**, and **HIGHLIGHTS** has **Clear highlights**.
 - Follow-up questions, under the last answer. Clicking one may also move the map or open what it names.
 
@@ -188,7 +185,7 @@ Inside the steps, some changes have their own button: **Undo**, **Put wells back
 ### On the map
 
 - Fly to a place, once per answer.
-- Turn layers on or off, change their settings, and switch the basemap.
+- Turn supported layers on or off, change their settings, and switch the basemap. Analytics layers can be switched off by Ask.
 - Narrow a layer to just what it's talking about, such as one operator's permits.
 - Show only certain wells and hide the rest, up to 30,000 of them. **Put wells back** returns the others.
 - Draw a ranked set of wells in their reservoir colours, the top ones labelled with their rank and value.
@@ -209,7 +206,7 @@ Inside the steps, some changes have their own button: **Undo**, **Put wells back
 ### In its answers
 
 - Charts: production on the standard log chart, time series, bars, type curves and crossplots.
-- [Pages](/maps/pages): a report or dashboard on a page of its own, which you can share.
+- On desktop Maps, [files](/maps/pages) such as a PDF report, chart, table or page are kept in **Files**. A table can be shared with named people who sign in.
 - An [alert](/maps/alerts), only when you ask for one. The Alerts drawer opens on it, and **Remove alert** deletes it.
 
 ### Limits
@@ -248,7 +245,7 @@ The row is saved with your map, so it's still there after you reload the page, o
 
 <AccordionGroup>
   <Accordion title="The place control can't be clicked">
-    It reads *No QuickScout data here* when the middle of the map is outside Texas. Pan back over Texas. If the card says *Place lookup is unavailable right now.*, try again in a few minutes.
+    If it reads *No QuickScout data here*, move to a [covered state](/get-started/coverage). If the card says *Place lookup is unavailable right now.*, try again in a few minutes.
   </Accordion>
   <Accordion title="The question box is greyed out">
     It reads *Waiting for the map…* or *Getting ready to answer…* while the map starts up. Wait a moment and it becomes available.

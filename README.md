@@ -43,13 +43,17 @@ Keep MDX comments outside lists and tables, with blank lines on either side. Bef
 
 ## Screenshots
 
-`screenshots/shots.mjs` captures the running app with Playwright and writes WebP images at 2× resolution. Controls are opened by their accessible button names. Use production for public guides; `screenshots/shots/production.mjs` contains the current production recipes.
+`screenshots/shots.mjs` captures the running app with Playwright and writes WebP images at 2× resolution. Controls are opened by their accessible button names. Use production for public guides. The default run selects the production, mapChanges, publicTools and accountEntry modules. They cover Maps, Filters, multi-state records and account tools. Set `SHOTS_EMBED=0` to inspect captures before updating their MDX placements. Select a historical module explicitly to reproduce an older walkthrough.
 
 ```bash
 npx playwright install chromium
 npm run shots:login
-SHOTS_MODULE=production EXPECT_COMMIT=fc4a7aa npm run shots -- live-layers live-logs-options live-phone
+SHOTS_MODULE=production EXPECT_COMMIT=ab4e52b npm run shots -- live-layers live-logs-options live-phone
+SHOTS_MODULE=mapChanges EXPECT_COMMIT=ab4e52b npm run shots -- live-filters-tree
+SHOTS_MODULE=publicTools EXPECT_COMMIT=ab4e52b npm run shots -- live-state-coverage live-oklahoma-pooling
 ```
+
+Sign-in allows ten minutes by default. Run `npm run shots:login -- --wait` to keep the window open until you finish signing in.
 
 Replace `EXPECT_COMMIT` with the production revision being reviewed. The runner checks `/api/health` before opening the browser and fails on a different build, no matching shot names, a missing required session, a failed capture or failed cleanup. A walkthrough name runs all its steps. Selecting one of its step names also runs the whole walkthrough.
 
@@ -67,7 +71,7 @@ Annotations must fit inside the captured crop. The helper rejects a missing or c
 
 ### Writes and demo fixtures
 
-The capture script blocks saved map-workspace reads and writes and known write routes for well edits, tops, depth records, Ask turns, synopses, pages, deals, claims, alerts, account changes and billing. Other non-GET requests are printed once for review; this is not a blanket block on every possible write. The production recipes added on 2026-11-16 require no saved fixtures or credit-spending requests.
+The capture script blocks saved map-workspace reads and writes. When `EXPECT_COMMIT` pins a build, the runner permits known read-only POST requests and blocks unrecognized application writes. The current production walkthroughs read the app without saving fixtures or spending Ask credits. Historical demo recipes declare any fixture writes they need.
 
 A picture that needs something saved in the account (a well of your own, a correction, an Ask answer, a published page) makes it inside its own shot and takes it away again in the shot's `after`: the shot lets only that route through the write block (`allowWrites`), names what it makes **Help demo — …** (a well: lease *HELP DEMO*), and records it in `screenshots/.auth/fixtures.json` until it is gone. A run that dies part-way leaves the record behind: remove what it lists by hand (a trashed page stays in the account's Trash for 30 days). Ask turns use the account's credits, so the Ask shots spend one turn per run.
 

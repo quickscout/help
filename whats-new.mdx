@@ -4,29 +4,27 @@ sidebarTitle: "What's new"
 description: "The biggest changes to QuickScout Maps in this update, each with a link to its guide, and where familiar buttons have moved."
 ---
 
-Recent changes include 3D, Surface owners, area reports, clearer search and table controls, and new Ask, Alerts and account pages. Each change below links to its guide.
-
-Coming back after a while? [Where things moved](#where-things-moved) lists the buttons that have a new home.
-
-<Note>
-  Several of these need a paid plan. [Plans & access](/get-started/plans) lists what's free.
-</Note>
+The November releases bring eleven states onto the map and put Filters in one place. [Where things moved](#where-things-moved) lists the new home for familiar controls.
 
 ## November 2026
 
-The current Maps and account pages have several changes worth knowing:
+### November 28 · 4.0.1
 
-- **Surface owners:** one layer shows owner blocks far out and parcels close in. Select a block to gather its wells and production. [Surface owners](/maps/layers#surface-owners).
-- **Selected areas:** pick owner blocks, list the area's wells, see producing wells by rate, read historical production by depth, and print an area report. [Select an area](/maps/selection).
-- **Search:** the best match's section comes first, each type is one list, and the footer controls statewide or visible-map search and what appears on the map. [Search results](/maps/search-results).
-- **Production totals:** expand a card's Totals for crude, condensate, casinghead gas, gas-well gas and annual figures. Lease cards also list related leases. [Record cards](/maps/records#expand-production-totals).
-- **3D:** explore a formation's structure or a lease's well paths on a supported computer with a paid Maps plan. [3D subsurface](/maps/subsurface-3d).
-- **Compare offsets:** open a lease with its nearest leases in the same field and compare production at 3–24 months. [Compare](/maps/compare#compare-a-lease-with-its-offsets).
-- **Tables and logs:** Filters stays open while you work; View holds presentation controls; Logs can be narrowed by type. [Data tables](/maps/data-panel), [Well logs](/maps/well-logs).
-- **Ask and Alerts:** Ask remembers chats and links to its sources. Alerts shows its list and findings beside one map. [Ask](/tools/ask), [Alerts](/tools/alerts).
-- **Your account:** plan, payment, team, credits and personal details are together. Every change starts with a review. [Your account](/get-started/billing).
+- **Find records from any page.** Use the header’s Search box or ⌘K. On Maps, Enter shows results under the box and **All results** opens the list. [Search](/maps/search).
+- **Filter by field or operator across states.** Open the shared Filters tree. The value pane tells you when a state lacks the figure you picked. [Filters](/maps/filters).
+- **Read the land under a point.** Right-click or use Surface owners for the tract box. In Oklahoma and New Mexico, the Pooling layer takes you from a section to its cases and filed documents. [Map layers](/maps/layers#pooling-cases).
+- **Compare wells by age.** The Texas place card shows the middle horizontal or vertical well and a production band over the first 1, 2 or 5 years. [Production in view](/maps/production-panel).
+- **Keep track of filings.** Alerts opens on the week’s findings, and a day on the chart lights its finds on the map. Watchlist groups your project’s records by kind. [Alerts](/tools/alerts) · [Watchlist](/maps/tour#watch-a-record).
+- **Select an area.** Select stays above the draw tools, including on short windows. [Select an area](/maps/selection).
+- **Work from a command line.** Run a question in plain words or SQL, inspect the records, and export the answer. [The CLI](/tools/cli).
 
-The sections below explain the earlier changes that brought records, selections and the other map tools together.
+### November 18–25 · Files, Filters and eleven states
+
+- Check the coverage grid for each state’s production history, filings, logs and land records. Cards identify the reporting basis and list carbon dioxide separately where filed. [States and coverage](/get-started/coverage).
+- Build one live filter for the map and tables. Search within a place, include or exclude names, set a condition aside and save the filter. Use the footer of a table or Search to change which rows it lists. [Filters](/maps/filters) · [Search results](/maps/search-results).
+- Color logs by what they measured, or use lidar hillshade to see the ground. [Well logs](/maps/well-logs) · [Layers](/maps/layers).
+- Build and revise a well schematic in 2D or 3D, import a survey and prepare a printable package. [Wellbore Builder](/tools/wellbore-builder).
+- Find the reports, charts, tables and pages Ask made in Files. [Files from Ask](/maps/pages).
 
 ## Records open as cards
 
@@ -41,7 +39,7 @@ The sections below explain the earlier changes that brought records, selections 
 
 ## Select an area
 
-- Click **Select** in the draw tools at the bottom right, or press <kbd>S</kbd>. Then drag a box, draw a shape, click wells, or click tracts of the original Texas land survey. Holding <kbd>Shift</kbd> and dragging on the map draws a box at any time.
+- Click **Select** above the draw tools at the bottom right, or press <kbd>S</kbd>. Then drag a box, draw a shape, click wells, or click tracts of the original Texas land survey. Holding <kbd>Shift</kbd> and dragging on the map draws a box at any time.
 - Everything inside opens on a **Selected area** card: what the area makes now and has made over its history, its leases and operators, its activity, and its wells from the first drilled to the newest. **Narrow** cuts it down to the wells you want.
 - **Table** lists the area's wells, leases, operators, fields, frac jobs and P-4 transfers on a **Selected area** tab in the data tables. **Export** writes them as files, in one zip; see [Export an area or a county](#export-an-area-or-a-county-in-one-zip).
 - **Cross section** puts the area's wells in a section, **Save area** keeps the area under a name, and **Compare** sets it beside other areas. See [Select an area](/maps/selection).
@@ -61,12 +59,7 @@ The sections below explain the earlier changes that brought records, selections 
 
 ## A new search
 
-- Results now come in four groups as you type: **Leases**, **Wells**, **Fields** and **Operators**. Every result opens its card. See [Search](/maps/search).
-- The row **Search “‹text›” on screen** searches only the part of the map you can see.
-- A search you run stays in the search bar as one line: what you searched for, how many of its wells are on screen, and **×** to clear it. Click the count to open the results beside the map.
-- The results have tabs (**All**, **Leases**, **Wells**, **Fields** and **Operators**), plus **Filters**, **Sort** and **Only these on map**. Click an operator, field or lease in the results to narrow them to it. See [Search results](/maps/search-results).
-- **Filters** → **Area** → **An area you draw on the map** keeps the results inside a shape you draw.
-- Type an API number to open the well's card. An operator, field or lease number opens a tab of its wells, and the map shows only those wells.
+Type a name or identifier on Maps. Pick a suggestion to open its record, or press Enter to see grouped results below the field. **All results** opens the Search tab. A search uses the active filter conditions. [Search results](/maps/search-results).
 
 ## Compare
 
@@ -84,7 +77,7 @@ The sections below explain the earlier changes that brought records, selections 
 
 - **Ask** now opens a column beside the map. With its completed answer, it can move the map, mark and highlight wells, turn on layers and open records. See [The place card and Ask](/maps/ask-the-map).
 - You can take back anything Ask changed: the **Ask** row at the bottom of the map has **Undo**, and **New thread**, at the top of the column, starts over and clears its changes. Your earlier threads are under **History**. Asking uses credits.
-- Ask can publish an answer as a page of its own. **Share** it with people or by link, refresh its data, and go back to an earlier version. See [Pages from Ask](/maps/pages).
+- Ask can publish an answer as a page of its own. **Share** it with people or by link, refresh its data, and go back to an earlier version. See [Files from Ask](/maps/pages).
 
 ## My Wells
 
@@ -94,17 +87,16 @@ The sections below explain the earlier changes that brought records, selections 
 ## Color wells by your data, and production units
 
 - The **Wells** row in **Layers** has a style button, *Style: Type* at first. It colors every well on the map by a figure from its record, such as **TD** or **Spud year**, by an attribute of yours, or by the records kept on it. A legend says what the colors mean. See [Style wells by your data](/maps/layers#style-wells-by-your-data).
-- **Production units**, a new layer under **ANALYTICS** in **Layers**, draws each producing well as the land it produces from, colored by how big a well it is, how it ranks in its field, or its boe per acre. See [Production units](/maps/layers#production-units).
+- A previously saved **Production units** layer draws each producing well as the land it produces from, colored by how big a well it is, how it ranks in its field, or its boe per acre. See [Production units](/maps/layers#production-units).
 
 ## Operator and field layers, and the Production panel
 
-- **Operators** and **Fields** on the left rail now open panels. Put any operator or field on the map in a color of its own, add the top producers in view with one click, and compare their rates on one chart. See [Operator and field layers](/maps/operator-field-layers).
-- **Production** on the left rail shows what the area in view produces: its total, a chart, and its leases, operators and fields ranked by boe/d. **Export CSV** downloads the list you're on. See [Production in view](/maps/production-panel).
+Use **Add filter** on an operator or field card to narrow the map. Named operators and fields can show their acreage. Open the place card’s **All production in view** to rank producing leases, fields and operators. [Operator and field acreage](/maps/operator-field-layers) · [Production in view](/maps/production-panel).
 
 ## The place card, map data, the status bar and the well popup
 
 - The place you're looking at now sits on its own at the top centre of the map. Its card lists the leases in view by boe/d (or the wells in view where nothing produces), with **Zoom to county** and **View county**. See [The place card and Ask](/maps/ask-the-map).
-- **Settings** → **SUPPORT** → **Map data…** tells you in one sentence what's stored on this device, with **Download all** and **Clear all map data**. It replaces the old switch for keeping a copy. Until the wells, leases and fields are on this device, the QuickScout server answers for them, so the tables, search and cards work from the start. P-4 and Frac aren't downloaded at all: the server always answers them. See [Map data on this device](/maps/offline).
+- **Settings** → **SUPPORT** → **Map data…** tells you in one sentence what's stored on this device, with **Download all** and **Clear all map data**. It replaces the old switch for keeping a copy. The tables can use the server while a copy downloads. Name search starts on the server. P-4 and Frac aren't downloaded at all: the server always answers them. See [Map data on this device](/maps/offline).
 - To keep no map data on a computer at all, switch off **Keep map data on this device** under **Where answers come from** in **Map data**. The server then answers the tables, search and cards. See [Answer from the server instead](/maps/offline#answer-from-the-server-instead).
 - The status bar at the bottom left shows the scale and your pointer's coordinates. Click it to add the zoom, a scale ratio, or the county, abstract and survey under your pointer. See [Map settings](/maps/settings).
 - The well popup is new: the lease's production, the well's depths and dates, then **View well** and **Compare**. **More** holds **Logs**, **Documents**, **Land & owners** and **RRC GIS**. Under **Settings** → **WELL POPUP**, **Standard** is the default size; **Large** and **Extra large** draw the same popup bigger. See [The well popup](/maps/tour#the-well-popup).
@@ -138,10 +130,10 @@ The sections below explain the earlier changes that brought records, selections 
 | Up to four cards, in tabs | One card at a time, with a link back to the card before |
 | Profile → Manage Subscription | **Profile** → **Billing**, or **See plans** on a free account |
 | Keep a copy, under Settings → Keep on this device | **Settings** → **SUPPORT** → **Map data…**. To keep nothing on this device, switch off **Keep map data on this device** under **Where answers come from**. |
-| Search in: Texas or one county | Search is statewide. Narrow it with **Filters** → **Area**, or the **Search “‹text›” on screen** row. |
-| The search's second row: Narrow to, More, Hide other wells | The results beside the map: **Filters**, **Sort**, **Only these on map** |
-| A number search opened the Filters card | It opens a tab of the record's wells |
+| Search in one state or county | Choose where to look under **Search looks in**. Set a place for the map, tables and Search with **Filters** → **Location**. |
+| The search controls formerly below the field | Use **All results** to open the Search tab and **Filters** to edit its conditions. |
+| A number lookup | Choose a result to open the record. Use the state’s record lookup in the start drawer when you have a filed identifier. |
 | The place control inside the search bar | On its own, at the top centre of the map |
 | The QuickScout logo at the top of the left rail | At the left end of the search box. It still opens the start drawer. |
-| Shift-drag to compare wells side by side | Shift-drag, or **Select** in the draw tools, opens a **Selected area** card. **Compare** on it puts the area in the compare tray. To compare its wells, click **Table**, tick them, and click **Add to compare**. Its **Documents** block lists the area's W-1 and completion files. |
+| Shift-drag to compare wells side by side | Shift-drag, or **Select** above the draw tools, opens a **Selected area** card. **Compare** on it puts the area in the compare tray. To compare its wells, click **Table**, tick them, and click **Add to compare**. Its **Documents** block lists the area's W-1 and completion files. |
 | Clear, in the Ask panel | **New thread**, which also undoes Ask's changes to the map |

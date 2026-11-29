@@ -1,7 +1,7 @@
 ---
 title: "Data tables"
 sidebarTitle: "Data tables"
-description: "Browse every well, lease, operator, field, P-4, frac job, satellite pad and rig site in Texas as a table."
+description: "Browse and filter map records, open a card, and work with selected rows."
 ---
 
 The data tables sit beside the map. You need to be signed in to use them.
@@ -9,10 +9,6 @@ The data tables sit beside the map. You need to be signed in to use them.
 - Click the **Tables** handle on the map's right edge to open them. Drag the handle to resize, or double-click it for the default width.
 - **Full screen**, at the top right, gives the tables the whole window. The same button then reads **Show map**: click it, or press <kbd>Esc</kbd>, to bring the map back.
 - The **×** (**Close the tables**) closes them.
-
-<Frame>
-  <img src="/images/live-data-panel.webp" alt="Data tables: 1 opens more tables; 2 opens the current table’s Filters." />
-</Frame>
 
 <Tip>
   The tab you are reading stays visible. **More** lists tables that do not fit in the bar and tables you have not added to it. **Customize tabs** chooses and arranges your usual tabs. The toolbar keeps its action labels as the panel narrows.
@@ -23,9 +19,9 @@ The data tables sit beside the map. You need to be signed in to use them.
 | Tab | What it shows |
 |---|---|
 | **Wells** | One row per well. Historic wells can share an API number, so an API may appear more than once. |
-| **Leases** | One row per lease (district + lease number). For gas, one row is one well. |
-| **Operators** | One row per operator, totalled over its leases in view. See [Operators & Fields](/maps/operators-fields#operators). |
-| **Fields** | One row per RRC field, with its lifetime totals and how much the map can place. See [Operators & Fields](/maps/operators-fields#fields). |
+| **Leases** | One row per lease, property or reporting unit in states that file them. In Texas, use its district and lease number. |
+| **Operators** | Operators and their production within the chosen scope, grouped by state. See [Operators & Fields](/maps/operators-fields#operators). |
+| **Fields** | Fields and pools where the states report them. Texas rows include RRC lifetime totals and the share the map can place. See [Operators & Fields](/maps/operators-fields#fields). |
 | **P-4** | Operator transfers. Choose **Transfers** or **Filings** under **View**. |
 | **Frac** | One row per FracFocus treatment. |
 | **Pads** | New ground detected from satellite imagery. |
@@ -39,7 +35,7 @@ The data tables sit beside the map. You need to be signed in to use them.
 
 A dot on a tab means it has filters on. Read the number of matching rows in the footer.
 
-Four tabs come and go: the Search tab, the Record tab, **Compare** and **Log**. Each sits after your own tabs, with its own symbol, only while it has something to show: a search is on, a record is open, the compare tray holds something, or a log is open. They never change your own tabs or their filters. They're never saved either, so they're gone on your next visit. (The records in your compare tray are kept; see [Compare](/maps/compare).)
+Four tabs come and go: the Search tab, the Record tab, **Compare** and **Log**. Each sits after your own tabs, with its own symbol, only while it has something to show: a search is on, a record is open, the compare tray holds something, or a log is open. Opening these tabs preserves your table arrangement. The Search tab’s **Filters** opens the shared filter. They're never saved either, so they're gone on your next visit. (The records in your compare tray are kept; see [Compare](/maps/compare).)
 
 ### Choose your tabs
 
@@ -72,7 +68,7 @@ The band at the top of the tab says:
 
 - What the record is (*Field*, *Operator*, *Lease*, *County*, *P-4 filing*), its name, and its number, such as *RRC 23366500*. For a selected area, its size stands in place of a name.
 - *All of its wells. Your own tabs and their filters are untouched.* The tab always opens on the whole record, with **Table lists** on **All**. If you set **Table lists** to **In view**, the note reads *Only its wells in view — not the whole field.*, and **Show all of them** puts the rest back.
-- **Map shows**, on the Wells and Leases rows: **Only its wells** or **Only its leases** (the starting choice) shows just those records while the tables are open. Close the tables and your own tab's filters take over; open them and the Record tab takes the map back. **Every well** or **Every lease** leaves the map as your own tabs have it.
+- **Map shows**, on the Wells and Leases rows: **Only its wells** or **Only its leases** (the starting choice) shows just those records while the tables are open. Close the tables and the map returns to the conditions in Filters; open them and the Record tab takes the map back. **Every well** or **Every lease** returns the map to your current filter.
 - **Close** ends the tab. Your own tab comes back as you left it, and so does the map.
 
 Under **View**, **Rows** switches between the record's **Wells** and **Leases**; a P-4 filing lists its **Transfers**. Filter, sort, select and [export](/maps/exports#export-from-the-data-tables) them as on any other tab. Those filters belong to the Record tab and go when you close it.
@@ -90,7 +86,7 @@ The top row holds table tabs, **More**, **Full screen** / **Show map**, and **Cl
 ## The toolbar
 
 - The filter box searches the table's columns. Several words must all match; quotation marks keep a phrase together. The Search tab has its own controls instead.
-- **Filters** opens the persistent card. It holds column filters and quick choices, plus **Table lists** (**In view** / **All**) where available. See [Filters & the map](/maps/filters).
+- **Filters** opens the same card as the left rail. Its count includes the active map and table conditions. See [Filters & the map](/maps/filters).
 - **Sort** orders the rows by a column, or by distance where available.
 - **View** holds row type, analysis, column choices and row height. Choose a ready-made view or select individual columns; use **Charts and analysis** there for charts and type curves.
 - **Export** downloads the rows you are reading. See [Export data](/maps/exports#export-from-the-data-tables).
@@ -105,7 +101,7 @@ On P-4, choose Transfers or Filings under **View**. Its transfer window narrows 
 
 ## The footer
 
-The footer tells you which rows you're seeing (for example *1–50 of 12,345 wells*) and which filters are on. Click the filter summary to edit them.
+After the row count, **Table lists → In view / All** changes which records the table lists. It leaves the map’s conditions in place. The footer tells you which rows you're seeing (for example *1–50 of 12,345 wells*) and which filters are on. Click the filter summary to edit them.
 
 On the right, a stamp shows the date of the data the table is reading. Click it to open **Map data**, which says what's stored on this device and fixes downloads that are stuck. A dot on the stamp means something there needs attention. See [Map data on this device](/maps/offline).
 
@@ -144,9 +140,9 @@ A bar opens under the rows, just above the footer, so ticking a row never moves 
 | Tab | Actions |
 |---|---|
 | **Wells** | **Show N on map**, **Export CSV**, **Add to watchlist**, **Add to compare**, **Edit** (one well) or **Edit together**, **Copy APIs** |
-| **Leases** | **Export CSV**, **Export production**, **Compare production**, **Add to compare**, **Add to watchlist**, **Add to project scope**, **New project from these**, **Add to deal draft**, **Copy lease keys** |
-| **Operators** | **Export CSV**, **Chart production**, **Add to compare**, **Copy operator numbers** |
-| **Fields** | **Export CSV**, **Add to compare**, **Copy field numbers** |
+| **Leases** | One row per lease, property or reporting unit in states that file them. In Texas, use its district and lease number. |
+| **Operators** | Operators and their production within the chosen scope, grouped by state. See [Operators & Fields](/maps/operators-fields#operators). |
+| **Fields** | Fields and pools where the states report them. Texas rows include RRC lifetime totals and the share the map can place. See [Operators & Fields](/maps/operators-fields#fields). |
 | **P-4** | **Export CSV**, **Copy filing ids** |
 | **Frac** | **Export CSV**, **Copy disclosure ids** |
 | **Pads** | **Export CSV**, **Copy detection ids** |

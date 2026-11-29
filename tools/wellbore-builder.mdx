@@ -1,50 +1,35 @@
 ---
 title: "Wellbore Builder"
-description: "Draw a wellbore diagram, starting from the RRC record."
+description: "Import well construction and survey records, draw a schematic and export a print package."
 ---
 
-[Sign in](/get-started/sign-in), then open [Wellbore Builder](https://quickscout.io/wellbore) to start a diagram or load a well by API.
-
-<Frame>
-  <img src="/images/wellbore-builder.webp" alt="The Wellbore Builder with a horizontal well loaded from the RRC record" />
-</Frame>
+[Sign in](/get-started/sign-in) and open [Wellbore Builder](https://quickscout.io/wellbore). Choose **New** for a blank well or a starter, **Open** for a saved schematic, or **Import** to start from Texas records. A saved schematic belongs to your account.
 
 ## Start from the RRC record
 
-From Maps, open the well's [card](/maps/records). At the foot of its **Wellbore** block, click **Open in the wellbore builder**. The builder opens in a new tab with the well's RRC details already loaded.
-
-If the card doesn't show the **Wellbore** block, as on a permit, tick it under **Blocks**, at the foot of the card.
+1. Open **Import**. You can also start from the **Wellbore** block on a Texas well's [card](/maps/records).
+2. Enter the **Texas API number** and select **Read records**. Review the details, equipment and path available for that well.
+3. Tick the sections you want to replace and press **Apply selected sections**. For example, import casing while keeping a trajectory you entered yourself. Construction records come from the RRC. Equipment edits in My Wells are separate.
 
 <Frame>
-  <img src="/images/well-card-builder.webp" alt="A well's card scrolled to its Wellbore block, with Open in the wellbore builder at the block's foot" />
+  <img src="/images/live-wellbore-editor.webp" alt="An unsaved schematic from a Texas well record. The drawing places filed casing and perforations beside the Equipment editor. Save and Export sit above it." />
 </Frame>
-
-To load a different well, enter its **API number** and click **Load from RRC**. This fills in the casing, tubing, perforations, formations and header details on record.
-
-<Warning>
-  **Load from RRC** replaces everything in the builder. Save your diagram first.
-</Warning>
-
-RRC data may be incomplete, so check it against your own files.
 
 ## Edit the diagram
 
-- **Add component** adds a part: casing, tubing, perforations, a cement plug, a plug (CIBP or bridge), a formation, or a depth break.
-- To change a part, click its label in the drawing, or its pencil under **Components**. This opens **Edit component**. Finish with **Save changes**.
-- **Well info** holds the well's header details. **Well history** holds dated notes.
-- **Undo**, **Redo** and **Clear** are in the toolbar. <kbd>⌘</kbd> <kbd>Z</kbd> and <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>Z</kbd> work too.
+- **Well** holds the identity and document details. **Notes** keeps dated notes, with an optional measured depth.
+- **Path** lets you import a survey from CSV or paste stations. Match the columns and select the units. Use measured depth and angles, or stations with true vertical depth and coordinates. A manual horizontal sketch is labelled as a sketch.
+- **Equipment** selects the same item you click in the drawing. Set its measured depths and properties, then press **Apply equipment**. You can also paste a table of items or repeat an interval for a series of stages.
+- Use **Review** for missing depths or other inconsistencies. On a phone, switch between **Drawing** and **Edit**.
 
 ## Change the view
 
-- For a horizontal well, switch between **Along the path** (or **Along the survey**, when a survey is on file) and **Vertical**.
-- Use the zoom buttons to zoom in and out, move shallower or deeper, or fit the whole well. When zoomed in, drag to pan.
+**Straightened** lays out equipment by measured depth. **Profile** shows the well from the side, **Plan** from above, and **3D** lets you turn it. The path's source tells you which positions are measured or sketched. Equipment widths are enlarged so you can see them. Use **Drawing settings** to change labels, width or vertical exaggeration.
+
+Single-well 3D is part of the builder for signed-in readers. For a whole lease or an area, see [3D in Maps](/maps/subsurface-3d).
 
 ## Save and export
 
-From the **File** menu:
+**Save** writes a revision. **Save a copy** gives a proposed design or a second well its own saved schematic. If another tab saved a newer revision, you can keep your work as a copy or reopen the saved document.
 
-- **Save as…** names and saves a new diagram. After that, the item reads **Save**.
-- **Open…** lists your saved diagrams. You can delete them there too.
-- Under **Export**, choose **PNG image** or **PDF**.
-
-A saved diagram has its own link, so you can bookmark it and come straight back.
+**Export** previews the sheets independently of the editor's zoom. Choose Letter or A4, orientation, drawing views, and the survey tables you want in the package. For a 3D sheet, capture the view in **3D** first. The PDF includes the selected drawings, equipment schedule and notes. SVG and PNG export a drawing sheet, CSV exports equipment, and JSON keeps the editable schematic for **New** → **Import schematic JSON**.

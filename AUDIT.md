@@ -2,6 +2,48 @@
 
 Maintainer record, excluded from publishing by `.mintignore`.
 
+## November 28, 2026 · 4.0.1
+
+The public health endpoint returned **4.0.1, `ab4e52b`**, matching Strawn `ab4e52bd`. The starting help revision was `2dc3f57` plus the existing working edits in maps/alerts, exports, layers, my-wells, tour, well-labels and tools/ask. A read of the published Filters guide confirmed that readers were still seeing the per-table directions. This refresh is for local review. [App health](https://quickscout.io/api/health) · [Published Filters guide](https://docs.quickscout.io/maps/filters)
+
+### Public guide coverage
+
+The starting navigation had 42 public pages and 153 distinct images in 155 placements. We reviewed the linked images for the control or result they teach. The two new public guides are States and coverage and the CLI. Existing guide addresses and historical fragment targets continue to work. The Enterprise and Workbooks groups retain their hidden navigation and existing URLs.
+
+| Guides reviewed | What a reader can now do or verify | Evidence in Strawn or on production |
+|---|---|---|
+| Welcome, What’s new, States and coverage, Map tour | Choose a destination or search states, see filing/production limits in Coverage, find the left-rail Filters and Watchlist, and use Select at any height. | Hub and release list, Coverage grid, Power drawer, map chrome, project watchlist |
+| Filters, Search, Search results, Data tables | Build a multi-condition filter, change the map look, set conditions aside, save or restore filters, keep an area fixed, and control the extent of a table or search result. Search opens under the field; the full list uses the Search tab. | FiltersCard, LocationPanel, mapOwner, readBack, saved filters, ScopeMenu, SearchFooter, phone filter line |
+| Operators and fields, Operator and field layers, Records, Row cards, Compare, Charts, Map data | Filter the operator or field’s wells, read coverage by state, add a condition from a card, compare eligible records, and distinguish server search from downloaded data. | Operator/field state books and cards, compare, table engine, server-first search |
+| Layers, Well labels, Map settings, Drilling timeline, Formation tops, Well logs | Find layers for the states in view, inspect pooling and surface owners, go from Settings to Wells for marks and labels, and pick a log by suite and depth. | Layer state catalogue, Analytics visibility, WellMarksLabels, LogsLayerPanel, tract box and pooling cards |
+| Production in view, Ask the map | Read the Texas place card’s P10/P50/P90 band, distinguish horizontal and vertical wells, follow counted-whole leases into the production panel, and work with a map answer. | WellsCurve, PlaceListSections, production drawer, map agent |
+| Select an area, Exports, Printing, Plats | Select from the standalone control or an owner’s contiguous land, read sources across states, choose export formats for the records held, and print a map or area. W-1 plats and bulk RRC formats identify Texas. | Selected area card and report, area-export/otherStates, PrintStudio, PlatsLayerPanel |
+| My Data, My Wells, Well records, Cross-sections, 3D | Follow saved area conditions, reader edits and state-specific availability. A cross-section accepts Texas wells; dedicated 3D access and device rules are called out. | AreaScopePicker, map filter extras, ownRowsAnswer, SectionPicker, subsurface entry gates |
+| Alerts in Maps, Alerts, Watchlist (in the tour) | Choose the state and filings that a template offers, read the weekly findings beside the map, and return to a watched record. | AlertComposer, Alerts quick panel, WatchlistDrawer |
+| Ask, Files from Ask (formerly Pages) | Use account chat and sources, create or revise an artifact, find its versions and downloads, and share according to its kind. Tables support named recipients. | Ask and Files words, Files viewer, sharing rules, map file cards |
+| Dashboard, CLI, Wellbore Builder, Well report | Switch state briefings, run a read-only command, import a bore or survey and save a schematic revision, or print the available report. | Dashboard state specifications, CLI command catalogue and access, production wellbore editor, well report |
+| Sign in, Plans, Account, Owner Portal | Distinguish visitor, free and paid entry points. Choose Independent or Company where eligible, use the account review dialog, and enter the reader-facing Owner Portal. | Deployed pricing and Owner Portal entry, entitlements, checkout and account actions |
+
+### Filters checked in the app
+
+On production 4.0.1 we selected Midland County, PIONEER NATURAL RES. USA, INC. and a minimum TD of 9,000 ft. **Only matches** and **Highlight** each showed 3,556 wells at the same camera position. Pausing TD left the county and operator active and raised the count to 5,918. The guide’s two image tabs compare the map at that fixed position. The TD screenshot shows the histogram, the lower bound and the missing-value control.
+
+We also selected Utah and KODA GNB, LLC, then used **Zoom to** to frame the matching wells. The local signed-in checks covered restoring the depth condition, switching tables, the search footer with a held view and county, and phone Clear and Undo. The ignored local comparison gallery (`screenshots/.auth/local-review/index.html`) records the earlier 4.0.0 rehearsal.
+
+### Screenshots
+
+The revised guides use 118 distinct images in 122 placements. We visually reviewed 38 screenshots captured directly from quickscout.io at 4.0.1. Their capture times, revision, dimensions and hashes are in `screenshots/production-captures.json`.
+
+The signed-in captures include the Midland and Utah filters, Search area in the full results, the Texas tract box with **View land record**, and the Texas place card’s two-year production band. Files shows the Show menu. Alerts shows a demonstration search. Wellbore Builder shows public RRC equipment. The CLI capture contains only the help response. The Alerts guide describes the weekly chart in text because the live account's chart contains personal alert activity.
+
+Earlier production screenshots still illustrate controls whose behavior is current. Some have tighter crops to remove a retired rail or toolbar. Examples include lease exports, selected-area actions, well edits, cross-section picks, the production panel, county alerts, 3D, well reports and Owner Portal. The screenshot recipes live in `screenshots/shots/`. Run `live-midland-filter-comparison` to capture the three map states in sequence.
+
+### Validation
+
+- Mintlify build validation and the internal-link check passed. Prior public guide addresses and heading targets were preserved.
+- All 44 public guides were checked at 1440 × 900 and 390 × 844 in light and dark mode, covering 176 distinct page, size and theme combinations. The guides with newly embedded production captures were checked again in the same four layouts.
+- All three capture-tool tests passed. The strict screenshot check verified 100 reviewed production hashes and every linked image with zero public screenshot markers remaining. The label scan also covers example data, controls whose names include counts, server-provided fields and the hidden guides.
+
 ## 2026-11-16: public guides against production
 
 **Scope and evidence.** Reviewed all 42 pages in the public navigation, including the new 3D guide. Changed 34 pages and retained eight after reviewing their instructions against the deployed changes. The 17 hidden Enterprise and Workbooks pages are byte-for-byte unchanged. The starting help revision was `8dcb61b`.
@@ -99,7 +141,7 @@ No Strawn application changes, dependency changes, commit, push or publication w
 
 ## Earlier audits
 
-These are historical records. Their local capture environments, release status and open issues describe those dates; the November 16 section above records the current pass.
+These records describe the app and open issues on their dates. The November 28 section records the 4.0.1 review.
 
 ## 2026-11-02: `maps/alerts`
 

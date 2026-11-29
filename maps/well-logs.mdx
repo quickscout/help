@@ -4,7 +4,7 @@ sidebarTitle: "Well logs"
 description: "See which wells have an electric log on record, open a log beside the map, and read its curves, choose an interval and pick formation tops on it."
 ---
 
-The **Logs** layer marks every well that has an electric log on record: logs from the public regulatory catalogues, and logs you or your organization uploaded. Open one and it reads in a **Log** tab beside the map, where you can choose an interval and pick formation tops.
+The **Logs** layer marks every well that has an electric log on record: logs from the public regulatory catalogues, and logs you or your organization uploaded. A digital log held by QuickScout opens in a **Log** tab beside the map. Other files open at their agency or publisher.
 
 <Note>
   - Anyone can turn on the **Logs** layer and point at its marks.
@@ -16,108 +16,35 @@ The **Logs** layer marks every well that has an electric log on record: logs fro
 
 Click **Layers** on the right side of the map, then turn on **Logs** in the **WELLS** group.
 
-Each well with a log gets a capsule around its dot. The well's own dot and symbol still show inside it.
+The strip beside a well tells you what its logs measured. A filled strip means a **Full suite** with both resistivity and porosity in open hole. A lighter fill means one of those measurements. Outlined strips mark other runs, such as gamma ray or cased hole. A dashed outline marks a scan. Close in, the label identifies the measurement.
 
-| Mark | The key says | What it is |
-|---|---|---|
-| Solid olive capsule | *LAS, digital — opens in the viewer* | A digital (LAS) log from a regulatory catalogue. |
-| Dashed olive capsule | *Scanned image or document* | A scan of a log, such as a TIFF or PDF, from a regulatory catalogue. |
-| Solid blue capsule | *Your LAS* | A digital log you or your organization uploaded. |
-| Dashed blue capsule | *Your scan* | A scanned log you or your organization uploaded. |
-
-Once the layer is on, **Options** beside its name opens source switches and log-type choices:
-
-- **Regulatory catalogues**: the public catalogues' logs.
-- **Mine & my org**: logs you or your organization uploaded.
-- **LAS logs only**: hides the scans, leaving the digital logs.
+**Options** opens the choices for this layer. **Regulatory catalogues**, **Mine & my org** and **LAS logs only** choose which sources and formats to show. Tick **Full suite**, **Porosity**, **Resistivity**, **Gamma ray only**, **Cased hole**, **Mud log** or **Type not known** to keep the groups you need. The counts are wells in view. Use **Logged below** to require a depth in feet or **Crosses** to choose a formation where offered. **Clear** returns to all logs.
 
 <Frame>
-  <img src="/images/live-logs-options.webp" width="760" alt="Logs options: choose the source and log types, including gamma ray, resistivity, density, sonic and mud logs." />
+  <img src="/images/live-logs-options.webp" alt="Logs options list what the logs measured. Logged below limits the map to wells with a log reaching the depth you enter." />
 </Frame>
-
-Under **Log type**, choose resistivity, density, sonic, gamma ray, mud log or another listed type. A well appears if it has any selected type; no types selected means every type. Counts describe wells in view. **Clear** returns to every type.
 
 ## Open a well's log
 
 <span id="open-a-log" />
 
-<Steps>
-  <Step title="Turn on Logs">
-    Click **Layers**, then **Logs** in the **WELLS** group. Capsules appear around the wells that have a log.
-
-    <Frame>
-      <img src="/images/live-open-a-log-1.webp" alt="Step 1: the Layers card open on the right of the map, with Logs switched on in the Wells group" />
-    </Frame>
-  </Step>
-  <Step title="Open the well's popup and choose Logs">
-    Zoom in and click the well to open its popup. If you've set popups to open on hover, point at it instead. See [Map settings](/maps/settings#well-popup).
-
-    At the bottom of the popup, click **More**, then **Logs**.
-
-    <Frame>
-      <img src="/images/live-open-a-log-2.webp" width="518" alt="Step 2: the popup of GWENDOLYN #2310D, a well with a digital log, its footer's More open on Logs, Documents, Land &amp; owners and RRC GIS" />
-    </Frame>
-  </Step>
-  <Step title="Read the log in the Log tab">
-    The data tables open beside the map on a tab named **Log**, showing the well's best log. The band at the top names the well. Below it is the log itself: its curves for a LAS, or its scanned sections for a scan.
-
-    <Frame>
-      <img src="/images/live-open-a-log-3.webp" alt="Step 3: GWENDOLYN #2310D's log in the Log tab beside the map: the band with the well's name, API, LAS, regulatory and the logged depths, and the curve tracks below it" />
-    </Frame>
-  </Step>
-  <Step title="Drag down the strip to choose an interval">
-    Press on the strip at the top of the interval you want and drag down to its base. The box over the strip gives its **TOP**, **BASE** and **THICK**, and **IN THE INTERVAL**, under the strip, gives each curve's range and average there.
-
-    <Frame>
-      <img src="/images/live-open-a-log-4.webp" width="811" alt="Step 4: an interval chosen on the strip, 4,280 to 4,420 ft, its Top, Base and Thick over the strip and In the interval listing each curve below it" />
-    </Frame>
-  </Step>
-</Steps>
+1. Enable **Logs** in **Layers** and click a log strip. A single available log can open directly. Where a well has multiple logs, choose the run you want from the list.
+2. In the **Log** tab, read the well, source and logged depths in the band. For an externally held scan, follow the link to its publisher instead.
+3. Drag down a digital log's strip from the top to the base of an interval. Read its thickness above the strip and the curves' values in **In the interval** below it.
 
 ## Pointing and clicking on the marks
 
-What a capsule does depends on how close you're zoomed in.
-
-- Zoomed in to zoom 10 or closer, the well under a capsule comes first: it opens its own popup, as any well does. Use **More** → **Logs** in the popup to open its log.
-- Zoomed out further, or where a log has no well dot under it, the capsule takes over. Pointing at it shows a card with how many logs are on file and their format, the well's name from zoom 10, and **Uploaded by** on your own: *You* or *Your organization*. Click it to open the log.
-
-When you click a capsule:
-
-- If QuickScout has a copy of the well's log it can read, the log opens in the **Log** tab.
-- If QuickScout only has a link to the log, such as a scan kept by its publisher, or several wells sit under the pointer, the log drawer opens on the left instead. See [The log drawer](#the-log-drawer).
-
-**Logs**, under **More** in a well's popup, opens the well's best log in the **Log** tab the same way. When there's nothing to open there, it opens the well's card at its **Well logs** block instead.
-
-Every well with an API has **Logs** in its popup. It's greyed out, with *None* beside it, when QuickScout knows the well has no log on file.
+Point at the strip to identify the measurements before you open anything. A click on the well's own dot can still open its well popup. Its **More** → **Logs** goes to an available log or the **Well logs** block on the well card. Another state's mark can take you to the agency links on that state's well card.
 
 ## The log drawer
 
-The log drawer describes one log on record, and links to the file where the log is kept. It needs a [paid plan](/get-started/plans).
+Where several wells coincide, the drawer groups the wells by what their logs measured. The well names, operators and depth bars help you choose. Select a well to see its logs.
 
-At the top, **WELL LOG** (or **YOUR LOG**) and the lease and well number. Under that is the way to open the log:
-
-- **Open in viewer** opens the log in the **Log** tab.
-- **Open the scan** opens the publisher's scan of the same log in a new browser tab.
-- **Open log** opens the original file in a new browser tab, where you can save it.
-- *This log is on record, but there is no copy to open.* means there's nothing to open.
-
-The rest of the drawer:
-
-- *One more log on this well — the well card lists every one.* when the well has others.
-- **LOGS AT THIS LOCATION**, when several wells sit at one spot. Click one to describe it.
-- **LOG**: **Format**, **Logged interval**, **Total depth (log)**, **Well type**, **Surface elevation**, **KB height**, and **Location** for a well outside Texas.
-- A note when the depths are on an approximate datum: the elevation came from a terrain model rather than a survey, or no kelly-bushing height is recorded.
-- **WELL**: the well's API, operator, lease, field, county, total depth and dates. **View well** opens its card.
-
-Opened below zoom 10, the drawer can't give the log's depths and datum, and says so.
-
-<Frame>
-  <img src="/images/maps-logs-drawer.webp" alt="The log drawer for a scanned log with no well under it: Well log, Open log, the note that its depth datum is approximate, and the log’s format, total depth, well type and surface elevation, beside the capsule on the map" />
-</Frame>
+For a well with several logs, compare the runs against the depth chart and the formations they cross. Each row gives the measurements and, where available, the tool, dates, depths and curves. Pick a digital run to open it in the **Log** tab. Scans link to their original files when available.
 
 ## On the well card
 
-A well's [card](/maps/records) lists every log on the well in one table, in its **Well logs** block. Its header counts them, such as *2 in the viewer · 3 at the RRC*.
+In Texas, a well's [card](/maps/records) brings its available logs together in **Well logs**. Its header counts them, such as *2 in the viewer · 3 at the RRC*.
 
 - First come the logs that open in the **Log** tab: yours, your organization's, and the regulatory catalogues' that your plan can open. Digital (LAS) logs come first. Click a row to open that log.
 - Then the Railroad Commission's own index of logs filed on the well, newest first: its scans, and its L-1 statements that a log was run. A row with a link icon after its name opens the Commission's scans of the well on its site, in a new tab. The others have nothing to open.
@@ -138,6 +65,8 @@ The block says when something's missing:
 <Frame>
   <img src="/images/maps-logs-card.webp" alt="The Well logs block of GWENDOLYN #2310D's card: its logs with their top, base and source, the digital log first, and Cross section and Upload a log at its foot" />
 </Frame>
+
+Outside Texas the card names the filing agency and the available sources. A Kansas LAS file held by QuickScout can open in the viewer. For example, a Nebraska well links to the agency's log page, and New Mexico can list the OCD's scanned records. Check the row to see what opens.
 
 ## The Log tab
 
@@ -212,29 +141,25 @@ With a [paid plan](/get-started/plans), the regulatory catalogues' digital (LAS)
 Under the strip of a well with one of these logs, **PETROPHYSICS** works out each zone the log covers. It starts folded; click its heading to open it.
 
 - Each zone gives its depths and the available figures: **φe** (effective porosity), **Sw** (water saturation), **Vsh** (shale volume) and **net pay**.
-- If a figure cannot be supported, read the reason in its place, such as *cased hole* or *along the lateral*. A dash also means no figure is available, not zero. A lateral's along-hole feet are not vertical net-pay thickness.
+- If a figure cannot be supported, read the reason in its place, such as *cased hole* or *along the lateral*. A lateral's along-hole feet are not vertical net-pay thickness.
 - *Rw low* beside a zone means the formation-water resistivity behind its water saturation is a low-confidence estimate.
 - Click a zone to move the interval to it. A row marked *another log* opens the log those figures came from, at that zone.
 - A last line names any bypassed pay, pay the well's perforations may have missed, such as *Bypassed pay: 7,412–7,440 ft · 28 ft · φe 12% · Sw 38%.*
 
-<Frame>
-  <img src="/images/live-log-petrophysics.webp" width="811" alt="Petrophysics unfolded under GWENDOLYN #2310D's log: five zones with depths, available shale-volume figures, and dashes where figures are unavailable" />
-</Frame>
-
 ## Troubleshooting
 
 <AccordionGroup>
-  <Accordion title="A capsule opens the well's popup, not the log">
-    From zoom 10, the well under a capsule comes first. In its popup, click **More**, then **Logs**. If **Logs** is greyed out, QuickScout has no log on file for the well.
+  <Accordion title="The well popup opened when I meant to click a log">
+    Click the log strip beside the well, or use **More** → **Logs** in the well popup.
   </Accordion>
-  <Accordion title="Clicking a capsule opens the drawer instead of the Log tab">
-    QuickScout has no readable copy of that log, only a link to it, or several wells were under the pointer. Use **Open log** to see the original file, or pick the well under **LOGS AT THIS LOCATION**.
+  <Accordion title="Several wells or logs are listed">
+    Pick the well first, then choose its log by measurement and depth. A scan can open in a separate tab at its publisher.
   </Accordion>
   <Accordion title="This log isn’t released yet">
     The log is in a regulatory catalogue but isn't open to read in QuickScout yet. *This log is no longer available.* means a log that was uploaded has since been removed.
   </Accordion>
   <Accordion title="No curves or depth-registered sections to display">
-    The log has no digital curves, and its scan hasn't been placed at depth. Use **Open log** in the log drawer to see the original.
+    The log has no digital curves, and its scan hasn't been placed at depth. Use the original file link when the source supplies one.
   </Accordion>
   <Accordion title="The Log tab is still there after I've finished">
     The tab stays on the tab row while you work in your other tabs. Click any other tab to put it aside. It isn't saved, so it's gone the next time you load Maps.

@@ -103,9 +103,7 @@ export async function openTables(page, { wide = true } = {}) {
 /** Wells in view, biggest producers first: rows a reader recognises, not the statewide list's
  *  first page of "%MARQUEE CORPORATION". */
 export async function wellsInViewByCumOil(page) {
-    await (await tableFilters(page)).click();
     await page.getByRole('radiogroup', { name: 'Table lists', exact: true }).getByRole('radio', { name: 'In view' }).click();
-    await (await tableFilters(page)).click();
     await rowsSteady(page);
     await page.getByRole('button', { name: /^Sort:/ }).click();
     await page.getByText('Cum oil bbl', { exact: true }).first().click();
@@ -146,12 +144,9 @@ export function findFirstRow() {
     ) ?? null;
 }
 
-/** The table's Filters button. The map's control rail has a "Filters" button too (the map's own
- *  filter card), and both say "Filters"; the table's is the one furthest right. */
+/** The table toolbar's entry into the shared Filters card. */
 export async function tableFilters(page) {
-    const buttons = page.getByRole('button', { name: /^Filters/ });
-    const lefts = await buttons.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().left));
-    return buttons.nth(lefts.indexOf(Math.max(...lefts)));
+    return page.locator('#maps-data-panel').getByRole('button', { name: /^Filters/ }).first();
 }
 
 export async function clickFirstRow(page) {
@@ -367,7 +362,7 @@ export const H = {
     search: 'input[role="combobox"][aria-label="Search the map"]',
     place: '[data-cb-place-toggle]',
     layers: '[data-help="rail.layers"]',
-    filters: '[data-help="rail.filters"]',
+    filters: '[data-help="nav.filters"]',
     settings: '[data-help="rail.settings"]',
     print: '[data-help="rail.print"]',
     section: '[data-help="rail.section"]',
@@ -462,15 +457,27 @@ export async function clearAnnotations(page) {
 // this list goes through (some reads are POSTs) and is printed once, so a new one gets noticed.
 // The tops map and the cross-section READ by POST (`tops/section`, `/surface`, `/formations`,
 // `/points`), so those go through.
-export const BLOCKED_WRITES = /\/api\/v1\/(?:well-edits|tops(?!\/(?:section|surface|formations|points)\b)|intervals|lithology|logs\/preferences|map\/chats?|ask\/(?:chat|chats)|account|billing|checkout|stripe|map\/synopsis|artifacts|workbooks|deals|owners\/claims|alerts|watchlist|plats)\b/;
+export const BLOCKED_WRITES = /\/api\/v1\/(?:well-edits|wellbores|tops(?!\/(?:section|surface|formations|points)\b)|intervals|lithology|logs\/preferences|map\/chats?|ask\/(?:chat|chats)|account|billing|checkout|stripe|map\/synopsis|artifacts|workbooks|deals|owners\/claims|alerts|watchlist|plats)\b/;
 
-export async function blockWrites(context, seen, allow = null) {
+// Production captures pinned to a release may call these read APIs by POST. An unrecognized
+// application write is aborted. A separately selected, explicitly scoped demo fixture has its own allowance.
+const READ_POSTS = new Set([
+    '/api/v1/snapshots/query', '/api/v1/snapshots/search', '/api/v1/snapshots/search/public',
+    '/api/v1/tiles/search/sets', '/api/v1/leases/tiles/session', '/api/v1/query/execute',
+    '/api/v1/tops/section', '/api/v1/tops/section/columns', '/api/v1/tops/surface', '/api/v1/tops/formations', '/api/v1/tops/points',
+    '/api/v1/states/production/set', '/api/v1/analytics/area-type-curve',
+    '/api/v1/logs/by-api', '/api/v1/logs/cross-sections/curves',
+]);
+
+export async function blockWrites(context, seen, allow = null, pinned = false) {
     await context.route('**/api/**', (route) => {
         const request = route.request();
         const method = request.method();
         if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return route.fallback();
         const path = new URL(request.url()).pathname;
-        const blocked = BLOCKED_WRITES.test(path) && !allow?.test(path);
+        const pinnedWrite = pinned && path.startsWith('/api/v1/') && (method !== 'POST' || !READ_POSTS.has(path));
+        const fixtureWrite = allow?.test(path) && !(pinned && READ_POSTS.has(path) && method !== 'POST');
+        const blocked = (BLOCKED_WRITES.test(path) || pinnedWrite) && !fixtureWrite;
         const key = `${blocked ? 'blocked' : 'allowed'} ${method} ${path.replace(/\/[0-9a-f-]{8,}|\/\d{5,}/gi, '/…')}`;
         if (!seen.has(key)) {
             seen.add(key);

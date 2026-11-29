@@ -9,6 +9,7 @@ import { mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const waitForReader = process.argv.includes('--wait');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE_URL = (process.env.BASE_URL ?? 'https://quickscout.io').replace(/\/$/, '');
 const AUTH_DIR = join(ROOT, 'screenshots', '.auth');
@@ -19,10 +20,11 @@ const browser = await chromium.launch({ headless: false });
 const context = await browser.newContext({ viewport: { width: 1280, height: 860 } });
 const page = await context.newPage();
 await page.goto(`${BASE_URL}/sign-in`);
-console.log('Sign in in the browser window. It closes by itself once you are in (10 minutes max).');
+console.log('Sign in in the browser window. It closes by itself once you are in.' +
+    (waitForReader ? ' The window can stay open until you finish.' : ' You have 10 minutes.'));
 
 // Signed in = Clerk's session cookie is set and the page has left /sign-in.
-const deadline = Date.now() + 10 * 60_000;
+const deadline = waitForReader ? Infinity : Date.now() + 10 * 60_000;
 for (;;) {
     const cookies = await context.cookies(BASE_URL);
     if (cookies.some((c) => c.name.startsWith('__session')) && !page.url().includes('/sign-in')) break;

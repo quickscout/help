@@ -1,9 +1,8 @@
 // Read-only production captures reused from the established walkthroughs.
 import cards from './shots/cards.mjs';
-import chrome from './shots/chrome.mjs';
 import search from './shots/search.mjs';
 import subsurface from './shots/subsurface.mjs';
-import { H, MIDLAND, SAMPLE_OPERATOR, ready, parkPointer, settledUi, openTables, openTab, rowsSteady } from './lib.mjs';
+import { H, MIDLAND, around, SAMPLE_OPERATOR, ready, parkPointer, settledUi, openTables, openTab, rowsSteady } from './lib.mjs';
 
 const button = (p, name) => p.getByRole('button', { name, exact: true }).first();
 const card = p => p.locator(`${H.card}:visible`).first();
@@ -18,8 +17,21 @@ function reuse(source, oldName, name, annotate) {
 }
 
 export default [
-    reuse(chrome, 'maps-style-wells', 'live-style-wells'),
-    reuse(chrome, 'maps-heatmap', 'live-heatmap', [{ at: p => p.getByText('Well heatmap', { exact: true }).first(), n: 1, side: 'left' }]),
+    {
+        name: 'live-style-wells', path: '/maps?' + MIDLAND,
+        alt: 'Wells options in Layers contains Mark size and Labels. Edit labels opens the full layout editor.',
+        async run(page) {
+            await ready(page);
+            await button(page, 'Layers').click();
+            await button(page, 'Wells options').click();
+            const labels = button(page, 'Edit labels…');
+            await labels.waitFor();
+            await settled(page);
+            const panel = page.locator('[class*="flyout"]').filter({ has: labels }).first();
+            return around(await panel.boundingBox(), { left: 30, top: 18, right: 260, bottom: 25 });
+        },
+        annotate: [{ at: p => button(p, 'Edit labels…'), n: 1, side: 'right' }],
+    },
     reuse(subsurface, 'open-a-log', 'live-open-a-log'),
     reuse(subsurface, 'maps-logs-tool-menu', 'live-log-tools'),
     reuse(subsurface, 'maps-logs-petrophysics', 'live-log-petrophysics'),
@@ -49,7 +61,7 @@ export default [
     },
     {
         name: 'live-table-hover', auth: true, path: `/maps?${MIDLAND}`, alt: 'A lease row points to its location on the map; the table and map keep the same selection.',
-        run: async p => { await ready(p); await openTables(p); await openTab(p, 'Leases'); const filters=p.locator('#maps-data-panel').getByRole('button',{name:/^Filters/}).first(); await filters.click(); await p.getByRole('radiogroup',{name:'Table lists',exact:true}).getByRole('radio',{name:'In view',exact:true}).click(); await filters.click(); await rowsSteady(p); await p.locator('[class*="data-table_row__"]').first().hover(); await p.waitForTimeout(8000); await settledUi(p); },
+        run: async p => { await ready(p); await openTables(p); await openTab(p, 'Leases'); await p.getByRole('radiogroup',{name:'Table lists',exact:true}).getByRole('radio',{name:'In view',exact:true}).click(); await rowsSteady(p); await p.locator('[class*="data-table_row__"]').first().hover(); await p.waitForTimeout(8000); await settledUi(p); },
         annotate: [{ at: p => p.locator('#maps-data-panel').getByText("FEE 'BP'", { exact: true }).first(), n: 1, side: 'left' }],
     },
 ];

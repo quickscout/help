@@ -7,7 +7,7 @@ description: "What opens when you click a well, lease, operator, field or county
 Click a well, lease, operator or field, and its card opens: one panel with what QuickScout has on that record. Counties have cards too. The card is the same whether you opened it from the map, a popup, search, the data tables or **Recents**.
 
 <Note>
-  You need to be signed in. Rows in the [data tables](/maps/data-panel) open their cards with a free account. Opening a record from the map or from search needs a [paid plan](/get-started/plans), unless the data tables are open. Without one, you'll see **Subscription required** and **View plans**.
+  You need to be signed in. Rows in the [data tables](/maps/data-panel) open their cards with a free account. Opening a record from the map or from search needs a [paid plan](/get-started/plans), unless the data tables or another record card are open. Without one, you'll see **Subscription required** and **View plans**.
 </Note>
 
 <Frame>
@@ -24,7 +24,7 @@ To find a record by name and open its card, follow [Find a record and open its c
 - **From the data tables.** Click a row. See [Row cards](/maps/row-cards).
 - **From Recents.** **Recents**, on the left rail, lists the records you've looked at, and needs a paid plan. A card you stay on for a second or more is added to it.
 
-Other places open cards too: the [compare tray](/maps/compare), the **Operators**, **Fields** and **Production** panels on the left rail, and the links inside another card.
+Other places open cards too: the [compare tray](/maps/compare), the **Production** panel opened from the place card, and the links inside another card.
 
 <Note>
   With **Settings** → **WELL POPUP** set to **On hover**, a well's popup shows as you point at the well, and clicking the well opens its card.
@@ -106,7 +106,9 @@ At the foot of a well, lease, operator or field card, under its other blocks, **
 
 ## Wells
 
-Every well opens the well card, made of blocks you can rearrange. A producing well starts on the **Overview** layout. A permit and an injection well start on layouts of their own; see [Permits and injection wells](#permits-and-injection-wells).
+Every well opens its own card. Outside Texas it shows the well’s state, identity, operator, available permits and filings, and reported or allocated production. **Pooling** on Oklahoma and New Mexico wells opens cases that reach the well. States that report carbon dioxide separately show it on its own line. For the records available in each state, see [Coverage](https://quickscout.io/coverage).
+
+In Texas the well card is made of blocks you can rearrange. A producing well starts on the **Overview** layout. A permit and an injection well start on layouts of their own; see [Permits and injection wells](#permits-and-injection-wells).
 
 The card's name is the well's lease and its number. Click the lease's name to open the lease's card.
 
@@ -185,20 +187,19 @@ The imagery begins in October 2014, so older wells have no site history.
 
 Click a production spike or a lease footprint on the map, the lease name in a well's popup, the lease's name on a well's card, a lease in a well card's **Leases** block, or a lease in search.
 
-<Frame>
-  <img src="/images/live-lease-card.webp" alt="A lease card with 3D and Compare offsets marked. Compare offsets compares nearby leases in the same field." />
-</Frame>
-
 The operator's name under the title opens the operator's card, and the field's name opens the field's card. On the id line, the Copy icon beside the lease number copies the lease key, and the county opens the county's card. A lease in more than one county shows *+N* after the first; point at it to see the others.
 
-The buttons:
+The buttons on a Texas lease include:
 
+- **Add filter** keeps this lease as a condition in the [Filters card](/maps/filters).
 - **Zoom to** flies the map to the lease.
 - **Watch** adds the lease to your project's watchlist. **Deal draft** adds it to your deal draft. Both need a [paid plan](/get-started/plans), and **Watch** needs an active project too. When one can't be used it's greyed out; point at it to see why.
 - **Compare** puts the lease in the [compare tray](/maps/compare), and is pressed while it's there.
 - **Compare offsets** compares it with up to 11 nearby leases in the same field. See [Compare a lease with its offsets](/maps/compare#compare-a-lease-with-its-offsets).
 
-The lease card is made of blocks you can rearrange. Its **Overview** layout has:
+Leases and units in other states show the record used by that state, its wells, operator and production where reported. In Oklahoma and New Mexico, open **Pooling** to examine cases associated with those wells.
+
+The Texas lease card is made of blocks you can rearrange. Its **Overview** layout has:
 
 - **Totals**: its bores, then oil and gas to date, per day now and over the last 12 months.
 - **Production**: the lease's whole life, month by month. Expand it to open the [decline workbench](/maps/row-cards#decline-workbench).
@@ -223,25 +224,25 @@ While a lease's card is open, its wells stay lit on the map.
 
 ## Operators
 
-Open an operator from a well's popup, search, the operator's name on a well's or lease's card, **View** in the **Operators** panel, or the [Operators table](/maps/operators-fields#operators).
+Open an operator from a well's popup, search, the operator's name on a well's or lease's card, or the [Operators table](/maps/operators-fields#operators).
 
 - **Zoom to** flies the map to where the operator works now: its live leases.
 - **Show on map** opens the operator's map settings. Its switch draws the operator on the map while its card is open, and is on at first. Under it, **Wells**, **Polygons** (its leasehold) and **Dim the rest of the map** choose what's drawn.
-- **Add layer** adds the operator to your **Operators** layer, so it stays on the map after the card closes. It's pressed while the operator is in the layer; click it again to take it out. See [Operator and field layers](/maps/operator-field-layers).
+- **Add filter** adds this operator to the filter shared by the map and tables. Click it again to remove it. See [Operator and field acreage](/maps/operator-field-layers).
 - **Show leases** and **Show wells** list every one of the operator's leases or wells in a tab of their own beside the card. Your own tabs and their filters stay as they are. See [The Record tab](/maps/data-panel#record-tab).
 - **Compare** puts the operator in the [compare tray](/maps/compare).
 
 The Copy icon beside the operator number copies it.
 
-The card covers the whole operator, all of Texas: **Totals**, **Production**, **By lease**, **On the map**, **By district**, **Valuation**, **Deals** and, at the foot, **Synopsis**. Only **On the map** follows the map. See [The operator card](/maps/operators-fields#the-operator-card).
+For a Texas operator, the card covers its whole Texas record, including **Totals**, **Production**, **By lease**, **On the map**, **By district**, **Valuation**, **Deals** and, at the foot, **Synopsis**. Only **On the map** follows the map. See [The operator card](/maps/operators-fields#the-operator-card).
 
 ## Fields
 
-Open a field from a well's popup, search, the field's name on a well's or lease's card, **View** in the **Fields** panel, or the [Fields table](/maps/operators-fields#fields). Where a field's outline is on the map, click it.
+Open a field from a well's popup, search, the field's name on a well's or lease's card, or the [Fields table](/maps/operators-fields#fields). Where a field's outline is on the map, click it.
 
 - **Zoom to** flies the map to the field's wells.
 - **Show on map** opens the field's map settings. Its switch draws the field while its card is open, and is on at first. **Oil**, **Gas** or **boe** sets what the wells are sized by and the labels say. **Wells**, and **Polygons** (the survey tracts the field sits on and, zoomed in, its leases' outlines), each have **Show** and **Labels**.
-- **Add layer** adds the field to your **Fields** layer, so it stays on the map after the card closes. It's pressed while the field is in the layer; click it again to take it out.
+- **Add filter** keeps the field as a map and table condition after its card closes. Find it under **Fields** in the shared Filters card.
 - **Show leases** and **Show wells** list the field's leases or wells in a tab of their own. See [The Record tab](/maps/data-panel#record-tab).
 - **Compare** puts the field in the [compare tray](/maps/compare).
 
@@ -251,18 +252,14 @@ Its blocks are **Totals**, **Production**, **By lease**, **On the map**, **Recor
 
 ## Counties
 
-Every Texas county has a card: what it produces, what's being drilled there, and who is busy in it. To open one:
+County cards follow their state’s available records. **Add filter**, where offered, holds the map and tables to this county. A Texas county’s card shows what it produces, what's being drilled there, and who is busy in it. To open one:
 
 - Click the place control (📍) at the top of the map, then **View county**. **Zoom to county**, beside it, fits the map to the county instead.
 - Click the county on another card's id line, such as a well's or a lease's, or one of the counties in a field card's **Record**.
 - Click the county beside the API in a well's popup.
 - Pick a county you've looked at in **Recents**.
 
-Like other records, a county opened from the map needs a [paid plan](/get-started/plans), unless the data tables are open.
-
-<Frame>
-  <img src="/images/county-card.webp" alt="Midland County’s card beside the map: County in its bar, the county’s name, its basin and id line, the buttons Show wells, Show leases, Zoom to, Show on map and Export, then its Totals and Production blocks, and Layout and Blocks at its foot" />
-</Frame>
+Like other records, a county opened from the map needs a [paid plan](/get-started/plans), unless the data tables or another record card are open.
 
 Under the county's name are the basin it's in, such as *Permian Basin*, and the id line: its three-digit county code, with a Copy icon, and its RRC district.
 
@@ -295,7 +292,7 @@ Its blocks:
 
 <span id="compare-wells" />
 
-Hold <kbd>Shift</kbd> and drag a box on the map, or use **Select** in the draw tools at the bottom right, and everything inside the area opens on a card of its own, **Selected area**. Its **Table** button lists the area's rows on a **Selected area** tab in the data tables, and **Export** writes them as files, in one zip. The W-1 and completion documents of the area's wells are in its **Documents** block, which you add from **Blocks**. See [Select an area](/maps/selection).
+Hold <kbd>Shift</kbd> and drag a box on the map, or use **Select** above the draw tools at the bottom right, and everything inside the area opens on a card of its own, **Selected area**. Its **Table** button lists the area's rows on a **Selected area** tab in the data tables, and **Export** writes them as files, in one zip. The W-1 and completion documents of the area's wells are in its **Documents** block, which you add from **Blocks**. See [Select an area](/maps/selection).
 
 ## What still opens in the drawer
 
@@ -317,32 +314,15 @@ The drawers in this section need a [paid plan](/get-started/plans).
 
 ## Land and owners
 
-Right-click anywhere on the map to see the land at that spot. You need to be signed in.
+Right-click the map or click a mapped **Surface owners** area to open the land box. At a well, **Land & owners** opens the box at its location. The heading gives the Texas survey description or the mapped township, range and section. **Copy** copies the legal description.
 
-A small box opens at your pointer with:
-
-- The survey abstract (*A-1234 · Midland County*) and its legal description, such as *Section 12, Block 34, T&P RR Co Survey*, with its acres. If abstracts overlap there, it says so.
-- **SURFACE OWNER**: the owner on the county appraisal roll, their mailing address, and the parcel's acres, appraisal district and tax year. When parcels stack at one spot, it says how many.
-- **View land record** opens the full land record. It needs a [paid plan](/get-started/plans).
-- **Copy description** copies the legal description.
-
-The abstract is outlined on the map while the box is open. <kbd>Esc</kbd> or a click elsewhere closes it.
-
-Right-clicking a well, permit, completion or spike shows that feature's popup instead, with **Compare** and **Land & owners**. **Land & owners** opens the same box at the well, with **Edit this well** and **Compare** for that well. A well's ordinary popup has **Land & owners** too, under **More**. On open ground, the box can offer **Add a well here**, to add a well of your own. See [My Wells](/maps/my-wells).
+Read **Surface owner**, **Wells**, **Leases** and **Permits** for the records available at the spot. In Oklahoma and New Mexico, **Pooled here** opens cases recorded for the section where available. When a mapped owner block is present, **Select owner’s land** opens a [Selected area](/maps/selection) for its outline. **Alert** starts an alert for the tract where offered.
 
 ### The land record
 
-The land record drawer has **Zoom to abstract** and **Copy description**, then:
+In Texas, choose **View land record** from the box for the tract’s details. You can read the original survey, owner and appraisal record, wells, leases and mineral interests, and drilling permits. Open a lease or well to read its card. In states using the township-and-range grid, the box offers **Zoom to section** and **Copy** for the mapped section.
 
-- **Original Texas Land Survey**: abstract, survey (the original grantee), block, section, county and mapped area.
-- **Surface owner at this spot**: owner, care of, mailing address, legal description, property and geo IDs, appraisal district and tax year.
-- **Surface owners on this abstract**: every owner on the abstract with their acres and share.
-- **Leases & mineral owners**: each lease with wells on the abstract. **Open lease** opens its card, and **Show owners** lists its mineral owners with their interest type, value and decimal interest.
-- **Wells** and **Drilling permits** on the abstract. Click one to open its card.
-
-<Note>
-  Mineral owners come from the county appraisal rolls, which list interests on producing leases only. Unleased or non-producing minerals aren't on them. Survey lines are an approximation, **not a title opinion**.
-</Note>
+Mineral interests on a Texas appraisal roll cover producing leases. A mapped survey line is approximate.
 
 ## See the wells in 3D
 

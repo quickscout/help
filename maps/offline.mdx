@@ -4,11 +4,11 @@ sidebarTitle: "Map data on this device"
 description: "See what map data this browser keeps, download or update all of it at once, fix downloads that are stuck or missing, or have the server answer instead."
 ---
 
-To keep the data tables and search fast, QuickScout can keep a copy of its statewide tables in your browser. They download by themselves while you use the map, once the map has what it needs; opening a table moves its download to the front. Until their copies are here, the QuickScout server answers for **Wells**, **Leases**, **Operators**, **Fields** and search, so they and the cards work from the start. **Pads** and **Rigs** wait for their own download. You don't need to set anything up.
+QuickScout can keep copies of supported data tables in your browser so you can browse and chart them locally. Open **Map data** to see which copies are here and how much space they use. The map search normally asks the server as you type, including on a new device.
 
 On phones, iPads and devices with limited memory, keeping map data starts off and the server answers instead. **Map data** explains the device's choice. A copy already here can keep answering while its replacement downloads.
 
-The data tables and search need a free account, so this matters once you're signed in. If something looks stuck, see [Fix stuck or missing map data](#map-data).
+Sign in to read the data tables and the full search results. Signed-out visitors can see public name suggestions. If a table download looks stuck, see [Fix stuck or missing map data](#map-data).
 
 <span id="manage-copies" />
 
@@ -42,7 +42,7 @@ Under it, two buttons act on everything at once:
 
 ## Each table
 
-Click **Each table** for a row per table, such as **Lease search index**, **Leases**, **Fields** and **Wells**, plus **Pads** and **Rigs** once you've used them. The **Operators** table is built from the **Leases** copy, so it has no row of its own. **P-4** and **Frac** aren't downloaded at all: the QuickScout server answers them whenever you open them, so they have no row either.
+Click **Each table** for the files available on this device, including **Leases**, **Fields**, **Wells**, and the satellite tables once you have used them. Texas operator totals come from lease records. The other states’ operator and field figures also use the wells file.
 
 Each row shows the table's name, how much space it takes, and a chip saying where it stands. Two lines under it say what the copy is and the latest thing that happened to it. Then its main button:
 
@@ -112,13 +112,13 @@ If you'd rather not change that setting, make room instead: clear data other web
 
 ## Answer from the server instead
 
-If your browser won't keep the files, or you'd rather QuickScout kept nothing on your computer, have the QuickScout server answer everything:
+If your browser won't keep the files, or you'd rather QuickScout kept nothing on your computer, choose how your device handles supported tables:
 
 1. Open **Map data** and click **Where answers come from**, at the bottom.
 2. Switch off **Keep map data on this device**.
 3. The dialog asks first, because what's kept here is deleted. Click **Answer from the server**, or **Keep map data here** to leave things as they are.
 
-From then on the server answers for **Wells**, **Leases**, **Operators**, **Fields** and search, and their copies aren't downloaded. Scrolling and searching take a round trip to the server, charts draw a sample of 5,000 rows, and exports run page by page. **Map data** reads *Map data is answered by the server on this device; nothing is kept here.*
+From then on the server can answer supported tables over the connection. Some charts use a smaller sample on the server, and some tables still require a download when opened. Search normally asks the server regardless of this choice.
 
 The switch belongs to this browser: its other QuickScout tabs follow it, and other browsers and computers keep their own. Switch it back on to download map data again.
 

@@ -67,10 +67,6 @@ On a lease's card, click **Compare offsets**. QuickScout finds up to 11 nearby l
 
 These replace the leases already in the tray. Wells, fields and operators stay. If leases were replaced, **Undo** in the message restores them. The message also tells you when the field has fewer offsets to compare.
 
-<Frame>
-  <img src="/images/live-compare-offsets.webp" alt="Months on production compares the lease and its offsets at 3, 6, 9, 12, 18 and 24 months." />
-</Frame>
-
 ## The compare tray
 
 The tray appears at the foot of the map with the first record you add, and goes when you take the last one out. Opening and closing cards, drawers or the tables doesn't touch it.
@@ -102,7 +98,7 @@ The band at the top says what's compared, such as *Compare 3 wells*, with the ki
 
 - **Differences only** hides the facts every record shares. It needs two records or more.
 - **Every fact** shows every fact the cards know. At first, the grid shows the ones that decide between records.
-- **Show on map**, on at first, draws the compared wells or leases on the map, on top of whatever it shows. Click it to leave the map as your own tabs have it. Areas are drawn by their own outline, so it's greyed out for them.
+- **Show on map**, on at first, draws the compared wells or leases on the map, on top of whatever it shows. Click it to leave the map showing your current filter. Areas are drawn by their own outline, so it's greyed out for them.
 - **Zoom to all** frames the records on the map.
 - **Clear wells** (or leases, fields, operators or areas) takes that kind out of the tray.
 - **Close** closes the tab. The tray keeps what's in it.
@@ -117,7 +113,7 @@ The band at the top says what's compared, such as *Compare 3 wells*, with the ki
 | **Phase** (**Phases** side by side) | **Oil**, **Gas** or **Water**. Overlaid draws one; side by side draws any of them. |
 | **Axis** | **From first month** starts each record at its first producing month. **Calendar** lines them up by date. Overlaid only. |
 | **Normalize** | **None**, **Per well**, or **Per 1,000 ft** of lateral. |
-| **Source** | Wells only. **Lease** draws each well's lease production. **Allocated (est.)** draws the well's estimated share of it. |
+| **Source** | Wells only. **Lease** uses the lease series for a Texas well. **Allocated (est.)** draws the well's estimated share of it. |
 
 At first the chart is **Overlaid**, **Cum**, **Log**, **Oil**, **From first month**, **Per well**, with wells drawn from their **Lease**. The line under the controls says what's drawn, for example *each well’s lease production, per well, by each month’s own well count · from each record’s first producing month*. Your choices last until you reload Maps.
 
@@ -125,9 +121,11 @@ A record that can't be drawn one way says why. An operator, a field or an area h
 
 ### Months on production
 
-For leases, **Months on production** reads cumulative production at 3, 6, 9, 12, 18 and 24 months. It follows the chart's phase and normalization. **Export CSV** saves oil, gas and boe at each point, with the units in the column names.
+For wells and leases, **Months on production** shows cumulative production at 3, 6, 9, 12, 18 and 24 months. With two or more records, the last column compares them at the age of the youngest one. For example, **At 28 mo** compares a 45-month-old well with a 28-month-old well through month 28 for both. **Export CSV** includes the milestones and same-age figures.
 
 Month 1 is the first reported month with oil or gas, including a part month. A missing month adds nothing. A lease that has not reached a point says so; one that started before 1993 has no first month in this monthly record and says why its figures are unavailable.
+
+For a Texas well whose lease produced before the well began, try **Allocated (est.)** to compare the well’s own months. If those early months are missing, the row explains the gap. Wells in other states use their own months where reported, or their allocated share where indicated. Water appears where the state reports it by well.
 
 ### Map
 

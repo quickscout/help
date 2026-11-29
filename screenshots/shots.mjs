@@ -1,6 +1,6 @@
 // Screenshots for the help pages, captured from the running app.
 //
-//   npm run shots                     every shot, against https://quickscout.io
+//   npm run shots                     current production walkthroughs, against https://quickscout.io
 //   npm run shots -- data-panel       only the shots whose name contains "data-panel"
 //   BASE_URL=http://localhost:3004 npm run shots
 //
@@ -22,7 +22,7 @@
 
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import { existsSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AUTH_FILE, BASE_URL, ROOT, VIEWPORT, authState, blockWrites, clearAnnotations, drawAnnotations, embed } from './lib.mjs';
 
@@ -43,9 +43,12 @@ const only = process.argv.slice(2);
 
 const MODULES = join(ROOT, 'screenshots', 'shots');
 const pick = process.env.SHOTS_MODULE;
+// Historical and account-writing demonstration recipes remain available by module or shot name.
+const productionModules = new Set(['production.mjs', 'mapChanges.mjs', 'publicTools.mjs', 'accountEntry.mjs']);
 const SHOTS = [];
 for (const file of readdirSync(MODULES).filter((f) => f.endsWith('.mjs')).sort()) {
     if (pick && file !== `${pick}.mjs`) continue;
+    if (!pick && !only.length && !productionModules.has(file)) continue;
     SHOTS.push(...(await import(join(MODULES, file))).default);
 }
 const names = SHOTS.flatMap((s) => [s.name, ...(s.steps ?? []).map((step) => step.name)]);
@@ -91,7 +94,7 @@ for (const shot of todo) {
     await context.route('**/api/v1/core/map-state**', (route) => route.abort());
     if (shot.prepare) await shot.prepare(context);
     await context.route(/sentry\.io|ingest\.sentry/, (route) => route.abort());
-    await blockWrites(context, writesSeen, shot.allowWrites ?? null);
+    await blockWrites(context, writesSeen, shot.allowWrites ?? null, Boolean(process.env.EXPECT_COMMIT));
 
     await context.addInitScript((startDrawer) => {
         // Maps opens its start drawer on a session's first load, and every shot is a first load.
@@ -123,7 +126,10 @@ for (const shot of todo) {
             // The saved __session cookie lives about a minute; a client page refreshes it before
             // a server-gated page (the well report) checks it.
             await page.goto(BASE_URL + '/dashboard', { waitUntil: 'domcontentloaded', timeout: 60_000 });
-            await page.waitForTimeout(3_000);
+            await page.waitForFunction(() => window.Clerk?.loaded, null, { timeout: 45_000 });
+            if (!await page.evaluate(() => Boolean(window.Clerk?.user))) {
+                throw new Error('No signed-in reader in this session. Run npm run shots:login for this app.');
+            }
         }
         await page.goto(BASE_URL + shot.path, { waitUntil: 'domcontentloaded', timeout: 60_000 });
         if (shot.auth && /\/sign-in/.test(page.url())) {
@@ -139,10 +145,18 @@ for (const shot of todo) {
             // WebP, not PNG: a map is a photograph to a compressor, and a PNG of one runs to 5 MB.
             const png = await page.screenshot({ clip });
             await clearAnnotations(page);
-            await sharp(png).webp({ quality: 86 }).toFile(join(ROOT, 'images', `${step.name}.webp`));
+            // Mintlify watches images as they change. A reader should only see a complete WebP.
+            const imagePath = join(ROOT, 'images', `${step.name}.webp`);
+            const stagedPath = join(ROOT, 'images', `.${step.name}-${runId}.tmp`);
+            try {
+                await sharp(png).webp({ quality: 86 }).toFile(stagedPath);
+                renameSync(stagedPath, imagePath);
+            } finally {
+                rmSync(stagedPath, { force: true });
+            }
             evidence.shots.push({ name: step.name, path: shot.path, viewport: page.viewportSize(), clip, alt: step.alt, annotated: !!step.annotate });
             writeFileSync(join(ROOT, 'screenshots', '.auth', `capture-${runId}.json`), JSON.stringify(evidence, null, 2));
-            const placed = embed(step);
+            const placed = process.env.SHOTS_EMBED === '0' ? false : embed(step);
             console.log(`✓ ${step.name}${placed ? `  → placed in ${placed}` : ''}`);
         }
     } catch (err) {

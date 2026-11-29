@@ -1,30 +1,30 @@
 ---
 title: "Operators & Fields tabs"
 sidebarTitle: "Operators & Fields"
-description: "Rank the operators in any area, and see what every RRC field has made and how much of it the map can place."
+description: "Rank operators and fields in view, read their production and filter to their wells."
 ---
 
-The **Operators** and **Fields** tabs sit beside **Wells** and **Leases** in the [data tables](/maps/data-panel). Like every tab, they need you to be signed in, and they follow your map: pan to an area and the tables re-rank what's there.
+The **Operators** and **Fields** tabs sit beside **Wells** and **Leases** in the [data tables](/maps/data-panel). Sign in and choose **Table lists → In view** in the footer to rank what is in the area you are looking at. Choose **All** to widen the list.
 
 <Tip>
   Don't see a tab? If you've arranged your own tabs, click **More** in the tab row and choose it. Use **Customize tabs** to keep it in the bar.
 </Tip>
 
-To put operators or fields on the map in colors of their own, use the **Operators** and **Fields** panels on the left rail. See [Operator and field layers](/maps/operator-field-layers).
+To keep an operator or field on the map, choose its name in [Filters](/maps/filters) or press **Add filter** on its card where offered. [Operator and field acreage](/maps/operator-field-layers) explains the shading.
 
 ## Operators
 
-One row is one operator, totalled over its leases in view. It answers *who operates here, and how big are they?*
+An operator is listed separately for each state where it appears. In Texas, its production is totalled from its leases. Where another state reports by well, the table can total the operator’s wells from that state’s records.
 
 <Frame>
   <img src="/images/live-operators-table.webp" width="840" alt="The Operators tab over Midland County: each operator totalled over its leases in view, biggest boe/d first" />
 </Frame>
 
-The operator is the one on the lease's current **P-4**. When a lease has no P-4 operator, QuickScout uses the operator on its last production report. Every figure is added up from the [Leases](/maps/data-panel#tabs) data, so the tab needs no download of its own.
+In Texas, the operator is the one on the lease’s current **P-4**, or on the last production report if the lease has no P-4 operator. Elsewhere, the well’s own operator identifies it. On a device with the wells data available, you can see the other states’ totals alongside Texas. A state that reports no lease figure for a row leaves it blank.
 
 ### What in view means
 
-**Filters** → **Table lists** → **In view** lists operators with at least one lease in the map's visible area, and totals only those leases. Pan to Reeves County and *boe/d* is each operator's production in Reeves. **All** lists every operator and totals all of its leases in Texas.
+Use **Table lists → In view** in the footer for the wells or leases in the visible area. For example, pan to Reeves County to see the production of each operator’s Texas leases in that view. **All** includes the operator’s records across its state.
 
 Rows start sorted by **boe/d**, highest first.
 
@@ -50,9 +50,9 @@ A few columns worth knowing:
 
 ### Filters
 
-Quick filters: **producing**, **≥100 live leases**, **pending P-4**, **drilling** (spudded a well in the last 12 months), **permitting** and **valued**.
+Open **Filters → Operators** to choose a name, set limits on active or horizontal wells, daily oil or gas, or the past year’s permits or spuds. The pane says when a state lacks the measurement.
 
-Operators whose leases here are all dead or archived are hidden, so the list is who operates here today. The **No live lease** pill brings them back.
+In Texas the initial listing focuses on operators with live leases.
 
 The search box finds an operator by name, or by RRC operator number.
 
@@ -62,15 +62,11 @@ Hover a row to spotlight that operator: the rest of the map dims, and the operat
 
 ### The operator card
 
-Click a row to open its card. The card covers the whole operator, all of Texas, whatever the table's **Table lists** or the map's view. Only its **On the map** block follows the map.
-
-<Frame>
-  <img src="/images/live-operator-card.webp" alt="An operator’s card beside the Operators table: Zoom to, Show on map, Add layer, Show leases, Show wells and Compare, then its Totals, Production and By lease blocks" />
-</Frame>
+Click a row to open the operator’s card. Its **On the map** block follows your view. The Texas record can show the following actions and blocks. Other states show the production, activity and records they file.
 
 - **Zoom to** flies the map to where the operator works now: its live leases.
 - **Show on map** sets how the operator is drawn while its card is open. Its switch is on at first: the operator's leasehold and wells are lit on the map, and the rest of the map dims. Under it, **Wells**, **Polygons** (its leasehold) and **Dim the rest of the map** choose what's drawn. Your choices hold for every operator you open.
-- **Add layer** adds the operator to your **Operators** layer, so it stays colored on the map after the card closes, as the **Operators** panel has it. It's pressed while the operator is in the layer; click it again to take it out. See [Operator and field layers](/maps/operator-field-layers).
+- **Add filter** keeps the operator as a condition as you move between cards and tables. Click it again to remove it. See [Operator and field acreage](/maps/operator-field-layers).
 - **Show leases** and **Show wells** list every one of the operator's leases or wells in a tab of their own, the [Record tab](/maps/data-panel#record-tab). The card stays open, and your own Leases and Wells tabs and their filters stay as they are.
 - **Compare** puts the operator in the [compare tray](/maps/compare), to set beside other operators.
 
@@ -89,7 +85,7 @@ Its blocks:
 
 ## Fields
 
-One row is one RRC field number. For each field, the tab shows what the **RRC** says it has made in its lifetime, how much of that the map can **place** on leases it can draw, and why the rest can't be placed.
+In Texas, each row is an RRC field number. The table shows the field’s lifetime production and the share that can be placed on mapped leases. Other states use the well’s recorded field or pool, where one is on file. A field name in two states is two records.
 
 <Frame>
   <img src="/images/live-fields-table.webp" width="840" alt="The Fields tab over Midland County: RRC lifetime totals, the share the map can place, and the gap" />
@@ -128,7 +124,7 @@ Two other flags:
 
 ### Filters
 
-Quick filters: **oil this year**, **gas this year**, **lost leases**, **older than the archive**, **excess on successors**, **retired number** and **gas field**.
+Under **Filters → Fields**, choose a name, reservoir, class, discovery year, daily rate or cumulative production. A discovery year is available in Texas. Texas and New Mexico report reservoir and class. The pane flags states the selected condition leaves out.
 
 The search box finds a field by name, number or reservoir.
 
@@ -155,15 +151,11 @@ Click a row to open its card. The card covers the whole field, whatever the tabl
 
 While the card is open, or a lease you opened from it, the field stays drawn on the map, as it is when you hover its row. Under its name are its RRC district and the year it was found.
 
-<Frame>
-  <img src="/images/live-field-card.webp" alt="A field’s card beside the Fields table: Zoom to, Show on map, Add layer, Show leases, Show wells and Compare, then its Totals, Production and By lease blocks" />
-</Frame>
-
 - **Zoom to** flies the map to the field's wells.
 - **Show on map** sets how the field is drawn while its card is open. Its switch is on at first. Under it:
   - **Oil**, **Gas** or **boe**: what the wells are sized by and the labels say. A field starts on what it mostly makes.
   - **Wells**, each sized by what it has made, and **Polygons**, the survey tracts the field sits on and, zoomed in, its leases' outlines. Each has **Show** and **Labels**.
-- **Add layer** adds the field to your **Fields** layer, so its outline stays on the map after the card closes, as the **Fields** panel has it. It's pressed while the field is in the layer; click it again to take it out. See [Operator and field layers](/maps/operator-field-layers).
+- **Add filter** adds this field to the shared map and table conditions. The [acreage layer](/maps/operator-field-layers) can shade the ground beneath its matching wells.
 - **Show leases** and **Show wells** list every one of the field's leases or wells in a tab of their own, the [Record tab](/maps/data-panel#record-tab). The card stays open, and your own Leases and Wells tabs and their filters stay as they are.
 - **Compare** puts the field in the [compare tray](/maps/compare), to set beside other fields.
 
@@ -193,7 +185,7 @@ Cards link to each other, so you can follow a thread without leaving the table:
 
 ## The map follows the table
 
-Once a filter or search is on, **Filters** → **Map shows** → **Only matches** narrows the map's lease footprints to the matching operators' or fields' leases. On Operators, the wells narrow too. See [Filters & the map](/maps/filters#the-map-follows-your-filters).
+**Filters → Map shows** controls the map while you read any ordinary table. A field or operator condition combines with your locations and other conditions. Choose **Only matches** to hide other wells or **Highlight** to dim them. See [Filters & the map](/maps/filters#the-map-follows-your-filters).
 
 ## Charts
 
@@ -221,4 +213,4 @@ The CSV carries the columns you have showing, in their order, with no row limit.
 
 <span id="offline-copies" />
 
-**Fields** has a table of its own in **Map data**. **Operators** is built from the **Leases** table, so having Leases on this device covers both. See [Map data on this device](/maps/offline).
+**Map data** shows which files are available on this device. Texas operators are totalled from Leases, and Texas fields have their own file. The other states’ operator and field totals use Wells and, when available, lease data. See [Map data on this device](/maps/offline).

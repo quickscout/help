@@ -4,7 +4,7 @@ sidebarTitle: "Select an area"
 description: "Draw a box or a shape, or pick wells, survey tracts or owner blocks, and see everything inside it on one card: its production, operators, fields and wells, with the rows in the data tables."
 ---
 
-**Select** gathers everything inside an area of the map: its wells, leases, operators, fields, frac jobs and P-4 transfers. They're added up on one card, the **Selected area** card, and listed in the data tables on a tab of their own.
+**Select** gathers everything inside an area of the map: its wells, leases, operators, fields, frac jobs and Texas P-4 transfers. They're added up on one card, the **Selected area** card, and listed in the data tables on a tab of their own.
 
 <Note>
   - The **Select** tool is there for everyone.
@@ -15,7 +15,7 @@ description: "Draw a box or a shape, or pick wells, survey tracts or owner block
 
 <Steps>
   <Step title="Turn on Select">
-    Click **Select** in the draw tools at the bottom right of the map, or press <kbd>S</kbd>. On a short map the tools are folded into **Draw**: click it, then **Select**.
+    Click **Select** above the draw tools at the bottom right of the map, or press <kbd>S</kbd>. It stays in that spot even when the drawing tools fold into **Draw**.
 
     A bar at the bottom of the map says what to do next.
 
@@ -31,7 +31,7 @@ description: "Draw a box or a shape, or pick wells, survey tracts or owner block
     - **Wells**: click wells to pick them, and click one again to drop it. Click **Done** when you have them all. The selection is exactly those wells.
     - **Survey**: click tracts of the original Texas land survey, then **Done**. If the bar says *Zoom in to see the survey grid*, zoom in until the tracts are drawn.
 
-    - **Owner blocks**: click contiguous owner blocks, then **Done**. Land inside a block that belongs to someone else is excluded. You can also click **Select block** on a surface-owner card.
+    - **Owner blocks**: click contiguous owner blocks, then **Done**. Land inside a block that belongs to someone else is excluded. You can also click **Select owner’s land** in the tract box when an owner block is drawn there.
 
     **Cancel**, or <kbd>Esc</kbd>, stops without selecting. **Saved** appears beside the modes once you've [saved an area](#add-reshape-save-and-compare).
 
@@ -50,10 +50,14 @@ description: "Draw a box or a shape, or pick wells, survey tracts or owner block
 
 When your map is filtered, a box takes only the wells your map shows. The bar says so, for example *it takes the 188 wells your map shows*. The card names that filter on its narrowing line, with **Remove** to take in everything in the area.
 
+### Areas across a state line
+
+Read the states and sources on the card. In the Permian, for example, a box can contain Texas leases and New Mexico wells. The card uses the periods available for the regulators it names. A Texas P-4 transfer is a Texas filing. The [area export](/maps/exports#choose-a-format-for-your-state) explains which records each format can carry.
+
 ## The Selected area card
 
 <Frame>
-  <img src="/images/live-area-card.webp" alt="The Selected area card: its narrowing, record actions and production totals beside the selected map area." />
+  <img src="/images/selected-area-actions.webp" width="461" alt="Selected area actions above the acreage, well count and production totals." />
 </Frame>
 
 At the top:
@@ -109,7 +113,7 @@ The foot says how many wells you're keeping, such as *19 of 117 wells*, with **R
 Narrowing changes everything at once: every block, the rows in the tables, and the map, where the area's other wells fade.
 
 <Frame>
-  <img src="/images/live-area-narrow.webp" alt="Narrow the selection: 1 chooses Both, Horizontal or Vertical; the other choices have counts for this area." />
+  <img src="/images/selected-area-narrow.webp" width="380" alt="The selected area’s narrowing controls for wellbore, well types, dates and operators." />
 </Frame>
 
 ## Show it on the map
@@ -151,7 +155,7 @@ For picked wells, **Rings** marks each one instead of an outline, and **Only mat
 | **Operators**, **Fields**, **Frac jobs**, **P-4 transfers** | **CSV** |
 
 <Frame>
-  <img src="/images/live-area-export.webp" alt="The selected area Export card: 1 opens the report; the rows below offer data and map files." />
+  <img src="/images/selected-area-files.webp" width="380" alt="Open report in the Export panel for a Texas selected area." />
 </Frame>
 
 Press the formats you want, then click **Download**. Everything comes in one zip, with a `README.txt` that says what each file holds. There's no limit on how many wells or leases. A narrowed selection exports the wells you narrowed it to, and their leases, while the land grid and the outline are the whole area's. Wells you picked one by one have no outline.
@@ -186,7 +190,7 @@ The selection stays on the map when you close its card, and it's still there the
 - click **Select**, which shows the well count while the card is closed, or press <kbd>S</kbd>.
 
 <Frame>
-  <img src="/images/live-area-tag.webp" alt="1: The selected area’s tag remains on the map after its card closes. Open returns to the card." />
+  <img src="/images/selected-area-map-tag.webp" width="474" alt="The selected area on the map with its well count and Open button." />
 </Frame>
 
 **Clear**, on the card or the × on the tag, takes the selection away. *Selection cleared* shows at the bottom of the map with **Undo** for a few seconds.

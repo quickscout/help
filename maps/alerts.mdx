@@ -4,13 +4,9 @@ sidebarTitle: "Alerts"
 description: "Get an email or a text when a permit, completion or rig activity shows up in a place, or on an operator, field, lease or well, and see what each alert found on the map."
 ---
 
-An alert tells you when something new is filed: a permit is applied for or issued, a completion report comes in, or satellite radar sees equipment arrive on a well site. You choose what you want to hear about, and where or who it's about. We check every hour from 6:30 am to 5:30 pm Central, and tell you by email, by text, or both.
+An alert tells you when something new is filed: a permit is applied for or issued, a completion report comes in, or satellite radar sees equipment arrive on a well site. You choose what you want to hear about, and where or who it's about. The form tells you which types and delivery schedules cover the place you choose. You can receive an email, a text, or both.
 
-Alerts are part of the [paid plans](/get-started/plans). Click **Alerts** at the bottom of the left rail, just above **Profile**, to open the Alerts drawer. Without a plan, the drawer offers **View plans** instead.
-
-<Frame>
-  <img src="/images/alerts-drawer.webp" alt="The Alerts drawer: each alert with its type, recent matches and Active switch, one expanded with its check history and matches" />
-</Frame>
+Alerts are part of the [paid plans](/get-started/plans). Click **Alerts** at the bottom of the left rail, just above **Profile**, to open the Alerts drawer. On a phone, open **Account** → **Alerts**. For an Alerts-only account, the [Alerts page](/tools/alerts) opens on its own map.
 
 ## Alert from a record
 
@@ -32,12 +28,12 @@ The quickest way to set an alert is from the record you care about. The cards fo
 </Steps>
 
 <Frame>
-  <img src="/images/alert-panel.webp" alt="The Alert panel on Jones County’s card: each type with its count in the last 12 months, How often, Tell me by, the sentence, Create 2 alerts and More options" />
+  <img src="/images/county-alert-quick-panel.webp" width="375" alt="The Alert panel on Jones County’s card: each type with its count in the last 12 months, How often, Tell me by, the sentence, Create 2 alerts and More options" />
 </Frame>
 
 **More options** opens the [whole form](#create-an-alert) with your choices in it, to add a place or a filter.
 
-Each kind of record offers what it can answer:
+The following examples are for Texas. In other states, the panel offers the types the state's records support.
 
 | Card | Offers | Matches |
 |---|---|---|
@@ -47,9 +43,9 @@ Each kind of record offers what it can answer:
 | Lease | **Completions**, **New permits**, **Pending permits** | Completions go by lease number. A permit has no lease number until the lease exists, so permits match the lease's name in the counties it lies in. One under the same name in another county won't be told. |
 | Well, or wells you selected one by one | **New permits**, **Completions**, **Pending permits** | By API. A new permit on an API means a re-entry or a recompletion. |
 
-The button is off when it can't be used, and hovering it says why: you need to sign in or have a paid plan, or a well you added yourself has no RRC number to file against.
+The button is off when it can't be used, and hovering it says why: you need to sign in or have a paid plan, or a well you added yourself isn't on file with the state.
 
-**Alert** is also in a well's popup and under **Land & owners**. Those open the form with the well or survey tract filled in. On a selected area's **Activity** block, **Alert me about new activity here** does the same for the area.
+**Alert** is also available from a well's popup and from the tract box you open by right-clicking land. Those open the form with the well or survey tract filled in. On a selected area's **Activity** block, **Alert me about new activity here** does the same for the area.
 
 If you already have an alert on the record, the button is lit, and pressing it lists them as *Your alerts on ‹name›*, each with its **Active** switch and **Edit**. **Add another** sets one more type, and **All alerts** opens the drawer. The button never deletes anything.
 
@@ -59,13 +55,11 @@ Click **New alert** at the top of the drawer. If you have no alerts yet, it's al
 
 The form is one screen with three questions. Filters and delivery details stay folded until you open them, and a section with something set in it opens by itself. To leave without saving, click **‹ Alerts** at the top or **Cancel** at the foot.
 
-<Frame>
-  <img src="/images/alert-form.webp" alt="The alert form: New permits and Completions ticked, Jones County picked and outlined on the map, As they come in by email, and the sentence at the foot above Create 2 alerts" />
-</Frame>
-
 ### What do you want to hear about?
 
-Tick one or more. Each type you tick becomes its own alert, with its own email.
+Availability depends on the state's filings. The Texas types are listed below. Where permit alerts are available outside Texas, select **New permits**. The place names the agency and explains when its data arrives.
+
+Tick one or more types. Each selected state and type creates its own alert.
 
 | Type | Tells you when |
 |---|---|
@@ -77,7 +71,7 @@ Tick one or more. Each type you tick becomes its own alert, with its own email.
 A type that can't answer what you've picked is greyed out and says why, such as *Pending permits can't be told by a field number.*
 
 <Tip>
-  To follow a well from application to completion, tick all four over the same place.
+  To follow Texas filings from application to completion, tick **Pending permits**, **New permits** and **Completions** for the same place.
 </Tip>
 
 ### Where, or who?
@@ -105,9 +99,13 @@ What you add shows as a chip, and its **✕** takes it off. Here's how they comb
 
 On a phone, **Draw on the map**, **Pick survey tracts** and **A basin or a file** aren't offered. Use a computer or an iPad for those.
 
+### Set an alert outside Texas
+
+Search for the county with its state, such as *Eddy · New Mexico*, or choose the whole state where offered. For ground that crosses a state line, the form lists each state it can watch. Review which states are ticked and what each can report. Saving makes a separate alert for each chosen state and available type. To follow an operator or field, choose its entry for that state.
+
 ### Narrow further
 
-**Narrow further** opens every filter the ticked types have, in the RRC's own words. A filter you leave empty matches everything.
+**Narrow further** shows the filters supplied for each selected state and type. The Texas examples below use RRC filings. A filter you leave empty matches everything.
 
 | Type | Filters |
 |---|---|
@@ -124,6 +122,8 @@ On a phone, **Draw on the map**, **Pick survey tracts** and **A basin or a file*
 
 ### How should we tell you?
 
+When you include a state outside Texas, choose **Every morning** or **Monday mornings** for the alerts you create together. Texas-only alerts also offer **As they come in** and additional schedules.
+
 | Choice | What you get |
 |---|---|
 | **As they come in** | We check every hour, 6:30 am to 5:30 pm Central, and email you when something new is there. |
@@ -132,7 +132,7 @@ On a phone, **Draw on the map**, **Pick survey tracts** and **A basin or a file*
 
 Tick **Email**, **Text**, or both. **Text** shows the number on your account. If there isn't one, type it under **Mobile number**. We keep one number for all your alerts, and texts wait until 8 am if something comes in overnight.
 
-**Delivery** opens the rest:
+**Delivery** opens the additional choices available for this alert. Texas options include:
 
 - **Monthly**, or **Choose days and hours**: pick the **Days**, and a time under **At the check of (Central)**.
 - **Only tell me when at least this many are new**: starts at 1.
@@ -145,9 +145,9 @@ Tick **Email**, **Text**, or both. **Text** shows the number on your account. If
 
 ### Check the sentence, then create
 
-The foot of the form says what you're about to get in one sentence: *New permits in Jones County, as they come in, by email.* Under it is how many there were in the last 12 months, and the newest few filings. When **As they come in** would be a lot of email, the form says so and offers **Use every morning**.
+The foot of the form says what you're about to get in one sentence: *New permits in Jones County, as they come in, by email.* Under it is the count for the period shown and the newest few filings. The preview can cover 12 months in Texas or 90 days for another state. When **As they come in** would be a lot of email, the form says so and offers **Use every morning**.
 
-Click **Create alert**, or **Create 2 alerts** with two types ticked. We start checking within the hour. Your first email comes when something new is filed: what's already on file isn't sent. **Undo** shows for a few seconds afterwards.
+Click **Create alert**, or **Create 2 alerts** with two types ticked. Check the delivery schedule and freshness line shown for your place. Your first email comes when something new is filed: what's already on file isn't sent. **Undo** shows for a few seconds afterwards.
 
 ## Your alerts
 
@@ -197,7 +197,7 @@ An alert can't change type, because that would send you everything already on fi
 ## Limits
 
 - Up to **50** active alerts. Pause or delete one to make room.
-- We check at half past each hour from 6:30 am to 5:30 pm Central, every day.
+- For Texas's **As they come in** schedule, we check at half past each hour from 6:30 am to 5:30 pm Central, every day.
 - Each alert sends its own email. There's no combined digest.
 - Operator transfers (P-4s), frac jobs and satellite pads aren't types of alert yet.
 
@@ -223,7 +223,7 @@ An alert can't change type, because that would send you everything already on fi
     The limit is 50 active alerts, and **Duplicate** words it as *Active-alert limit reached (50)*. Pause or delete an alert you no longer need, then save again.
   </Accordion>
   <Accordion title="My alert hasn't sent anything">
-    - Expand it and look at **Check history**. *No runs yet* means the first check is still due, within the hour.
+    - Expand it and look at **Check history**. *No runs yet* means the first check is still due. Check the schedule for its state.
     - Runs marked **No matches** mean nothing new was filed. Widen the area, or clear a filter.
     - An alert only tells you about new filings. What was on file when you set it isn't sent.
     - **Every morning** and **Monday mornings** only send at their time.

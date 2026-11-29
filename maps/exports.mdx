@@ -4,7 +4,7 @@ sidebarTitle: "Export data"
 description: "Get wells, leases, operators, fields, production and the land grid out of QuickScout as CSV, shapefiles and KML, or as GeoGraphix, OpenWorks and DRI files."
 ---
 
-Almost everything you can see in Maps, you can download. Pick by what you want:
+Choose a record, the rows in a table, or a geographic area to export.
 
 <CardGroup cols={2}>
   <Card title="One lease" icon="file-arrow-down" href="#export-one-lease">
@@ -25,6 +25,12 @@ Almost everything you can see in Maps, you can download. Pick by what you want:
 </CardGroup>
 
 You need to be signed in to export from the data tables and from cards. Rows in the data tables open their cards with a free account; opening a card from the map needs a [paid plan](/get-started/plans). Valuation exports also depend on your access.
+
+## Choose a format for your state
+
+**Table CSV** includes matching rows from the states the table holds. **ASCII4**, **OWX**, **DRI** and the bulk lease **Production CSV** use Texas RRC records. When a selection crosses a state line, these files take its eligible Texas records. The export identifies omitted states and counts. To export a well or lease’s charted production from another state, use **Export CSV** on its production chart where available. Read the reporting basis on that card.
+
+In an area zip, **Land grid** uses the Original Texas Land Survey and **Texas P-4 transfers** uses Texas filings. Check the README for the contents and coordinate system of each file. [States and coverage](/get-started/coverage).
 
 ## Find your export
 
@@ -52,7 +58,7 @@ You need to be signed in to export from the data tables and from cards. Rows in 
 | A lease's valuation, cash flow or NPV profile | The lease's card → **Valuation & EUR** → **Full valuation** → **Export** | **Report (PDF)**, **Cash flow stream (CSV)** or **NPV profile (CSV)** |
 | A picture of a production chart | The foot of a card's **Production** block | **Save PNG** |
 | A well's permits, plats, completions and surveys | The well's card → **Filings & documents** | The document |
-| A well log's original file | The log drawer | **Open log** |
+| A well log’s original file | The log list or the well card’s **Well logs** block | Follow the file link when the source supplies one. A scan opens at its publisher. See [Well logs](/maps/well-logs). |
 | Just the API numbers | A lease's **Wells**, or tick rows in the Wells table | **Copy API numbers**, or **Copy APIs** |
 | Just the operator or field numbers | Tick rows in the Operators or Fields table | **Copy operator numbers**, or **Copy field numbers** |
 | Operator transfers, frac jobs, satellite pads or rig sites | Data tables → **P-4**, **Frac**, **Pads** or **Rigs** → **Export** | **Table CSV — the rows on screen** |
@@ -67,10 +73,6 @@ Looking for something else, like your own wells or layers, what's producing in v
 <Steps>
   <Step title="Open the lease's card">
     Search for the lease by name and click it, or click the lease's name in a well's popup. You can also click a production spike on the map, or a row in the Leases table.
-
-    <Frame>
-      <img src="/images/export-a-lease-1.webp" alt="The search panel with “mabee c north” typed: the MABEE C NORTH lease lit at the top of the Leases group" />
-    </Frame>
   </Step>
   <Step title="Find Export in the Lease record block">
     Scroll the card to the **Lease record** block. At its foot, beside **Export**, are two buttons: **Production** and **Wells**.
@@ -78,26 +80,26 @@ Looking for something else, like your own wells or layers, what's producing in v
     If the block isn't on the card, choose the **Overview** layout, or add **Lease record** from **Blocks**.
 
     <Frame>
-      <img src="/images/export-a-lease-2.webp" alt="The MABEE C NORTH lease card scrolled to its Lease record block, with Export at its foot: Production and Wells" />
+      <img src="/images/lease-record-export.webp" width="460" alt="The Texas lease record with its Production and Wells export buttons." />
     </Frame>
   </Step>
   <Step title="Pick a format">
     Click **Production** or **Wells**, then a format. The line under each format says what this lease would give you, such as *40 wells — well headers*.
 
     <Frame>
-      <img src="/images/export-a-lease-3.webp" alt="The lease card’s Production export menu: the production window, then Production CSV — a row per month and DRI v2.4 production (.dri)" />
+      <img src="/images/lease-production-menu.webp" width="398" alt="The production export menu with a month range, Production CSV and DRI." />
     </Frame>
   </Step>
   <Step title="Check what was written">
     The file downloads. A line at the bottom of the menu confirms it, for example *Production CSV written — 247 months, every reported month*.
 
     <Frame>
-      <img src="/images/export-a-lease-4.webp" alt="The same menu once the file has downloaded: Production CSV written, with how many months it holds" />
+      <img src="/images/lease-production-written.webp" width="398" alt="The export menu confirms how many months were written." />
     </Frame>
   </Step>
 </Steps>
 
-A lease that stopped producing before 1993 has no **Export**.
+This walkthrough uses a Texas lease. Its monthly production history starts in 1993.
 
 ### Production
 
@@ -186,7 +188,7 @@ Whichever format you pick, the file matches what the table lists. If a filter ca
 | Format | What you get |
 |---|---|
 | **Table CSV — the rows on screen** | The rows, and the columns you have showing |
-| **Your edits (Excel)** | Your own values on wells, from [My Wells](/maps/my-wells#export-your-wells), with the RRC's beside them: values, attributes, records and tops. It holds every well of yours, whatever the table lists, and is greyed out until you've corrected or added one |
+| **Your edits (Excel)** | Your own values on wells, from [My Wells](/maps/my-wells#export-your-wells), with the filed values beside them: values, attributes, records and tops. It holds every well of yours, whatever the table lists, and is greyed out until you've corrected or added one |
 | **GeoGraphix ASCII4 (.WB4)** | Well headers |
 | **OpenWorks OWX (.ASC)** | Wells with tops, tests, casing, perfs and surveys |
 | **DRI v2.4 production (.dri)** | Production for the wells' leases, each lease with its wells |
@@ -252,7 +254,7 @@ The **Selected area** card and every county's card have **Export**. It writes wh
     **Export** is among the buttons under the card's name. The Export card opens under it, with each kind of data on a row of its own and how many there are, such as *970 wells* or *450 leases*.
 
     <Frame>
-      <img src="/images/live-area-export.webp" alt="The selected area Export card: 1 opens the report; the rows below offer data and map files." />
+      <img src="/images/selected-area-files.webp" width="380" alt="Open report in the Export panel for a Texas selected area." />
     </Frame>
   </Step>
   <Step title="Pick the formats on each row">
@@ -270,11 +272,11 @@ The rows, under **WELLS**, **PRODUCTION**, **LAND** and **TABLES**:
 | Row | Formats | What's in it |
 |---|---|---|
 | **Wells** | **Shapefile**, **CSV**, **ASCII4**, **OWX**, **KML** | The wells: their surface spots, and each horizontal's lateral and bottom hole. The shapefile comes as three layers: the wells, their laterals and their bottom holes. |
-| **Monthly production** | **CSV**, **DRI** | Each lease, every month since 1993, oil and gas as filed. With a format pressed, **Months** chooses **All, 1993 on**, **5 years** or **12 months**. |
+| **Monthly production** | **CSV**, **DRI** | Each Texas lease, every month since 1993, oil and gas as filed. With a format pressed, **Months** chooses **All, 1993 on**, **5 years** or **12 months**. |
 | **Land grid** | **Shapefile**, **KML** | The Original Texas Land Survey: each tract the area touches, whole. A county's is every tract in it, and wells you picked one by one get the tracts under them. |
 | **Leases** | **CSV**, **Shapefile** | Each lease with its figures. The shapefile marks each lease at its centre, not its outline. |
 | **Outline** | **Shapefile**, **KML** | The area's edge, as you drew it. On a county's card this row is **County line**, the county's boundary. Wells you picked one by one have no outline, and the row says so. |
-| **Operators**, **Fields**, **Frac jobs**, **P-4 transfers** | **CSV** | The operators and fields, added up from the area's leases and wells, and its frac jobs and P-4 filings. |
+| **Operators**, **Fields**, **Frac jobs**, **Texas P-4 transfers** | **CSV** | The operators and fields, added up from the area's leases and wells, and its frac jobs and P-4 filings. |
 
 What goes in follows the card. A narrowed selection exports the wells you narrowed it to, and their leases. The land grid and the outline are always the whole area's. In a county, a lease that crosses the county line is exported whole, so its leases can add up to more than the county's own figures on its card.
 
@@ -294,7 +296,7 @@ OWX takes longest: a county's thousands of wells take several minutes.
 
 - The zip is named for the area or the county and the day, such as `midland-county-2026-10-24.zip`. If you pick just one file, and it isn't a shapefile, it downloads on its own instead.
 - `README.txt` says what each file holds and where it came from, how the area was drawn or narrowed, which coordinates each file uses, and what the short field names in the shapefiles mean.
-- Shapefiles are NAD27, the datum the RRC files well spots and the land survey in, and each has its `.prj`. KML is WGS84, for Google Earth. The wells CSV has the app's WGS84 coordinates and NAD27 ones beside them. ASCII4 and DRI carry the RRC's NAD27 points as filed, and OWX is WGS84.
+- Read the shapefile’s `.prj` and the zip README. Map files normally use NAD27, the datum Texas uses for well spots and the land survey. If the coordinate conversion is unavailable the export identifies WGS84. KML is WGS84, for Google Earth. The wells CSV has the app's WGS84 coordinates and NAD27 ones beside them. ASCII4 and DRI carry the RRC's NAD27 points as filed, and OWX is WGS84.
 - NAD27 and WGS84 positions of the same point are 36 to 44 m apart in West Texas, so tell your software which datum each file is in.
 - ASCII4 and OWX carry the RRC's wells. Your [My Wells](/maps/my-wells) edits are in the shapefile and the CSV. The card reminds you when you press either one.
 - Wells from old maps have no API number, so they're in the shapefile and the CSV only. With ASCII4 or OWX pressed, the card says how many there are.
@@ -352,11 +354,11 @@ On a well's card, the **Filings & documents** block lists the well's permits, pl
 - Each row shows the **Form**, the **Document**, its **Date** and **Size**. Click a document to open it in a new tab, where you can save it.
 - A **Map** column appears when one of the well's plats can be laid over the map. See [W-1 plats on the map](/maps/plats).
 
-You can also right-click a well on the map: its **Documents** list the W-1 files of its permit, each with **Download**. For the documents of every well in an area, [select the area](/maps/selection) and add the **Documents** block to its card from **Blocks**.
+For a Texas well, open its card and look under **Filings & documents** for its W-1 permit files. For the documents of every well in an area, [select the area](/maps/selection) and add the **Documents** block to its card from **Blocks**.
 
 ## Well logs
 
-Logs open in the **Log** tab beside the map. When a log opens in its drawer instead, **Open log** opens the original file, a scan or a LAS file, in a new browser tab, where you can save it. **Open the scan** does the same for a log's scanned copy. See [Well logs on the map](/maps/well-logs).
+On the well’s card, open **Well logs** and choose the run you want. Digital logs held in QuickScout open in the **Log** tab. When the catalogue has a scan or a file at the agency, follow the original file link and use the browser’s download control. [Well logs on the map](/maps/well-logs).
 
 ## Choose the months
 
@@ -368,7 +370,7 @@ The production exports have a **Production window** at the top of the menu:
 In a DRI file, months before the start aren't lost. They're rolled into each lease's prior-production totals, so the lease's cumulative still adds up. A Production CSV carries only the months in the window.
 
 <Note>
-  Operators report production to the RRC two to four months behind. The last few months of any window are usually empty.
+  In Texas, operators report production to the RRC two to four months behind. The last few months of any window are usually empty.
 </Note>
 
 ## What the files contain
@@ -435,11 +437,11 @@ CSV files are made to open cleanly in Excel, a database or a GIS:
 
 | What | Where |
 |---|---|
-| The leases, operators or fields producing in view | **Production** on the left rail → **Export CSV**, for the list you're on. See [Production in view](/maps/production-panel) |
+| The leases, operators or fields producing in view | Place card → **All production in view** → **Export CSV**, for the list you're on. See [Production in view](/maps/production-panel) |
 | Your corrected and added wells, or your team's | **My Data** → *My wells*: choose **Mine** or **Team**, then **Export CSV**, **Export Excel** or **Export GeoJSON**. The Wells table's **Export** has **Your edits (Excel)**. See [Export your wells](/maps/my-wells#export-your-wells) |
 | Everything in an area you selected, or in a county | **Export** on the **Selected area** card or the county's card. See [Export an area or a county](#export-an-area-or-a-county) |
 | The wells of an operator, field or lease number you searched for | The search opens them on the [Record tab](/maps/data-panel#record-tab): **Export** there |
-| A land description | Right-click the map → **Copy description**. See [Land and owners](/maps/records#land-and-owners) |
+| A land description | Right-click the map → **Copy**. See [Land and owners](/maps/records#land-and-owners) |
 | A scaled map sheet | [Print a map](/maps/printing): **Print**, on the right of the map → **Export PDF**, **Save PNG** or **Export GeoTIFF** |
 | A printable well report | [Well report](/tools/well-report): **Print** → **Save as PDF** |
 | A wellbore diagram | [Wellbore Builder](/tools/wellbore-builder#save-and-export): **File** → **PNG image** or **PDF** |

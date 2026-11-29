@@ -1,0 +1,29 @@
+---
+title: "Query data in the QuickScout CLI"
+sidebarTitle: "CLI"
+description: "List wells and leases, summarize the results and export a CSV using plain words or SQL."
+---
+
+Open the [QuickScout CLI](https://quickscout.io/cli) and sign in with a plan that includes Full. Each command and its answer stay above the box, so you can scroll back to an earlier result.
+
+<Frame>
+  <img src="/images/live-cli-help.webp" alt="The help command in the CLI lists plain-language and SQL commands with examples." />
+</Frame>
+
+## Find wells and export the list
+
+1. Type `wells in reeves county drilled this year` and press **Enter**, or **Run** on a touchscreen. If a place or an operator has several matches, select the row you mean or type its number.
+2. Read the row count. **Next** reads more rows. Type `by operator` to add up the last list by operator. Press the up arrow or **Earlier** to bring back the original command.
+3. Use **Export CSV** or type `export` to download the last list. **Show on map** opens the result in Maps when available.
+
+## Find a record or chart its production
+
+Type `well 42-389-42370` for a well, `lease 08-55260` for a Texas lease, or `operators pioneer` to choose among operators. A record's answer offers the next actions, such as **View well** or **View lease**.
+
+After a Texas lease, type `production` to see its chart. **Save PNG** downloads the chart. For another state's production, use the record in Maps.
+
+## Use SQL or find another command
+
+Type `tables` to see which data you can read, then `describe wells` to see the well columns. For example, `sql select count(*) from wells` counts the wells. **Show SQL** on a plain-word result shows how the CLI read your question.
+
+Type `help` for all commands and examples. **Tab** finishes a word. For a question the CLI doesn't recognize, **Ask** opens [Ask](/tools/ask).

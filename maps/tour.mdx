@@ -4,20 +4,20 @@ sidebarTitle: "Tour of the map"
 description: "What each part of the Maps screen does, and where to find it."
 ---
 
-Anyone can look around the map without an account. Search results and the data tables need a free account. Record cards opened from the map, selected areas, projects, **Recents**, **My Data**, **Alerts**, the **Operators** and **Fields** panels and cross-sections need a paid plan. See [Plans & access](/get-started/plans).
+Anyone can look around the map without an account. You can search names while signed out. Sign in to open the full Search tab and data tables. Record cards opened from the map, selected areas, projects, **Recents**, **My Data**, **Alerts** and cross-sections need a paid plan. See [Plans & access](/get-started/plans).
 
 ## The screen at a glance
 
 <Frame>
-  <img src="/images/live-overview.webp" alt="The current Maps screen: 1 left rail; 2 search; 3 place; 4 Layers, Filters, Settings and Print; 5 Cross section; 6 Ask; 7 basemap and status; 8 draw and zoom tools; 9 Tables; 10 3D." />
+  <img src="/images/live-overview.webp" alt="The current Maps screen: 1 left rail with Filters; 2 search; 3 place; 4 Layers, Settings and Print; 5 Cross section; 6 Ask; 7 basemap and status; 8 Select, draw and zoom tools; 9 Tables; 10 3D." />
 </Frame>
 
 | # | Part | What it's for |
 |---|---|---|
-| 1 | [Left rail](#left-rail) | Panels for recents, your data, production, operators and fields, and alerts. |
+| 1 | [Left rail](#left-rail) | Filters, your project, Watchlist, Recents, My Data and Alerts. |
 | 2 | [Search box](#command-bar) | Find wells, leases, operators, fields and places. The logo at its left end opens the start drawer. |
 | 3 | [Place control](#the-place-control) | Where you're looking, and what the wells in view produce. |
-| 4 | [Right side controls](#right-side-controls) | Layers, well filters, settings and printing. |
+| 4 | [Right side controls](#right-side-controls) | Layers, Settings and Print. |
 | 5 | [Cross section](#right-side-controls) | A cross-section of the wells you click. |
 | 6 | [Ask](#right-side-controls) | Questions about what's in view. |
 | 7 | [Bottom of the map](#bottom-of-the-map) | The background map, and the status bar. |
@@ -31,12 +31,11 @@ The rail on the left opens panels in a card on the left of the map, called a dra
 
 | Button | Opens |
 |---|---|
-| The project tile at the top of the rail (**No project**), and **Watchlist** | Projects and their watchlists, part of the Enterprise workspace (called Prospect in some places). They come with a paid plan. |
+| The project tile at the top of the rail (**No project**), and **Watchlist** | Choose a project to work in, then open its watchlist. A project keeps its own list. |
 | **Recents** | Items you've opened recently. |
-| **My Data** | Your own uploaded and drawn layers, and *My wells*: your corrections to RRC wells, and wells you've added. See [My Data](/maps/my-data) and [My Wells](/maps/my-wells). |
+| **My Data** | Your own uploaded and drawn layers, and *My wells*: your corrections to wells on file, and wells you've added. See [My Data](/maps/my-data) and [My Wells](/maps/my-wells). |
 | **Owner Portal** | Properties you own. See [Owner Portal](/owners/overview). |
-| **Production** | What the wells in view produce: area totals, a chart, and every lease, operator and field ranked. See [Production in view](/maps/production-panel). |
-| **Operators** / **Fields** | Color operators' leasehold or fields on the map, and compare their production. A number on the button counts how many are on the map. See [Operator and field layers](/maps/operator-field-layers). |
+| **Filters** | Add a location, well, lease, operator or field condition. Read the count, switch between **Only matches** and **Highlight**, or save your choices. [Filter the map](/maps/filters). |
 | **Alerts** | Your alerts: create them, and see what they found. See [Alerts in Maps](/maps/alerts). |
 | **Profile** | Your account, and a link to this help site. See [Sign in](/get-started/sign-in#your-account-menu). |
 
@@ -45,21 +44,25 @@ The rail on the left opens panels in a card on the left of the map, called a dra
 | **Watchlist** | The active project's watchlist (Enterprise). |
 */}
 
+### Watch a record
+
+In an active project, press **Watch** on a well or lease card that offers it, or tick supported table rows and choose **Add to watchlist**. Open **Watchlist** on the rail to see the records grouped by kind and sorted by name. Select a row to reopen its card. Longer lists offer **Search by name or number**. To remove entries, press **Edit**, tick the entries and use **Remove** with the count. The project activity feed follows the watched records’ Texas filings.
+
 ## The start drawer
+
+<Frame>
+  <img src="/images/live-start.webp" alt="The start drawer lets you choose which states to search, jump to a county and look up a Texas record by number after signing in." />
+</Frame>
 
 The start drawer opens by itself the first time you load Maps in a session. Click the QuickScout logo, at the left end of the search box, to bring it back; click it again to close it.
 
-<Frame>
-  <img src="/images/live-start.webp" alt="The start drawer before sign-in: 1 chooses a county; 2 opens the Permian Basin; 3 turns on Surface owners. RRC-number lookups ask for sign-in." />
-</Frame>
-
-- **GO TO — PLACE**: a county, an abstract within it, or a latitude and longitude.
-- **GO TO — RRC RECORD**: an API, a lease number with its district, a field number or an operator number. This needs a [plan](/get-started/plans).
-- **BASINS**: click a basin to frame it. **Show counties** is a switch: while it's on, every county in these basins is shaded on the map.
+- **Search looks in** lets you choose states for name searches. Under **Go to — place**, choose a state and county, a Texas abstract, a survey section where offered, or coordinates. See [States and coverage](/get-started/coverage).
+- Under the regulator’s record lookup, enter the identifier used by that state. In Texas, examples include an API or a lease number with its district. Record lookups here need a [paid plan](/get-started/plans).
+- **Basins and plays** lists places for the selected state. Choose one to frame it. **Show outlines** draws the basin and play boundaries.
 - **SAVED SCOPES**: destinations you've saved on this device. **Save**, beside **Go to …**, saves one, and stays lit while that destination is saved. A scope's **×** removes it.
 - **RECENTS**: once you've opened records, the last few of them, and **See all**.
 - At the bottom: **Clear** empties what you've typed, and the **Go to …** button names where it will take you. **New leases** lists leases that recently started producing, **Surface owners** turns that layer on or off, and **Alerts** opens your alerts.
-- At the top: links to the **Homepage**, the **Dashboard** and **Maps (previous)**, the earlier version of Maps.
+- At the top, **Homepage** and **Dashboard** take you out of Maps.
 
 To find something by name, use [Search](/maps/search) instead.
 
@@ -67,7 +70,7 @@ To find something by name, use [Search](/maps/search) instead.
 
 The bar at the top left of the map holds the QuickScout logo and the search box. The logo opens the [start drawer](#the-start-drawer). Click the box, or press <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd> on Windows) or <kbd>/</kbd>, to find wells, leases, operators, fields and places. See [Search](/maps/search).
 
-While a search is on, the box keeps your words and says how many of the search's wells are on screen, like *57 of 829 on screen*. Click that count to open the results in the data tables; see [Search results](/maps/search-results). The **×** at the end of the box takes the search off the map. See [While a search is on](/maps/search#while-a-search-is-on).
+Press Enter to see the results below the search box. Choose **All results** or press Enter again for the Search tab. While a search is on, the box keeps your words and says how many of the search's wells are on screen, like *57 of 829 on screen*. Click that count to open the results in the data tables; see [Search results](/maps/search-results). The **×** at the end of the box takes the search off the map. See [While a search is on](/maps/search#while-a-search-is-on).
 
 When the map is narrow, for example with a card open beside it, the bar shrinks to the logo and a **Search** button. Click **Search** for the search box.
 
@@ -75,7 +78,7 @@ When the map is narrow, for example with a card open beside it, the bar shrinks 
 
 At the top centre of the map, the place control (📍) names where you're looking: the county, or the basin when you're zoomed out. Beside the name is what the wells in view produce, like *Oil 632 bbl/d · Gas 40 mcf/d*. To see one rate in boe/d instead, choose **boe/d** in [Settings](/maps/settings#place-production). A view where nothing produces reads *No production*.
 
-Click the control for the place card: **Zoom to county** and **View county**, two questions to ask about the view, and the leases in view, biggest producers first. See [The place card](/maps/ask-the-map#the-place-card).
+Click the control for the place card. In Texas, **How wells here produce** compares horizontal or vertical wells over their first 1, 2 or 5 years. The card also offers county actions and lists the leases in view. Choose **All production in view** for the full panel. See [Production in view](/maps/production-panel).
 
 When there isn't room for the whole control, it shrinks to its 📍 pin. Click the pin for the same card, which then names the place and its production itself.
 
@@ -83,8 +86,7 @@ When there isn't room for the whole control, it shrinks to its 📍 pin. Click t
 
 Click a button to open its card; click it again, click outside, press <kbd>Esc</kbd> or click the card's **✕** to close it. One card is open at a time, across the whole map: opening one closes any other, the place card included. From the top:
 
-- **Layers**: turn map layers and heatmaps on and off, and color the wells by your own data. See [Layers & heatmaps](/maps/layers), including the [drilling timeline](/maps/drilling-timeline).
-- **Filters**: show only certain well types (Oil Well, Gas Well, Permit…), wellbores (**Vertical** / **Horizontal**), or wells matching a filter on any column. While filters are on, the button lights up and shows how many. See [Well filters](/maps/layers#well-filters).
+- **Layers**: choose layers for the states in view, and color the wells by your own data. See [Layers and basemaps](/maps/layers), including the [drilling timeline](/maps/drilling-timeline).
 - **Settings** (the gear): light or dark colors, where record cards open, the place control's units, the status bar, well popups, well marks and labels, and the map data on this device. See [Map settings](/maps/settings).
 - **Print**: make a scaled sheet and save it as PDF, PNG or GeoTIFF. See [Print a map](/maps/printing).
 
@@ -101,7 +103,7 @@ Every button keeps its label at every window size. On a short window the buttons
 - Beside it, the status bar: a scale bar, and the latitude and longitude under your pointer. Click the bar to choose what it shows, such as the zoom level, or the county and abstract under your pointer. See [Status bar](/maps/settings#status-bar).
 - At the bottom right, the draw tools, each with its key. **Measure** (<kbd>M</kbd>) measures distance: click to add points, double-click to finish, and press <kbd>Esc</kbd> to stop.
 - **Pin** (<kbd>P</kbd>), **Line** (<kbd>L</kbd>) and **Area** (<kbd>G</kbd>) sketch notes on the map. A line shows its length, and an area shows its acres. **Clear** removes them. These sketches aren't saved; to keep a shape, draw it in [My Data](/maps/my-data).
-- **Select** (<kbd>S</kbd>) selects an area (a box, a shape, survey tracts or wells you pick) and opens a card that sums up everything inside it, with a *Selected area* tab in the data tables. It needs a paid plan. While a selection is on the map and its card is shut, **Select** shows the selection's well count, and clicking it brings the card back. See [Select an area](/maps/selection).
+- **Select** (<kbd>S</kbd>), just above the draw tools at every map height, selects an area (a box, a shape, survey tracts or wells you pick) and opens a card that sums up everything inside it, with a *Selected area* tab in the data tables. It needs a paid plan. While a selection is on the map and its card is shut, **Select** shows the selection's well count, and clicking it brings the card back. See [Select an area](/maps/selection).
 - On a short window the draw tools fold into one **Draw** button. Click it for the tools.
 - **+** and **−** zoom.
 - Along the bottom, the compare tray appears once you add a well, lease, operator, field or selected area to compare. **Compare *N* wells** (or leases, fields, operators or areas) opens the comparison. See [The compare tray](/maps/compare#the-compare-tray).
@@ -119,7 +121,7 @@ The tables are also where you export wells, leases and production in bulk. To ex
 - Clicking a colored operator or field area opens that operator's or field's card. See [Record cards](/maps/records).
 - Cards open beside the tables, or at the right of the map when the tables are shut. To have them open on the left instead, see [Record cards](/maps/settings#record-cards) in Settings.
 - While a well's card is open, the well is marked in amber on the map, and a chip at the map's edge points to it when it's out of sight. The card's **Highlight** switch turns this marking off. Clicking the map doesn't close the card: use its **×**, or press <kbd>Esc</kbd>.
-- **Right-click** anywhere for the survey abstract and surface owner at that spot. See [Land and owners](/maps/records#land-and-owners).
+- **Right-click** the land for a box with the survey description, surface owner, wells, leases and permits available at that point. In Texas, **View land record** opens the details. A surveyed section outside Texas offers its section actions. See [Land and owners](/maps/records#land-and-owners).
 - Hold <kbd>Shift</kbd> and drag a box to select an area, as **Select** does: its card and a *Selected area* tab list everything inside it. This needs a paid plan. See [Select an area](/maps/selection).
 
 <Tip>
@@ -134,14 +136,14 @@ The tables are also where you export wells, leases and production in bulk. To ex
 
 - At the top: the kind of well and its status, **Edit** and **✕**. Then its lease and well number, its operator, its field, and its API, county and district. Click the lease, operator, field or county to open its card. The Copy icon beside the API copies it.
 - **Edit**: correct this well's data, or add your own. Your team sees your changes. This needs a paid plan; see [My Wells](/maps/my-wells).
-- The lease's production, oil in bbl and gas in mcf: **To date**, **Per day now** and the last **12 months**. The RRC reports oil by lease, so every well on a lease shows the same figures. You need to be signed in to see them.
+- The lease's production, oil in bbl and gas in mcf: **To date**, **Per day now** and the last **12 months**. In Texas the RRC reports by lease. Other states may file by well or unit. The card identifies the reporting basis. You need to be signed in to see them.
 - The wellbore: total depth, lateral length and elevation, and where the well is perforated. **Zone** names the reservoir from the field's filed name, when it names one; it is not inferred from the perforations. **All perforations and tops** opens both lists in the popup, with **Edit tops** for your formation tops; see [Formation tops](/maps/formation-tops).
 - The well's dates: permitted, spudded, plugged, completed, and its first and last production. A date that isn't on file shows a dash.
 - At the bottom: **View well** opens the well's card and closes the popup. **Compare** puts the well in the compare tray, and stays lit while it's there. **More** holds the rest:
   - **Logs** opens the well's log beside the map, or the well's card at its logs when there's nothing to open there; see [Well logs on the map](/maps/well-logs). It reads *None* when the well has no logs on file.
   - **Documents** opens the well's card at its documents: every regulatory file on record for the well.
   - **Land & owners** opens the land record at the well, as a right-click there does: the survey abstract and the surface owner.
-  - **RRC GIS** opens the well in the RRC's own map viewer, in a new tab.
+  - On a Texas well, **RRC GIS** opens the well in the RRC's own map viewer, in a new tab.
 
 To make the popup bigger or smaller, choose its size under **WELL POPUP** in [Settings](/maps/settings#well-popup): **Standard**, the default, **Large** or **Extra large**. Every size shows the same facts in the same places.
 
@@ -156,5 +158,7 @@ A phone has its own full-screen map layout. The box at the bottom searches or as
 <Frame>
   <img src="/images/live-phone.webp" width="390" alt="Maps on a phone: the map fills the screen above the search-or-ask box and Layers and Account controls." />
 </Frame>
+
+When a filter is active, the phone shows a line with the match count above the box. **Clear** removes the filter and **Undo** puts it back. The full Filters tree is on desktop and iPad.
 
 An iPad keeps the desktop layout. Narrowing a desktop window does not turn it into the phone layout. 3D is not offered on phones or iPads.

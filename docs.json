@@ -20,6 +20,7 @@
         "pages": [
           "index",
           "whats-new",
+          "get-started/coverage",
           "get-started/sign-in",
           "get-started/plans",
           "get-started/billing"
@@ -36,6 +37,7 @@
         "group": "Maps",
         "pages": [
           "maps/tour",
+          "maps/filters",
           "maps/search",
           "maps/search-results",
           "maps/layers",
@@ -69,7 +71,7 @@
         ]
       },
       {
-        "group": "Ask and pages",
+        "group": "Ask and Files",
         "pages": [
           "maps/ask-the-map",
           "maps/pages"
@@ -80,7 +82,6 @@
         "pages": [
           "maps/data-panel",
           "maps/operators-fields",
-          "maps/filters",
           "maps/row-cards",
           "maps/charts",
           "maps/offline"
@@ -93,7 +94,8 @@
           "tools/well-report",
           "tools/wellbore-builder",
           "tools/dashboard",
-          "tools/ask"
+          "tools/ask",
+          "tools/cli"
         ]
       },
       {

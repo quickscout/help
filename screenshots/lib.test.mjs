@@ -26,7 +26,7 @@ test('a capture replaces all references without claiming a longer shot name', ()
 
 test('capture requests block account changes but allow read requests', async () => {
     let handler;
-    await blockWrites({ route: async (_, fn) => { handler = fn; } }, new Set());
+    await blockWrites({ route: async (_, fn) => { handler = fn; } }, new Set(), null, true);
     for (const [method, path, expected] of [
         ['POST', '/api/v1/ask/chat', 'blocked'],
         ['DELETE', '/api/v1/map/chats/demo', 'blocked'],
@@ -34,8 +34,15 @@ test('capture requests block account changes but allow read requests', async () 
         ['POST', '/api/v1/stripe/team/checkout', 'blocked'],
         ['PATCH', '/api/v1/alerts/demo', 'blocked'],
         ['GET', '/api/v1/alerts', 'read'],
+        ['GET', '/api/v1/wellbores/path/45131083', 'read'],
+        ['POST', '/api/v1/wellbores', 'blocked'],
+        ['PATCH', '/api/v1/wellbores/example', 'blocked'],
         ['POST', '/api/v1/tops/section', 'read'],
         ['POST', '/api/v1/tops', 'blocked'],
+        ['POST', '/api/v1/snapshots/search/public', 'read'],
+        ['POST', '/api/v1/snapshots/query', 'read'],
+        ['POST', '/api/v1/an-unrecognized-write', 'blocked'],
+        ['DELETE', '/api/v1/snapshots/query', 'blocked'],
     ]) {
         let result;
         await handler({ request: () => ({ method: () => method, url: () => `https://quickscout.io${path}` }), abort: () => { result = 'blocked'; }, fallback: () => { result = 'read'; } });

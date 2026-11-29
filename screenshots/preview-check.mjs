@@ -26,11 +26,17 @@ try {
                 assert.equal(response.status(), 200, path);
                 await page.locator('h1').first().waitFor();
                 await page.waitForFunction((dark) => document.documentElement.classList.contains('dark') === dark, colorScheme === 'dark');
-                // Load lazy images, including those below the first screen.
+                // Open each tab that contains an image, then restore the original view for the saved preview.
+                const initialTabs = await page.locator('#content [role="tab"][aria-selected="true"]').evaluateAll(tabs => tabs.map(tab => tab.id));
                 for (const img of await page.locator('article img, #content img').all()) {
+                    if (!await img.isVisible()) {
+                        const tabId = await img.evaluate(el => el.closest('[role="tabpanel"]')?.getAttribute('aria-labelledby'));
+                        if (tabId) await page.locator(`[role="tab"][id=${JSON.stringify(tabId)}]`).click();
+                    }
                     await img.scrollIntoViewIfNeeded();
                     await img.evaluate((el) => el.decode());
                 }
+                for (const id of initialTabs) await page.locator(`[role="tab"][id=${JSON.stringify(id)}]`).click();
                 await page.evaluate(() => window.scrollTo(0, 0));
                 await page.waitForTimeout(300);
                 const dimensions = await page.evaluate(() => ({ width: innerWidth, content: document.documentElement.scrollWidth }));

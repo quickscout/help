@@ -777,7 +777,7 @@ export default [
     },
     {
         name: 'operator-card',
-        alt: 'An operator’s card beside the Operators table: Zoom to, Show on map, Add layer, Show leases, Show wells and Compare, then its Totals, Production and By lease blocks',
+        alt: 'An operator’s card beside the Operators table: Zoom to, Show on map, Add filter, Show leases, Show wells and Compare, then its Totals, Production and By lease blocks',
         auth: true,
         path: `/maps?${MIDLAND}`,
         run: async (page) => {
@@ -829,7 +829,7 @@ export default [
     },
     {
         name: 'field-card',
-        alt: 'A field’s card beside the Fields table: Zoom to, Show on map, Add layer, Show leases, Show wells and Compare, then its Totals, Production and By lease blocks',
+        alt: 'A field’s card beside the Fields table: Zoom to, Show on map, Add filter, Show leases, Show wells and Compare, then its Totals, Production and By lease blocks',
         auth: true,
         path: `/maps?${MIDLAND}`,
         run: async (page) => {

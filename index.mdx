@@ -1,13 +1,13 @@
 ---
 title: "Welcome to QuickScout"
 sidebarTitle: "Welcome"
-description: "Texas oil and gas data on one map: wells, leases, production, permits, operators and deals."
+description: "Explore wells, production and filings across eleven states. Start with a place, a record or a filter."
 ---
 
-QuickScout puts Texas Railroad Commission records, production, completions, frac disclosures and satellite activity on one map. It also gives you tables, charts and exports built from the same data.
+QuickScout brings wells, leases, production and filings from eleven states onto one map. Start with a place or record, then use Filters to find the wells that meet your conditions.
 
 <Frame>
-  <img src="/images/live-overview.webp" alt="The current Maps screen: 1 left rail; 2 search; 3 place; 4 Layers, Filters, Settings and Print; 5 Cross section; 6 Ask; 7 basemap and status; 8 draw and zoom tools; 9 Tables; 10 3D." />
+  <img src="/images/live-overview.webp" alt="The current Maps screen: 1 left rail with Filters; 2 search; 3 place; 4 Layers, Settings and Print; 5 Cross section; 6 Ask; 7 basemap and status; 8 Select, draw and zoom tools; 9 Tables; 10 3D." />
 </Frame>
 
 <Card title="Export data" icon="download" href="/maps/exports" horizontal>
@@ -16,10 +16,16 @@ QuickScout puts Texas Railroad Commission records, production, completions, frac
 
 <CardGroup cols={2}>
   <Card title="What's new" icon="bullhorn" href="/whats-new">
-    Surface owners, selected-area reports, clearer Search, expanded production totals and 3D.
+    The shared Filters card, eleven-state coverage, tract records, Files and the CLI.
   </Card>
   <Card title="Get started" icon="rocket" href="/get-started/sign-in">
     Create an account, sign in, and find your way around.
+  </Card>
+  <Card title="Filter the map" icon="filter" href="/maps/filters">
+    Combine a county, operator and depth. Read the matching well count and save the filter.
+  </Card>
+  <Card title="Choose a state" icon="map-location-dot" href="/get-started/coverage">
+    Find the state's files, reporting periods and survey grid.
   </Card>
   <Card title="Tour the map" icon="map" href="/maps/tour">
     What every part of the Maps screen does.
@@ -50,7 +56,8 @@ QuickScout puts Texas Railroad Commission records, production, completions, frac
 - **Set wells or leases side by side:** [add them to compare](/maps/compare).
 - **Look beneath a lease or area:** [open 3D](/maps/subsurface-3d).
 - **Find the surface owner:** [turn on Surface owners](/maps/layers#surface-owners).
-- **Ask about the records:** [open Ask](/tools/ask).
+- **Ask about the records:** [open Ask](/tools/ask), then find reports, charts, tables and pages in [Files](/maps/pages).
+- **Query a table in plain words or SQL:** [use the CLI](/tools/cli).
 - **Read a well log:** [open it from the map](/maps/well-logs).
 - **Compare formation tops across wells:** [build a cross-section](/maps/cross-section).
 - **Download production:** [export one lease](/maps/exports#export-one-lease), or filter and export a table.
@@ -61,9 +68,9 @@ QuickScout puts Texas Railroad Commission records, production, completions, frac
 ## What you can do
 
 - **Find anything.** Search by API number, lease, operator, field or place, and open the record's card.
-- **See activity.** Permits and completions are on the map from the start. Turn on heatmaps, allocated production, production units, injection wells, well logs, satellite pad detections and rig watch. Right-click for the land and surface owner under any spot.
-- **Screen and export.** Open the data tables beside the map to filter every well, lease, operator and field in Texas, rank who operates where, and build charts and type curves. Then [export](/maps/exports) what you've found as CSV, or as GeoGraphix, OpenWorks and DRI files. Any lease exports its own production and wells from its card, and a selected area or a county exports everything in it, shapefiles and the land grid included, in one zip.
-- **Get alerted.** Draw an area and get an email when a new permit or completion lands inside it.
+- **See activity.** Open Layers to find the permits, completions, survey lines and logs available in view. Right-click the land for its record.
+- **Screen and export.** Use [Filters](/maps/filters) to narrow the map. Open Tables to sort or export the matching records. A selected area or county can be downloaded as a zip. [See which formats cover your state.](/maps/exports)
+- **Get alerted.** Choose a place and a filing type in [Alerts](/tools/alerts). Receive an email or text on the schedule you choose.
 - **Mineral owners:** the [Owner Portal](/owners/overview) is free. It shows production and valuation for the interests you own.
 
 ## Need help?
@@ -71,7 +78,7 @@ QuickScout puts Texas Railroad Commission records, production, completions, frac
 You can reach this help site from inside QuickScout:
 
 - In Maps, open **Profile** → **Help center**.
-- Anywhere else, use **Help** in the page footer, or press <kbd>⌘</kbd> <kbd>K</kbd> and choose **Help center**.
+- Anywhere else, choose **Help center** in the shared header or its menu, or press <kbd>⌘</kbd> <kbd>K</kbd> and choose **Help center**.
 
 {/* enterprise-hold: a second bullet for the list above.
 - In the Enterprise workspace, open the **Help** menu (the question mark) → **Help center**.
