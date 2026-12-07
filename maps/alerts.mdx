@@ -6,7 +6,7 @@ description: "Get an email or a text when a permit, completion or rig activity s
 
 An alert tells you when something new is filed: a permit is applied for or issued, a completion report comes in, or satellite radar sees equipment arrive on a well site. You choose what you want to hear about, and where or who it's about. The form tells you which types and delivery schedules cover the place you choose. You can receive an email, a text, or both.
 
-Alerts are part of the [paid plans](/get-started/plans). Click **Alerts** at the bottom of the left rail, just above **Profile**, to open the Alerts drawer. On a phone, open **Account** → **Alerts**. For an Alerts-only account, the [Alerts page](/tools/alerts) opens on its own map.
+Alerts are part of the [paid plans](/get-started/plans). Click **Alerts** at the bottom of the left rail, just above **Account**, to open the Alerts drawer. On a phone, open **Account** → **Alerts**. For an Alerts-only account, the [Alerts page](/tools/alerts) opens on its own map.
 
 ## Alert from a record
 
@@ -43,7 +43,7 @@ The following examples are for Texas. In other states, the panel offers the type
 | Lease | **Completions**, **New permits**, **Pending permits** | Completions go by lease number. A permit has no lease number until the lease exists, so permits match the lease's name in the counties it lies in. One under the same name in another county won't be told. |
 | Well, or wells you selected one by one | **New permits**, **Completions**, **Pending permits** | By API. A new permit on an API means a re-entry or a recompletion. |
 
-The button is off when it can't be used, and hovering it says why: you need to sign in or have a paid plan, or a well you added yourself isn't on file with the state.
+The button is off for a well you added yourself that isn’t on file with the state. A lock on **Alert** opens the plans that include alerts.
 
 **Alert** is also available from a well's popup and from the tract box you open by right-clicking land. Those open the form with the well or survey tract filled in. On a selected area's **Activity** block, **Alert me about new activity here** does the same for the area.
 
@@ -88,9 +88,6 @@ Search the box for a county, district, operator, field, lease or well. Click int
 | **All of Texas** | Every county. |
 | **A basin or a file** | Opens **Add from library**, with **Counties**, **Basins**, **Districts** and **File**. A file can be GeoJSON, GeoPackage, KML, FlatGeobuf or a shapefile. |
 
-{/* enterprise-hold: a row for the table above, after "A basin or a file".
-    | **Your areas** | The open project's areas (Enterprise, when the project has areas). |
-*/}
 
 What you add shows as a chip, and its **✕** takes it off. Here's how they combine:
 
@@ -151,48 +148,23 @@ Click **Create alert**, or **Create 2 alerts** with two types ticked. Check the 
 
 ## Your alerts
 
-The drawer lists every alert, most recently active first. Each row shows:
-
-- Its name, and a tag for what it reads, such as **Permits** or **Completions**.
-- A 14-day chart of matches, how many it has found in the last 30 days, and when it last found something.
-- The **Active** switch. Switch it off to pause the alert: no more emails or texts until you switch it back on. A paused alert is dimmed and marked **PAUSED**.
-
-**Pause all**, at the top, pauses every alert without deleting any. While all of them are paused, it stays lit; click it again to resume them all.
-
-A number on the **Alerts** button in the rail counts the alerts that have found something since you last opened the drawer.
+**This week** shows the filings your alerts found and a bar for each day. Point at a bar to highlight that day’s finds on the map. **Your alerts** lists the alerts and their areas. Select **Zoom to all alerts** to fit the map, or search for an alert to narrow the list and the mapped areas.
 
 ### See what an alert found
 
-Click an alert to expand it. If it watches a shape, the map outlines it in blue and flies there.
+Open the alert to see its area and findings. Choose **30 days**, **90 days** or **12 months**. Point at a period on the chart to highlight its dots. Select a filing’s well name to open its card. **Check history** lists recent checks.
 
-- **Check history** has a bar for each of the last 30 runs, sized by how many matches it found. Click a bar to see that run. A run is **Delivered**, found **No matches**, or **Failed**.
-- The run's matches are listed underneath: the lease and well number, API, operator and county. Click a match to open the well's [card](/maps/records).
-- **Plot *N*** puts the run's matches on the map as blue pins and frames them. Hover a pin for the well, or click it to open the well's card. The button then reads **Zoom to**, which frames them again after you've moved the map.
-- When a run found more than eight wells, click **View all**.
+<span id="view-all-and-export" />
 
-### View all, and export
+### See all findings
 
-**View all** opens the run's full results in **Replay**:
+Choose **See all** from the week’s findings, or **See the last 30 days** on a quiet week. A filing matched by several alerts appears once. Closing the Alerts panel removes its areas and dots from Maps.
 
-- **MATCHES**, **EXECUTION** time and **STATUS** across the top.
-- Breakdowns **By operator**, **By field** and **By county**, and the average **Lateral length**.
-- Every result in a table. **Filter results…** narrows it, and **Export CSV** downloads the rows you're looking at.
+<span id="edit-duplicate-and-delete" />
 
-Replay shows the results stored when the alert ran. It doesn't run the search again.
+### Change an alert
 
-### Edit, duplicate and delete
-
-On an expanded alert, the buttons under its matches:
-
-- **Edit** opens the form with the alert filled in. Change its places, filters, delivery or name, then click **Save changes**. If you add a place, you're told only about what's new from then on, not what's already on file there.
-- **Zoom to** frames the alert's shape. It's greyed out when the alert goes by county, district or operator and has no shape.
-- **Duplicate** and **Delete**.
-
-An alert can't change type, because that would send you everything already on file. To hear about something else, create a new alert.
-
-**Duplicate** tries to make an active copy named *‹name› (copy)*. Two identical alerts aren't allowed, so if the settings match you'll see *An identical alert already exists — tweak a filter and try again.* To watch something similar, use **New alert**.
-
-**Delete** asks first, then gives you about six seconds to **Undo**. The alert's run history is kept. **Edit** has its own **Delete** at the foot of the form, which asks *Delete this alert?* with **Keep it** to back out, and has no **Undo**.
+Open one alert and choose **Edit** to change its place, filing types or delivery. **Pause** stops deliveries until pressed again. **Pause all** acts on the whole list. To stop an alert permanently, choose **Delete** and review the confirmation. To watch another place, use **New alert**.
 
 ## Limits
 
@@ -220,7 +192,7 @@ An alert can't change type, because that would send you everything already on fi
     The form says which is set and which wasn't saved. **Try again** only tries the ones that didn't land, so nothing is made twice.
   </Accordion>
   <Accordion title="You have the most alerts one account can hold">
-    The limit is 50 active alerts, and **Duplicate** words it as *Active-alert limit reached (50)*. Pause or delete an alert you no longer need, then save again.
+    The limit is 50 active alerts, and the form shows *Active-alert limit reached (50)*. Pause or delete an alert you no longer need, then save again.
   </Accordion>
   <Accordion title="My alert hasn't sent anything">
     - Expand it and look at **Check history**. *No runs yet* means the first check is still due. Check the schedule for its state.

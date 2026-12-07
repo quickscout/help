@@ -1,7 +1,7 @@
 ---
 title: "Map layers and basemaps"
 sidebarTitle: "Layers and basemaps"
-description: "Find the layers available where you work, read the survey grid and pooling cases, color wells and choose a basemap."
+description: "Choose layers for the wells and land in view, read the activity marks and color wells by operator or field."
 ---
 
 Open **Layers** on the right of Maps. The card follows the states in view. **Counties** and **Survey grid** draw the lines available there. When Texas is out of view, its other layers are grouped under **Texas only**. A row can also say which state has no coverage for that layer. [Check coverage for a state.](/get-started/coverage)
@@ -13,10 +13,9 @@ Open **Layers** on the right of Maps. The card follows the states in view. **Cou
 ## Using the Layers card
 
 - **Filter layers** narrows the list as you type.
-- Each group (**Wells**, **Geology**, **Reference**) shows how many of its layers are on, out of how many, like *2 / 10*.
-- Each row's swatch shows what the layer draws: a dot for points, an outline for areas, a bar for lines, a color strip for a shaded layer, the record's own mark for **Permits** and **Completions**, and a log strip for **Logs**. A faded swatch means the layer is off.
-- Once a layer is on, an **Options** button appears on its row. On the **Wells** row it names the current style instead, like *Style: Type*; see [Style wells by your data](#style-wells-by-your-data). It opens the layer's options and legend in a panel to the left. Close it with **✕**.
-- The chips at the bottom of the card name everything that's drawn. Click a chip's **×** to turn that layer off. With nothing on, the card reads *Nothing drawn — the map is basemap only.*
+- Click **Wells**, **Geology**, **Places and land** or **Enterprise** to fold or open that section. Each heading counts the layers switched on. Searching **Filter layers** reveals matching rows inside a folded section.
+- Turn on a row to open its **Options** or its named style control. The key beside the list explains that layer’s colors and symbols. A locked row names the plan it needs.
+- **Wells** follows your [filter](/maps/filters). This includes a well’s paperwork and **Active tracts**, the land under producing wells. **Geology**, **Places and land** and **Enterprise** keep their coverage as the well filter changes.
 - Point at something a layer draws, such as an injection well, a log or a heatmap hexagon, for a small card that names it and gives its figures.
 - Close the card with its **✕**, by clicking **Layers** again, or with <kbd>Esc</kbd>.
 
@@ -25,17 +24,19 @@ Open **Layers** on the right of Maps. The card follows the states in view. **Cou
 | Layer | Shows |
 |---|---|
 | **Wells** | Every well. Switch it off for a map of just your other layers. The **Style: …** button on its row colors the wells by your own data; see [below](#style-wells-by-your-data). |
-| **My Wells** | The wells you've corrected or added, marked in blue. The row appears once you have one. See [My Wells](#my-wells). |
-| **Drilling Timeline** | Replay wells in drilling-date order. See [Drilling timeline](/maps/drilling-timeline). |
+| **My wells** | The wells you've corrected or added, marked in blue. The row is visible while signed in. See [My Wells](#my-wells). |
+| **Drilling timeline** | Replay wells in drilling-date order. See [Drilling timeline](/maps/drilling-timeline). |
 | **Permits** | New drilling permits. See [the marks](#permit-completion-and-log-marks). |
 | **Completions** | Recently completed wells. |
-| **Well pads** | Wells grouped by the pad they were drilled from. |
-| **Injection wells** | Underground injection wells: Disposal, EOR, Storage and Other. See [below](#injection-wells). |
+| **Well pads** | Wells grouped by the pad they were drilled from, across all eleven states. |
+| **DUCs** | Wells drilled with no completion on file. [Read the DUC marks](#drilled-but-uncompleted-wells). |
+| **Injection wells** | Where wells inject or dispose of fluids. [Read a well and its disposal system](/maps/injection-wells). |
+| **Production spikes** | An increase in reported oil, gas or both. [Read the dots](#production-spikes). |
+| **Active tracts** | Tracts or sections under wells producing now. Select the color button on the row to change its shade. A well filter keeps only the tracts under its matching producers. |
 | **Logs** | Where a well log is on record. See [Well logs](#well-logs). |
-| **Satellite pads** | New ground cleared, detected from satellite imagery. Colored by what's on RRC record within 150 m: **Permit, no spud**, **Spudded**, **Older wells only** or **Nothing on record**. |
 | **Rig Watch** | Permitted pads watched by radar, colored by what the latest look saw: **Rig on site**, **Frac spread**, **Equipment**, **Facility** or **Nothing on site**. |
 
-**Satellite pads** and **Rig Watch** cover only the counties being watched. The **Satellite pads** options list them. Outside those counties, no mark means *not watched*, not *no pad* or *no rig*.
+Rig Watch covers the counties being watched. For newly cleared ground, open **Satellite pads** under [Places and land](#places-and-land). Its options list the counties being watched.
 
 ### Style wells by your data
 
@@ -45,12 +46,14 @@ The button on the **Wells** row, which reads *Style: Type* at first, opens a pan
   <img src="/images/live-style-wells.webp" alt="Wells options in Layers contains Mark size and Labels. Edit labels opens the full layout editor." />
 </Frame>
 
-At the top of the panel, **Mark size** changes the symbols. **Labels** lets you choose fields beside the wells, and **Edit labels…** opens their layout. Under **Colour**, choose one row:
+At the top of the panel, **Mark size** changes the symbols. **Labels** lets you choose fields beside the wells, and **Edit labels…** opens their layout. Under **Laterals**, choose **As drilled** with a paid Maps plan to follow the available survey, or **RRC line** for the straight line. Below those controls, select how to color the wells.
 
 | Row | Colors the wells by |
 |---|---|
 | **Type** or **One colour** | Use the map’s colors for each well type or draw all wells in one tone. |
 | Under **WELL RECORD**: **TD**, **Lateral length**, **Spud year**, **Completion year**, **IP oil**, **IP gas** or **IP water** | A figure from the well record. Numbers fall into five classes on a color ramp; years go by decade. |
+| **Operator** or **Field** | **Top 8 in view** assigns colors to the eight with the most wells on screen. **My picks** keeps your chosen names and colors as you move. |
+| **Stage**, **Horizontal or vertical**, **First production year**, **Last produced**, **Cumulative oil** or **Cumulative gas** | Color by well status, direction, dates or reported volumes. A lock shows when the underlying figures need a plan. |
 | Under **YOUR ATTRIBUTES** | An attribute you've added to your wells in [My Wells](/maps/my-wells). Text values fall into eight colors and **Other**; a number goes on a ramp. Until you've added one, it reads *No attributes yet*. |
 | Under **RECORDS**: **Has a DST**, **Has a core**, **Has a test**, **Has a show**, or one of your own record kinds | Whether a well has a [depth record](/maps/depth-records) of that kind. |
 | **Latest DST result** | The result of the well's latest DST, in seven fixed colors. |
@@ -65,7 +68,7 @@ The row you pick opens its options under it:
 
 On the map, every well in view takes the color of its class, and a legend at the bottom left says what the colors mean. Quantile and equal breaks and decades are worked out for the wells in view, so they change as you pan and zoom; your custom breaks and class colors stay put. Under **Type** there's no legend, and the map looks as it always does.
 
-The style works from zoom 9, with up to 30,000 wells in view. Zoomed further out, or with more wells than that in view, the wells keep their type colors, and the foot of the panel says so, like *48,210 wells in view · zoom in to colour them*.
+On a signed-in desktop map, well-record colors can extend to the whole map. When a style needs a closer view, the panel tells you to zoom in.
 
 Your choice is kept for your account and project.
 
@@ -79,7 +82,7 @@ Your choice is kept for your account and project.
 
 ### My Wells
 
-The **My Wells** row appears once you've corrected a well's data or added a well of your own. Its **Options** have two choices:
+Signed in, you can see **My wells** even before your first edit. Once you have a well of your own, open its options:
 
 - **Replace filed** (the default): your version of each well replaces the filed well's mark.
 - **Compare**: the filed location stays on the map beneath each of your wells.
@@ -88,14 +91,25 @@ The **My Wells** row appears once you've corrected a well's data or added a well
 
 ### Injection wells
 
-Its **Options** have two choices:
+Switch on **Injection wells**, then open **Options** to color by **What it does**, volume relative to permit, pressure, depth, operator or last filing. Click a dot and choose **View well**. For the Texas table, permit comparisons, P-18 systems and their source leases, see [Injection and disposal](/maps/injection-wells).
 
-- **SIZE BY**: **Uniform**, or **Rate** (the default), which sizes each well by its injection rate in bbl/d.
-- **COLOR BY**: **Purpose** (the default: Disposal, EOR, Storage, Other), **Pressure** (as a share of permitted pressure) or **Utilization** (as a share of permitted rate). Wells that aren't reporting are grey.
+### Drilled but uncompleted wells
 
-Rates are averaged over the months each permit actually reported. A permit whose last report is stale draws at the smallest size.
+With a paid Maps plan, turn on **DUCs**. A solid mark indicates that current filings show the well as drilled and uncompleted. A ring means the agency may still receive its completion report. A line follows the lateral where available. Click a mark, then **View well** to see the spud date and time elapsed. The layer covers states with spud dates on file, currently all covered states except Ohio and Oklahoma.
 
-Click an injection well to open it in a drawer on the left: **Permits**, **Sources**, **Integrity** and **Compliance**.
+<Frame>
+  <img src="/images/live-duc-key.webp" width="618" alt="The DUCs key distinguishes a solid mark for a well filed as uncompleted from a ring where a completion may still be filed." />
+</Frame>
+
+### Production spikes
+
+With a paid Maps plan, turn on **Production spikes**. Green marks an oil increase, red a gas increase, and a green dot with a red ring marks both. A larger dot means a larger gain in monthly production, measured in boe. This layer covers all eleven states.
+
+<Frame>
+  <img src="/images/live-spike-key.webp" width="618" alt="Production spikes options show the marks for oil, gas and both, and the dot sizes for added monthly production." />
+</Frame>
+
+Click a dot to pin the popup. Compare the period with the prior average and read **What’s on file** for filings around that change. The record name opens its lease or well. Select the operator or field name when linked to follow it to its own card.
 
 ### Well logs
 
@@ -121,14 +135,19 @@ On the earlier allocated-production layer the label above a well is its lifetime
 
 A saved Production units layer shows the estimated land producing from each well. To compare producing wells in the current map, use [Filters](/maps/filters) to choose a field or operator and open [Production in view](/maps/production-panel).
 
-## Reference
+<span id="reference" />
+
+## Places and land
 
 - **Counties** shows county boundaries.
 - **Survey grid** shows Texas abstracts or the township and section lines available elsewhere.
 - **Basins and plays** shows basin and play outlines.
+- **Satellite pads** marks newly cleared ground in the counties being watched. Its options list those counties. The colors show nearby filings, from **Nothing on record** to **Spudded**.
 - **Lidar hillshade** shades the ground where USGS lidar is available. It can help you recognize pads and lease roads.
 - **Districts** shows the regulator’s district boundaries where available. In Texas, each district is filled with the color the RRC uses on its own district map. Districts that share an office share a color (01 & 02, 05 & 06), and 6E is drawn over 06. Switch **Fill by district** off in its **Options** for outlines only.
-- **Pipelines**
+- **Pipelines** draws the available pipeline routes.
+- **Earthquakes** plots USGS events by magnitude. Recent events have stronger marks. **Seismic response areas** draws regulator-designated areas in Texas, New Mexico, Oklahoma and Kansas. Click an area to identify it.
+- **Spills** shows recent agency reports and National Response Center calls. Its key distinguishes a reported location from a mark placed at a Texas lease.
 - **Surface owners**: owner blocks far out and individual parcels close in. Click the land to see its owners and the block it belongs to.
 - **Seismic coverage**: public 3D survey outlines and 2D lines from seismic vendors. Click an outline or line to list the coverage under that point; pointing alone does not open a card.
 - **W-1 plats**: the permit plats you've placed on the map from a well's card. The switch shows or hides them all. Its **Options** list each one with its opacity, **View plat**, **Zoom to** and **Remove**, and **Clear all** takes every plat off the map. See [W-1 plats in the Layers card](/maps/plats#in-the-layers-card).
@@ -139,25 +158,19 @@ A saved Production units layer shows the estimated land producing from each well
 
 ### Surface owners
 
-Open **Layers** → **Reference** → **Surface owners**. In its options, **Owner blocks** shows contiguous land grouped by owner, with a smallest-block slider and a **Public land** choice. **Parcels** shows the individual parcels as you zoom in.
+Open **Layers → Places and land → Surface owners**. In its options, **Owner blocks** shows contiguous land grouped by owner, with a smallest-block slider and a **Public land** choice. **Parcels** shows the individual parcels as you zoom in.
 
-Click the mapped land or right-click a point to open the tract box. Read the surface owner, wells, leases and permits on file there. In Texas, choose **View land record** for details. On a township-and-range section, use **Zoom to** to frame it or **Copy** for its legal description. Where a contiguous owner block is drawn, **Select owner’s land** gathers the block’s wells and production, leaving out parcels belonging to other owners. [Select an area](/maps/selection).
-
-<Frame>
-  <img src="/images/live-tract-box.webp" alt="The Midland County tract lists its survey, acreage, wells, leases and permits. The Surface owner row reports whether an appraisal-district parcel was found." />
-</Frame>
+Click the mapped land or right-click a point to open the tract box. Read its surface owner, wells, leases and permits as available. **View tract** or **View section** opens the card for that land. **Copy** copies the legal description. Where an owner block is drawn, **Select owner’s land** gathers the wells within that owner’s outline. [Select an area](/maps/selection).
 
 The surface owner comes from the assessor or appraisal roll. Mineral ownership and survey boundaries are separate records.
 
 ### Pooling cases
 
-In Oklahoma or New Mexico, turn on **Pooling** under **Reference**. Click a shaded section to list its cases, then open a case to read the applicant, filing dates, wells and documents. Right-clicking a section also offers **Pooled here** where cases are available. On a well or lease card, look for its **Pooling** block.
+In Oklahoma and New Mexico, **Layers → Enterprise → Pooling** lets an Enterprise reader open the cases that name a section. [Read a pooling case and its filed documents](/maps/enterprise-layers#pooling).
 
-<Frame>
-  <img src="/images/live-oklahoma-pooling.webp" alt="Pooling near Garvin County, Oklahoma. The layer colors sections by last filing and offers Cash bonus for Oklahoma orders." />
-</Frame>
+### Other Enterprise layers
 
-Oklahoma cases can include election options. Open the filed order to read the terms. New Mexico shows interests as filed on each page of the document. The same owner can appear on a tract page and in a unit recap, so those percentages should be read on their respective pages.
+For **Inventory**, **Drilling odds** and **Heating up**, open the **Enterprise** section of Layers. The [Enterprise map guide](/maps/enterprise-layers) walks through a tract’s benches, an event and time window, and the drilling history of a place.
 
 ### Seismic coverage
 

@@ -24,7 +24,7 @@ Choose a record, the rows in a table, or a geographic area to export.
   </Card>
 </CardGroup>
 
-You need to be signed in to export from the data tables and from cards. Rows in the data tables open their cards with a free account; opening a card from the map needs a [paid plan](/get-started/plans). Valuation exports also depend on your access.
+Bulk downloads from the Maps tables and cards require a [paid Maps plan](/get-started/plans). A free account can open individual record cards and see the available export formats. Valuation exports also depend on your valuation access.
 
 ## Choose a format for your state
 
@@ -50,7 +50,7 @@ In an area zip, **Land grid** uses the Original Texas Land Survey and **Texas P-
 | All of an operator's, a field's or a county's **wells** | Its card → **Show wells**, then **Export** | Any of the Wells tab's formats |
 | An operator's, a field's or a county's **leases**, with production | Its card → **Show leases**, then **Export** | **Production CSV — a row per lease-month** or **DRI v2.4 production (.dri)** |
 | Production for an **operator** or a **field** | Its card → the foot of its **Production** block | **Export CSV** |
-| Production for a **county** | The county's card (**View county** on the place card) → the foot of its **Production** block | **Export CSV** |
+| Production for a **county** | The county’s card (open the county name on a well card) → the foot of its **Production** block | **Export CSV** |
 | Everything in an **area** of the map, in one zip | The **Selected area** card → **Export**. See [Export an area or a county](#export-an-area-or-a-county) | The rows and formats you want: wells, monthly production, the land grid, leases, the outline and the tables |
 | Everything in a **county**, in one zip | The county's card → **Export** | The same rows, with the county line in place of the outline |
 | Well spots and laterals for ArcGIS, QGIS, Petra or Google Earth | **Export** on a **Selected area** card or a county's card → **Wells** | **Shapefile** or **KML** |
@@ -248,7 +248,7 @@ The **Selected area** card and every county's card have **Export**. It writes wh
 
 <Steps>
   <Step title="Open the card">
-    [Select an area](/maps/selection) of the map, or open a county's card: click the place control (📍) at the top of the map, then **View county**. See [Counties](/maps/records#counties).
+    [Select an area](/maps/selection) of the map, or open a county's card: click the county beside the API in a well’s popup. See [Counties](/maps/records#counties).
   </Step>
   <Step title="Click Export">
     **Export** is among the buttons under the card's name. The Export card opens under it, with each kind of data on a row of its own and how many there are, such as *970 wells* or *450 leases*.
@@ -324,7 +324,7 @@ On an injection well's card, **Export CSV** at the foot of its **Volume & pressu
 
 An operator's, a field's and a county's card each have a **Production** block, with the same **Export CSV** and **Save PNG** at its foot as a lease's. See [From a card's chart](#from-a-row-card).
 
-To open a county's card, click the place control (📍) at the top centre of the map, then **View county**. You can also click the county on a well's or a lease's card. See [Counties](/maps/records#counties).
+To open a county's card, click the county name on a well or lease card, or beside the API in a well’s popup. See [Counties](/maps/records#counties).
 
 ### An operator's, a field's or a county's wells and leases
 
@@ -449,22 +449,6 @@ CSV files are made to open cleanly in Excel, a database or a GIS:
 | What an alert matched | In the [Alerts](/maps/alerts#view-all-and-export) drawer, expand an alert and click **View all** → **Export CSV** |
 | Your properties (mineral owners) | [Owner Portal](/owners/overview#download-a-copy): **Download Report** and **Download CSV** on **Properties**, and **Download CSV** on **Valuation** |
 
-{/* enterprise-hold: a second table for this section.
-In the [Enterprise workspace](/enterprise/overview):
-
-| What | Where |
-|---|---|
-| A project's watchlist | [Watchlist](/enterprise/watchlist#see-your-watchlist) in Maps: **Export CSV** |
-| A project's events | [Activity](/enterprise/activity#arrange-the-list): **View** → **Export this list as CSV**, or tick rows → **Export CSV** |
-| One well's timeline | **Wells** → pick a well → **Timeline** → **CSV** |
-| Lease valuations and cash flows | [Economics](/enterprise/economics#lease-reports): **Export CSV** for the project, **CSV** on the table for just the filtered rows, and each lease's **Report (PDF)**, **Cash flow stream (CSV)** and **NPV profile (CSV)** |
-| Chart data | [Charts](/enterprise/charts#work-with-a-chart): a chart's **⋯** menu → **Export CSV**, and the download icon on **Totals by target** |
-| A deal | [Deals](/enterprise/deals#reports-and-exports): the CIM, the Excel **Workbook**, **Lease table (current filter)** and **Package cash flow** |
-| What an alert matched | [Project alerts](/enterprise/alerts#manage-alerts): **Replay** → **Export CSV** |
-| A log report, and charts from a log discussion | [Well logs](/enterprise/well-logs#analyze-a-log): **Report** → **Generate PDF**. On a chart in **Discuss**, the download icon has **PNG image** and **CSV data** |
-| Files you've uploaded | **Files**: the download icon on a document |
-| A dataset | **Datasets** → **Local datasets**: **Export as CSV**, **Export as JSON** or **Export as Parquet** |
-*/}
 
 ## Print a selected area report
 

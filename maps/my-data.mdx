@@ -3,7 +3,20 @@ title: "My Data"
 description: "Add your own shapefiles, spreadsheets and drawings to the map, and find your wells and formation tops."
 ---
 
-Open **My Data** on the left rail. My Data is part of the [paid plans](/get-started/plans).
+Sign in and open **My Data** on the left rail to find the layers you have saved. To bring a new list or file onto a desktop map, start with **Import**.
+
+## Import a list of wells or a tract file
+
+1. Open **Import** above **My Data**. Select **Choose files**, drop a file onto Maps, or use **Paste a list**. You can paste API numbers one per line or separated by commas, then press **Import**.
+2. Check how the file was read. A sheet with an API column looks up the wells across the covered states. A spatial file such as zipped Shapefile or GeoJSON keeps its shapes. Use **See them** to review unmatched rows or **Read it another way** to change the interpretation.
+3. Choose **Zoom to** to frame the result, **Card** for its records, or **Table** for its wells when those actions are available. For one imported tract, click its shape and read **Your file** for the original row.
+4. To narrow the rest of the map, press **Add filter** on the card. Importing by itself saves the layer in **My Data** for you. You can add it to a project when you want to share it.
+
+<Frame>
+  <img src="/images/live-import-list.webp" width="374" alt="Import accepts files or a pasted list of API numbers. The Import button below the list starts the lookup." />
+</Frame>
+
+A list of more than 10,000 matched wells is saved and drawn. Use a smaller list to open it as one card.
 
 ## My wells
 
@@ -49,9 +62,6 @@ Click a layer to open its options under it: **Solid** or **By attribute** colour
 
 **Manage library →**, at the bottom of My Data, opens the full library. Each row has **View** and **Zoom to**, and its **More** has **Export GeoJSON**, **Export CSV** and **Delete**. Tick rows to give them one colour (**Set color**), export them, or delete them together.
 
-{/* enterprise-hold: the layer's tabs are Attributes, Style, Projects and Source ("link it to **Projects**"), and:
-With an Enterprise [project](/enterprise/projects) active, a **Lens** line tells you the list is showing only the layers linked to that project. **Show all**, a switch, lists everything while it's pressed.
-*/}
 
 <Tip>
   If your project has a saved area condition, look under **Wells** in the shared Filters card for **Layer holds**. Its eye sets the condition aside or restores it. [Filter the map](/maps/filters#wells-inside-your-own-areas).

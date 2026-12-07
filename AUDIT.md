@@ -2,6 +2,32 @@
 
 Maintainer record, excluded from publishing by `.mintignore`.
 
+## December 7, 2026 · 4.1.0
+
+QuickScout’s production health endpoint and screenshot runs reported **4.1.0, `cc6818f`**. This review begins at the preceding help audit’s app revision, `ab4e52b`. The release list, deployed controls and Strawn at the production revision were used to distinguish shipped features from work in progress. [App health](https://quickscout.io/api/health)
+
+| Reader task | Guides | Evidence at the deployed revision |
+|---|---|---|
+| Choose a plan, sign in, open a record, understand a lock or start a trial | Plans, Sign in, Account, Map tour, Records, Exports, Compare, My wells | Public pricing, billing review, access list for layers, tables, card blocks and actions, live signed-out Maps |
+| Find an injection permit, compare volumes with its limits, follow disposal water to a lease | Injection and disposal, Layers, Filters, Records | Injection popup and well blocks, injection table and facets, Texas P-18 system card and operator Disposal block |
+| Read a production spike or DUC, color a well, see where filtered wells produce | Layers, Operator & field acreage, Drilling timeline | Spike and DUC keys and popups, Wells style panel, Active tracts color control and Layers sections |
+| Use Inventory, Drilling odds, Pooling or Heating up with Enterprise access | Enterprise map layers, Layers, Records, Plans | Production feature gates, layer options, tract and bench cards, ranked units, pooling filings and the Heating up timeline |
+| Find a company across states, a filing, or a record recently opened | Search, Search results, Operators & Fields, Map tour | Public operator directory, company card and team review, search groups and sorting, Recents and record lookup access |
+| Import API numbers or a tract, track a filing or inspect a spill | My Data, Alerts, Records, Well records | Map Import and paste controls, match review and filter action, shared Alerts panel, well and lease compliance blocks |
+| Read a production band or valuation across states and use records before downloads finish | Production in view, Place card & Ask, Selected areas, Row cards, Data tables, Map data on this device | Place curve and per-state sources, state reporting-unit economics, decline workbench, server reads for lists and opening records |
+
+### Screenshots and publication
+
+Thirteen screenshots were captured from quickscout.io and visually reviewed. Seven are new: injection options, an injection well’s permit comparison, DUC and production-spike keys, Active tracts color, the import form and a public operator profile. Six replace the previous pricing, Maps overview, Account menu, Layers, place-card entry and production-band captures. The capture times, crops, commit and hashes are in `screenshots/production-captures.json`.
+
+The Enterprise walkthrough is written in text. It directs the reader to controls and source documents without publishing an Enterprise result, ranked list, bench diagram or map. The previous Oklahoma pooling capture and archived workspace imagery are excluded from publication. All 15 former Enterprise help routes redirect to current guides. The strict screenshot check covers the current guide and flags links to the retired imagery.
+
+### Verification
+
+- Mintlify strict validation and the broken-link check passed. Section links were checked against rendered heading targets. Each retired workspace screenshot and the earlier pooling image returned 404 in the local preview.
+- All 46 public guides rendered at 1440 × 900 and 390 × 844 in light and dark themes. The browser checked image loading, document overflow and page errors in all 184 combinations. Desktop and phone samples were inspected for legibility.
+- The capture-tool tests passed. All 106 reviewed production screenshots matched their hashes and no public image placements were pending. Dynamic wording such as **Colour: Grey** was checked against the captured control.
+
 ## November 28, 2026 · 4.0.1
 
 The public health endpoint returned **4.0.1, `ab4e52b`**, matching Strawn `ab4e52bd`. The starting help revision was `2dc3f57` plus the existing working edits in maps/alerts, exports, layers, my-wells, tour, well-labels and tools/ask. A read of the published Filters guide confirmed that readers were still seeing the per-table directions. This refresh is for local review. [App health](https://quickscout.io/api/health) · [Published Filters guide](https://docs.quickscout.io/maps/filters)

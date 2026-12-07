@@ -26,7 +26,12 @@ const navigation = JSON.parse(readFileSync(join(ROOT, 'docs.json'))).navigation;
 const pending = [];
 for (const group of navigation.groups.filter((g) => !g.hidden)) {
     for (const page of group.pages) {
-        const names = [...readFileSync(join(ROOT, `${page}.mdx`), 'utf8').matchAll(/screenshot: ([\w-]+)/g)].map((m) => m[1]);
+        const guide = readFileSync(join(ROOT, `${page}.mdx`), 'utf8');
+        if (page === 'maps/enterprise-layers') {
+            assert.doesNotMatch(guide, /<img\b|!\[|screenshot:|<video\b|<iframe\b/i, 'Keep the public Enterprise walkthrough text-only');
+        }
+        assert.doesNotMatch(guide, /\/images\/(?:enterprise-[\w-]+|live-oklahoma-pooling)\.webp/, `${page}: retired Enterprise screenshot`);
+        const names = [...guide.matchAll(/screenshot: ([\w-]+)/g)].map((m) => m[1]);
         if (names.length) pending.push({ page, names });
     }
 }

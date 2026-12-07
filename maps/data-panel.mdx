@@ -4,7 +4,7 @@ sidebarTitle: "Data tables"
 description: "Browse and filter map records, open a card, and work with selected rows."
 ---
 
-The data tables sit beside the map. You need to be signed in to use them.
+The data tables sit beside the map. Sign in for Wells, Leases, Operators and Fields. Activity tables, production figures and downloads have a plan lock where your account needs more access.
 
 - Click the **Tables** handle on the map's right edge to open them. Drag the handle to resize, or double-click it for the default width.
 - **Full screen**, at the top right, gives the tables the whole window. The same button then reads **Show map**: click it, or press <kbd>Esc</kbd>, to bring the map back.
@@ -26,12 +26,13 @@ The data tables sit beside the map. You need to be signed in to use them.
 | **Frac** | One row per FracFocus treatment. |
 | **Pads** | New ground detected from satellite imagery. |
 | **Rigs** | Sites watched by radar for rigs and frac spreads. |
+| **Injection wells** | Texas wells with an active injection permit. Compare volumes, permit limits, integrity tests and filing dates. [Injection and disposal](/maps/injection-wells). |
 | **My wells** | The wells you and your team have corrected or added in [My Wells](/maps/my-wells). Open it from **Open the grid →** under *My wells* in My Data, **Open the grid** on the **Layers** card, or **My wells table** in the well editor. |
 | Search | What your search found, on the **Search** tab. See [Search results](/maps/search-results). |
 | Record | One record's wells, leases or P-4 transfers, or everything inside an area you selected, on a tab named after it. See [The Record tab](#record-tab). |
 | **Compare** | The records in your compare tray, side by side. See [Compare](/maps/compare). |
 | **Log** | One well log opened from the map. See [Well logs on the map](/maps/well-logs). |
-| **Deals** | Your deals, part of the Enterprise workspace (called Prospect in some places). It comes with a [paid plan](/get-started/plans). |
+| **Deals** | Deals for the projects you work on in Maps. Requires a [paid Maps plan](/get-started/plans). |
 
 A dot on a tab means it has filters on. Read the number of matching rows in the footer.
 
@@ -107,7 +108,7 @@ On the right, a stamp shows the date of the data the table is reading. Click it 
 
 Exports report here too: while a file is written, and when it's done. A big file is written in batches, and the footer counts them off with **Cancel**. Downloads report here as well, with **Stop**.
 
-When the QuickScout server answers the table instead of a copy on this device, the footer says so, and why: *Answered by the server — …*. P-4 and Frac are always answered by the server. Wells, Leases, Operators and Fields are answered by it until their copy is on this device, and always if you've [turned off keeping map data here](/maps/offline#answer-from-the-server-instead).
+Signed in, you can open a record, sort the main record lists and choose values in Filters while map data is still downloading. These actions normally use the server even when this device has a copy. A local copy can answer supported questions if the server is unavailable. Charts can use the downloaded data. [Map data on this device](/maps/offline).
 
 ## Open a row
 
@@ -151,24 +152,15 @@ A bar opens under the rows, just above the footer, so ticking a row never moves 
 **Clear**, at the end of the bar, unticks everything.
 
 - **Add to compare** puts the ticked wells, leases, operators or fields in the compare tray at the foot of the map, up to 12 of a kind. If that's more than the tray has room for, the button is greyed out; point to it to see how many to tick. See [Compare](/maps/compare).
-- **Edit together** sets your own value for a field on every ticked well at once, up to 100 wells. Your team sees your values too; see [Your values and your team's](/maps/my-wells#your-values-and-your-teams). It's part of [My Wells](/maps/my-wells), which needs a [paid plan](/get-started/plans).
+- **Edit together** sets your own value for a field on every ticked well at once, up to 100 wells. Your team sees your values too; see [Your values and your team's](/maps/my-wells#your-values-and-your-teams). It's part of [My Wells](/maps/my-wells).
 
 <Note>
   On a table the server answers (always **P-4** and **Frac**), a selection ticked row by row, or with <kbd>Shift</kbd>-click, can't be used past a few thousand rows. To act on more, tick the box in the header to take every row in the view, or narrow the table with **Filters** first.
 </Note>
 
 <Note>
-  **Add to watchlist**, **Add to project scope**, **New project from these** and **Add to deal draft** are part of the Enterprise workspace (called Prospect in some places), which comes with a [paid plan](/get-started/plans). Without one they're greyed out. **Add to watchlist** and **Add to project scope** also need an active project. Point to a greyed-out button to see why.
+  **Add to watchlist**, **Add to project scope**, **New project from these** and **Add to deal draft** are Maps actions for paid plans. Choose a project first for its watchlist or scope.
 </Note>
 
-{/* enterprise-hold: the Deals row of the Tabs table, the end of the sentence under it, and the Note above.
-| **Deals** | Your deals (Enterprise). See [Deals](/enterprise/deals). |
-
-…show their statewide row count, and Deals shows how many deals you have.
-
-<Note>
-  Watchlists, projects and deals are part of the [Enterprise workspace](/enterprise/overview). Without it, those buttons are greyed out. **Add to watchlist** and **Add to project scope** also need an [active project](/enterprise/projects).
-</Note>
-*/}
 
 On Wells, if the map is showing only certain wells and you pan away from all of them, the footer offers **Fly back to them**.

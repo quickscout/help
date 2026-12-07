@@ -4,17 +4,9 @@ sidebarTitle: "Place card & Ask"
 description: "See what the map view holds at a glance, and ask the map assistant about it. Ask can move the map, switch layers, mark wells and open records when its answer is ready."
 ---
 
-Two tools answer the question "what's here?":
+Click the place name or pin to see the records in view. **Ask** opens a conversation beside the map. Its answer can move the camera, change a layer or open a record.
 
-- The place card summarizes the wells and leases in view, including a typical Texas well’s first years on production. It’s free.
-- **Ask** is the map's assistant. Type a question in plain English. It answers in a column beside the map, and can fly the map, switch layers, mark wells and open records when its answer is ready. Each question uses credits.
-
-<Note>
-  - The place control and **Zoom to county** work for everyone, signed in or not.
-  - The card's lists and production figures need a free account. See [Sign in](/get-started/sign-in).
-  - Ask needs Full and available Ask credits.
-  - A [paid plan](/get-started/plans) opens record cards directly from the map, including **View county**. With a free account, you can open them while the data tables or another record card are open.
-</Note>
+Sign in for the place card’s lists. Individual production figures and the production band need a paid Maps plan. Sending a question uses Ask credits. [Plans & access](/get-started/plans).
 
 <span id="the-summary" />
 
@@ -24,34 +16,33 @@ The place control sits at the top centre of the map. It names the county you're 
 
 Click it to open the place card. Click it again, click outside the card, press <kbd>Esc</kbd> or click the card's **✕** to close it. Opening a card on the right side of the map, such as **Layers**, closes it too.
 
-On a narrow window the control shrinks to its 📍 pin. Click the pin for the same card, which then names the place and what it produces at its top.
+On a narrow window the control shrinks to its 📍 pin. Tap the pin to open the same card.
 
 <Frame>
-  <img src="/images/live-place-entry.webp" alt="The Midland County place control opens This view. Zoom to county fits the county, and Sign in opens access to the production figures." />
+  <img src="/images/live-place-entry.webp" width="412" alt="The place control opens a Sign in link for the records in this view." />
 </Frame>
 
 ### How wells here produce
 
-In a Texas view, this opening section compares cumulative production per well at the same number of months on production. Choose **Oil**, **Gas** or **BOE**, then **Horizontal** or **Vertical**, and **1 yr**, **2 yr** or **5 yr**. The headline gives the middle well's total at that point. P50 is the middle, and the band from P10 to P90 contains the middle eight in ten.
+The chart at the top of the card compares cumulative production per well at the same number of months on production. Choose **Oil**, **Gas** or **BOE**, then **Horizontal** or **Vertical**, and **1 yr**, **2 yr** or **5 yr**. Read the middle well’s total at the end of its line. P50 is the middle, and the band from P10 to P90 contains the middle eight in ten.
 
-The chart follows one group through the whole window. It uses Texas leases old enough to reach that window and divides each month's volume by the number of wells the lease reported. A stopped lease stays at its last total. Leases that added wells during the window are left out. Ten qualifying leases are needed for a band. With five to nine, you see individual lines and the middle line. With fewer, the card explains why a curve is unavailable.
+The chart follows one group through the whole window. Each record must be old enough to reach that window. In Texas, the chart divides each month’s lease volume by the reported well count. A stopped lease stays at its last total. Leases that added wells during the window are left out. Where a state reports by well, each qualifying well contributes its own production. Ten qualifying records are needed for a band. With five to nine, you see individual lines and the middle line. With fewer, the card explains why a curve is unavailable.
 
 <Frame>
-  <img src="/images/live-place-curves.webp" alt="How wells here produce shows the middle well and the band containing eight in ten wells. Well type and time on production set the comparison." />
+  <img src="/images/live-place-curves.webp" width="408" alt="How wells here produce shows the middle well and the band containing eight in ten wells. Well type and time on production set the comparison." />
 </Frame>
 
 <span id="fit-county-and-open-county" />
 
-### Zoom to county and View county
+<span id="zoom-to-county-and-view-county" />
 
-The card's top line gives the size of the view, like *12 × 9 mi view* or *3 counties · 53 × 54 mi*. Beside it:
+### Open a county
 
-- **Zoom to county** frames the county under the middle of the map. Zoomed far out, where there's no county boundary to frame, it's greyed out.
-- **View county** opens that county's card. See [Record cards](/maps/records).
+Click the county name beside the API in a well’s popup to open the county card. Choose **Zoom to** on that card to frame the county. To go straight to a place, choose its state and county in the [start drawer](/maps/tour#the-start-drawer).
 
 ### Two questions to ask
 
-The card offers two questions written for this view, like *What produces around here?* or *Who is most active in Midland County?* Click one to put it to [Ask](#ask-a-question).
+Below the lists and **All production in view**, the card offers two questions written for this view, like *What produces around here?* or *Who is most active in Midland County?* Click one to put it to [Ask](#ask-a-question).
 
 ### Leases in view
 
@@ -81,7 +72,7 @@ Neither appears where nothing in view is producing.
 
 ### Signed out
 
-Signed out, the card keeps the place and its suggested questions. Choose **Sign in** to see the production curves, leases, operators and fields.
+Choose **Sign in** on the place card to see leases and wells by name and the busiest operators and fields in view. The production band is available with a paid Maps plan.
 
 <Tip>
   To see one rate in boe/d instead of oil and gas side by side, open **Settings** on the right side of the map and choose **boe/d** under **PLACE PRODUCTION**. **Oil & gas** goes back. See [Map settings](/maps/settings).
@@ -175,7 +166,7 @@ When the agent adds a layer of its own, a legend card for it appears under the a
 
 - **On map**, a switch: lit while the layer is drawn. Click it to take the layer off the map, and again to put it back.
 - **Zoom to** moves the map to the layer.
-- **Save** keeps the layer in [My Data](/maps/my-data), which is part of the paid plans.
+- **Save** keeps the layer in your [My Data](/maps/my-data) library.
 - **Remove** takes the layer off the map and out of the list.
 
 Inside the steps, some changes have their own button: **Undo**, **Put wells back**, **Clear marks**, **Remove alert** or **Close**, and **Zoom to** for a move that waited. On a reopened thread, **Run again** does a step again.
@@ -214,7 +205,7 @@ Inside the steps, some changes have their own button: **Undo**, **Put wells back
 - Up to 40 map changes and six added layers per answer.
 - It can't change the **Formation tops** or **W-1 plats** layers.
 - It doesn't see an open log or the cross-section.
-- What it opens keeps its own access. A record card still needs a paid plan, for example.
+- Any signed-in reader can open a record card. Detailed production figures, tests and wellbore blocks need a paid Maps plan.
 
 ## Undo what the agent changed
 
@@ -236,12 +227,12 @@ The row is saved with your map, so it's still there after you reload the page, o
 <Note>
   Asking costs credits. The place card is free. If your credits run out, the column says so and may offer a lighter model: click it to ask again with that model.
 
-  {/* enterprise-hold: link "credits" to /enterprise/credits */}
 </Note>
 
-{/* enterprise-hold: out of credits, the column also offers **Top up credits**, which opens the credits page; link it to /enterprise/credits. Today it sends every reader to the Enterprise billing page. */}
 
 ## Troubleshooting
+
+If an answer stops before it finishes, press **Retry** on that exchange. The replacement answer stays in the same conversation on desktop and phone.
 
 <AccordionGroup>
   <Accordion title="The place control can't be clicked">

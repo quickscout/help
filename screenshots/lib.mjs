@@ -462,7 +462,7 @@ export const BLOCKED_WRITES = /\/api\/v1\/(?:well-edits|wellbores|tops(?!\/(?:se
 // Production captures pinned to a release may call these read APIs by POST. An unrecognized
 // application write is aborted. A separately selected, explicitly scoped demo fixture has its own allowance.
 const READ_POSTS = new Set([
-    '/api/v1/snapshots/query', '/api/v1/snapshots/search', '/api/v1/snapshots/search/public',
+    '/api/v1/snapshots/query', '/api/v1/snapshots/bits', '/api/v1/snapshots/search', '/api/v1/snapshots/search/public',
     '/api/v1/tiles/search/sets', '/api/v1/leases/tiles/session', '/api/v1/query/execute',
     '/api/v1/tops/section', '/api/v1/tops/section/columns', '/api/v1/tops/surface', '/api/v1/tops/formations', '/api/v1/tops/points',
     '/api/v1/states/production/set', '/api/v1/analytics/area-type-curve',

@@ -4,7 +4,7 @@ sidebarTitle: "Tour of the map"
 description: "What each part of the Maps screen does, and where to find it."
 ---
 
-Anyone can look around the map without an account. You can search names while signed out. Sign in to open the full Search tab and data tables. Record cards opened from the map, selected areas, projects, **Recents**, **My Data**, **Alerts** and cross-sections need a paid plan. See [Plans & access](/get-started/plans).
+Browse the map and search names while signed out. A free account opens record cards, Recents, record lookups and the main data tables. Use a paid Maps plan for activity layers, detailed production, selected-area cards and cross-sections. [Plans & access](/get-started/plans).
 
 ## The screen at a glance
 
@@ -33,16 +33,13 @@ The rail on the left opens panels in a card on the left of the map, called a dra
 |---|---|
 | The project tile at the top of the rail (**No project**), and **Watchlist** | Choose a project to work in, then open its watchlist. A project keeps its own list. |
 | **Recents** | Items you've opened recently. |
+| **Import** | Drop a file or paste API numbers to open a list or tract on the map. [Import a list](/maps/my-data#import-a-list-of-wells-or-a-tract-file). |
 | **My Data** | Your own uploaded and drawn layers, and *My wells*: your corrections to wells on file, and wells you've added. See [My Data](/maps/my-data) and [My Wells](/maps/my-wells). |
 | **Owner Portal** | Properties you own. See [Owner Portal](/owners/overview). |
 | **Filters** | Add a location, well, lease, operator or field condition. Read the count, switch between **Only matches** and **Highlight**, or save your choices. [Filter the map](/maps/filters). |
 | **Alerts** | Your alerts: create them, and see what they found. See [Alerts in Maps](/maps/alerts). |
-| **Profile** | Your account, and a link to this help site. See [Sign in](/get-started/sign-in#your-account-menu). |
+| **Account** | Your account, and a link to this help site. See [Sign in](/get-started/sign-in#your-account-menu). |
 
-{/* enterprise-hold: two rows for the Left rail table, in place of its project tile / Watchlist row.
-| The project tile | The project you're in (Enterprise), at the top of the rail. Click it to find or switch projects. For the project you're in: **Zoom to its areas** (or **Zoom to its wells**), **Only its wells**, **Watchlist** and **Leave**. At the bottom: **All projects** and **New project**. |
-| **Watchlist** | The active project's watchlist (Enterprise). |
-*/}
 
 ### Watch a record
 
@@ -57,7 +54,7 @@ In an active project, press **Watch** on a well or lease card that offers it, or
 The start drawer opens by itself the first time you load Maps in a session. Click the QuickScout logo, at the left end of the search box, to bring it back; click it again to close it.
 
 - **Search looks in** lets you choose states for name searches. Under **Go to — place**, choose a state and county, a Texas abstract, a survey section where offered, or coordinates. See [States and coverage](/get-started/coverage).
-- Under the regulator’s record lookup, enter the identifier used by that state. In Texas, examples include an API or a lease number with its district. Record lookups here need a [paid plan](/get-started/plans).
+- Under the regulator’s record lookup, enter the identifier used by that state. In Texas, examples include an API or a lease number with its district. Sign in with any account to use a record lookup.
 - **Basins and plays** lists places for the selected state. Choose one to frame it. **Show outlines** draws the basin and play boundaries.
 - **SAVED SCOPES**: destinations you've saved on this device. **Save**, beside **Go to …**, saves one, and stays lit while that destination is saved. A scope's **×** removes it.
 - **RECENTS**: once you've opened records, the last few of them, and **See all**.
@@ -78,9 +75,11 @@ When the map is narrow, for example with a card open beside it, the bar shrinks 
 
 At the top centre of the map, the place control (📍) names where you're looking: the county, or the basin when you're zoomed out. Beside the name is what the wells in view produce, like *Oil 632 bbl/d · Gas 40 mcf/d*. To see one rate in boe/d instead, choose **boe/d** in [Settings](/maps/settings#place-production). A view where nothing produces reads *No production*.
 
-Click the control for the place card. In Texas, **How wells here produce** compares horizontal or vertical wells over their first 1, 2 or 5 years. The card also offers county actions and lists the leases in view. Choose **All production in view** for the full panel. See [Production in view](/maps/production-panel).
+Click the control for the place card. In Texas, **How wells here produce** compares horizontal or vertical wells over their first 1, 2 or 5 years. The list below the curve opens leases or wells in this view. Two suggested questions for Ask sit at the bottom. Choose **All production in view** for the full panel. See [Production in view](/maps/production-panel).
 
 When there isn't room for the whole control, it shrinks to its 📍 pin. Click the pin for the same card, which then names the place and its production itself.
+
+Press <kbd>?</kbd> on the map to open **Keyboard shortcuts**. For help on a phone, open **Account → Help center** or **Contact support**.
 
 ## Right side controls
 
@@ -121,7 +120,7 @@ The tables are also where you export wells, leases and production in bulk. To ex
 - Clicking a colored operator or field area opens that operator's or field's card. See [Record cards](/maps/records).
 - Cards open beside the tables, or at the right of the map when the tables are shut. To have them open on the left instead, see [Record cards](/maps/settings#record-cards) in Settings.
 - While a well's card is open, the well is marked in amber on the map, and a chip at the map's edge points to it when it's out of sight. The card's **Highlight** switch turns this marking off. Clicking the map doesn't close the card: use its **×**, or press <kbd>Esc</kbd>.
-- **Right-click** the land for a box with the survey description, surface owner, wells, leases and permits available at that point. In Texas, **View land record** opens the details. A surveyed section outside Texas offers its section actions. See [Land and owners](/maps/records#land-and-owners).
+- **Right-click** the land for a box with the survey description, surface owner, wells, leases and permits available at that point. Choose **View tract** or **View section** for its card. See [Land and owners](/maps/records#land-and-owners).
 - Hold <kbd>Shift</kbd> and drag a box to select an area, as **Select** does: its card and a *Selected area* tab list everything inside it. This needs a paid plan. See [Select an area](/maps/selection).
 
 <Tip>
@@ -135,7 +134,7 @@ The tables are also where you export wells, leases and production in bulk. To ex
 </Frame>
 
 - At the top: the kind of well and its status, **Edit** and **✕**. Then its lease and well number, its operator, its field, and its API, county and district. Click the lease, operator, field or county to open its card. The Copy icon beside the API copies it.
-- **Edit**: correct this well's data, or add your own. Your team sees your changes. This needs a paid plan; see [My Wells](/maps/my-wells).
+- **Edit** opens your version of the well. Sign in to correct a filed value or add your own. Your team sees your changes. [My Wells](/maps/my-wells).
 - The lease's production, oil in bbl and gas in mcf: **To date**, **Per day now** and the last **12 months**. In Texas the RRC reports by lease. Other states may file by well or unit. The card identifies the reporting basis. You need to be signed in to see them.
 - The wellbore: total depth, lateral length and elevation, and where the well is perforated. **Zone** names the reservoir from the field's filed name, when it names one; it is not inferred from the perforations. **All perforations and tops** opens both lists in the popup, with **Edit tops** for your formation tops; see [Formation tops](/maps/formation-tops).
 - The well's dates: permitted, spudded, plugged, completed, and its first and last production. A date that isn't on file shows a dash.

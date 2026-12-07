@@ -11,11 +11,9 @@
 // the marker is swapped for a <Frame> showing the image. Re-running a shot overwrites the image
 // and updates its alt text wherever it is used.
 //
-// These pictures are published, so a shot shows nothing that is only the account's business:
-// the Enterprise shots use one project (PROJECT below) and take the others off the rail,
-// the Owner Portal stops above the property rows, and the Filters popover leaves out the
-// My Data layer names. Keep to that when adding a shot.
-//
+// Public captures may show a plan name or a locked control. Keep paid-only Enterprise results,
+// Owner Portal property rows, account identifiers and private upload names out of the frame.
+
 // The shots live in shots/*.mjs, one module per group of pages; the shared helpers in lib.mjs.
 // `SHOTS_MODULE=search` loads only shots/search.mjs (several people can work on different groups
 // at once without one half-edited module stopping the others).
@@ -44,9 +42,10 @@ const only = process.argv.slice(2);
 const MODULES = join(ROOT, 'screenshots', 'shots');
 const pick = process.env.SHOTS_MODULE;
 // Historical and account-writing demonstration recipes remain available by module or shot name.
-const productionModules = new Set(['production.mjs', 'mapChanges.mjs', 'publicTools.mjs', 'accountEntry.mjs']);
+const productionModules = new Set(['production.mjs', 'mapChanges.mjs', 'publicTools.mjs', 'accountEntry.mjs', 'wellLayers.mjs']);
 const SHOTS = [];
 for (const file of readdirSync(MODULES).filter((f) => f.endsWith('.mjs')).sort()) {
+    if (file === 'enterprise.mjs') continue; // Archived recipes for the retired workspace.
     if (pick && file !== `${pick}.mjs`) continue;
     if (!pick && !only.length && !productionModules.has(file)) continue;
     SHOTS.push(...(await import(join(MODULES, file))).default);

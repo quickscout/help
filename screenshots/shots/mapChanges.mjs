@@ -1,6 +1,6 @@
 // Production walkthroughs for the unified Filters card and the shared land box.
 // SHOTS_MODULE=mapChanges EXPECT_COMMIT=<deployed revision> npm run shots -- live-filters-tree
-import { H, MIDLAND, around, mapIdle, noOwnWells, onPage, parkPointer, ready, settledUi, widenPanel, withMap } from '../lib.mjs';
+import { H, MIDLAND, around, mapIdle, noOwnWells, parkPointer, ready, settledUi, widenPanel, withMap } from '../lib.mjs';
 
 const areaPath = '/maps?' + MIDLAND;
 const tree = page => page.locator('[data-filter-card]');
@@ -314,45 +314,6 @@ export default [
             await stable(page, '[data-filter-card]');
         },
         annotate: [mark(p => tree(p).getByRole('radio', { name: 'Highlight', exact: true }), 1)],
-    },
-    {
-        name: 'live-acreage-controls', path: areaPath,
-        alt: 'Layers lists Operator acreage and Field acreage. Each row has its own switch and Options button.',
-        async run(page) {
-            await ready(page);
-            await page.locator(H.layers).click();
-            await page.getByLabel('Filter layers').fill('acreage');
-            const field = page.getByRole('button', { name: 'Field acreage options', exact: true });
-            await field.waitFor();
-            await parkPointer(page);
-            const card = page.locator('[class*="layerCard"]').filter({has:field}).first();
-            return around(await card.boundingBox(), { left: 34, top: 12, right: 30, bottom: 24 });
-        },
-        annotate: [mark(p => p.getByLabel('Operator acreage', {exact:true}), 1, 'left')],
-    },
-    {
-        name: 'live-tract-box', auth: true, path: areaPath,
-        alt: 'The Midland County tract lists its survey, acreage, wells, leases and permits. The Surface owner row reports whether an appraisal-district parcel was found.',
-        async run(page) {
-            await ready(page);
-            const point = await onPage(page, [-102.049, 32.014]);
-            await page.mouse.click(point.x, point.y, { button: 'right' });
-            const pop = page.getByRole('dialog', { name: 'The land at this spot' });
-            const land = page.getByRole('button', { name: 'Land & owners' });
-            await land.or(pop).first().waitFor({ timeout: 30000 });
-            if (await land.isVisible()) await land.click();
-            const record = pop.getByRole('button', { name: /^(View tract|View land record)$/ });
-            await record.waitFor({ timeout: 30000 });
-            await stable(page, '[aria-label="The land at this spot"]');
-            if (!(await record.isEnabled()) || !(await pop.getByText('Leases', { exact: true }).isVisible())) {
-                throw Error('Tract details did not resolve');
-            }
-            const dialog = await pop.boundingBox();
-            const actions = await record.locator('..').boundingBox();
-            // Stop after the tract actions. A right-click on a well adds its own separate row below.
-            return around({ ...dialog, height: actions.y + actions.height - dialog.y }, { left: 6, top: 6, right: 6, bottom: 0 });
-        },
-        annotate: [{ at: p => p.getByRole('dialog', { name: 'The land at this spot' }).getByRole('button', { name: /^(View tract|View land record)$/ }) }],
     },
     {
         name: 'live-place-curves', auth: true, path: areaPath,

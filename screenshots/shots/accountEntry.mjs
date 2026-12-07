@@ -1,5 +1,5 @@
 // Account help captures. The paid screens only read a public well or the current interface.
-import { parkPointer } from '../lib.mjs';
+import { around, parkPointer } from '../lib.mjs';
 
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 
@@ -19,23 +19,18 @@ export default [
     {
         name: 'live-plan-options',
         path: '/#pricing',
-        alt: 'Public pricing shows Independent for one person, Company for up to ten people and Larger teams. The trial and coverage link appear above the choices.',
-        annotate: [{ at: page => page.locator('#pricing').getByRole('link', { name: /included in your state/ }) }],
+        alt: 'The public pricing page shows Free with no card, Personal for one person, Team for five and Enterprise for ten.',
+        annotate: [{ at: page => page.locator('#pricing').getByRole('heading', { name: 'Free', exact: true }) }],
         async run(page) {
             const section = page.locator('#pricing');
-            const first = section.getByRole('heading', { name: 'Independent', exact: true });
-            await first.waitFor();
+            const free = section.getByRole('heading', { name: 'Free', exact: true });
+            await free.waitFor();
             await page.evaluate(() => document.fonts.ready);
-            const heading = section.getByRole('heading', { name: /choose a plan/i });
-            await heading.evaluate(el => window.scrollBy({top: el.getBoundingClientRect().top - 137, behavior: 'instant'}));
-            const left = await first.boundingBox();
-            const top = await heading.boundingBox();
-            const last = await section.getByRole('link', { name: 'Talk to us', exact: true }).last().boundingBox();
-            const x = Math.max(0, Math.floor(left.x - 45));
-            const y = Math.max(0, Math.floor(top.y - 51));
-            const right = Math.min(1440, Math.ceil(last.x + last.width + 45));
-            const bottom = Math.min(900, Math.ceil(last.y + last.height + 30));
-            return { x, y, width: right - x, height: bottom - y };
+            const plans = free.locator('../..');
+            await plans.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+            const cards = await plans.boundingBox();
+            const features = await plans.locator('ul').first().boundingBox();
+            return around({ ...cards, height: features.y - cards.y - 6 }, { left: 20, top: 10, right: 20, bottom: 0 });
         },
     },
     {

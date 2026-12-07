@@ -29,28 +29,23 @@ With the preview running on port 3333, `npm run preview:check` checks five repre
 
 `AUDIT.md` records page coverage, source locations and verification gaps. It is a maintainer file, excluded from the published site. Update it when a feature or guide changes.
 
-## Enterprise stays hidden
+## Enterprise map guides
 
-The **Enterprise** navigation group has `"hidden": true`. Its guides remain available by URL for the in-app help link; they are not promoted in public navigation. Public pages retain short explanations of visible, disabled Enterprise controls without linking to hidden guides.
+The current Enterprise guide is `maps/enterprise-layers.mdx`. Document the controls, the path from a tract to its record, and where a reader can find a filed source. Keep maps, rankings, bench diagrams, predictions, case details and customer examples from Enterprise out of public screenshots. A public price or a locked control can identify the plan by name.
 
-`enterprise-hold` MDX comments preserve launch copy. Find them with:
-
-```bash
-rg -n enterprise-hold --glob '*.mdx' --glob '!node_modules/**'
-```
-
-Keep MDX comments outside lists and tables, with blank lines on either side. Before making Enterprise public, verify the deployed feature set, remove the hidden flag, review the held copy and refresh its screenshots. Hiding navigation is not access control; never put private information in a guide.
+The former workspace at `/prospect` has been retired for readers. The old `/enterprise/*` help addresses redirect to their current guides in `docs.json`. The archived guides, their screenshots and the earlier Oklahoma pooling capture are excluded from publishing by `.mintignore`. Check the redirects and the direct image URLs in the local preview when changing these rules.
 
 ## Screenshots
 
-`screenshots/shots.mjs` captures the running app with Playwright and writes WebP images at 2× resolution. Controls are opened by their accessible button names. Use production for public guides. The default run selects the production, mapChanges, publicTools and accountEntry modules. They cover Maps, Filters, multi-state records and account tools. Set `SHOTS_EMBED=0` to inspect captures before updating their MDX placements. Select a historical module explicitly to reproduce an older walkthrough.
+`screenshots/shots.mjs` captures the running app with Playwright and writes WebP images at 2× resolution. Controls are opened by their accessible button names. Use production for public guides. The default run selects the production, mapChanges, publicTools, accountEntry and wellLayers modules. They cover Maps, Filters, multi-state records and account tools. Set `SHOTS_EMBED=0` to inspect captures before updating their MDX placements. Select a historical module explicitly to reproduce an older walkthrough.
 
 ```bash
 npx playwright install chromium
 npm run shots:login
-SHOTS_MODULE=production EXPECT_COMMIT=ab4e52b npm run shots -- live-layers live-logs-options live-phone
-SHOTS_MODULE=mapChanges EXPECT_COMMIT=ab4e52b npm run shots -- live-filters-tree
-SHOTS_MODULE=publicTools EXPECT_COMMIT=ab4e52b npm run shots -- live-state-coverage live-oklahoma-pooling
+SHOTS_MODULE=production EXPECT_COMMIT=cc6818f npm run shots -- live-layers live-logs-options live-phone
+SHOTS_MODULE=mapChanges EXPECT_COMMIT=cc6818f npm run shots -- live-filters-tree
+SHOTS_MODULE=wellLayers EXPECT_COMMIT=cc6818f npm run shots -- live-spike-key live-injection-options live-import-list
+SHOTS_MODULE=publicTools EXPECT_COMMIT=cc6818f npm run shots -- live-public-operator
 ```
 
 Sign-in allows ten minutes by default. Run `npm run shots:login -- --wait` to keep the window open until you finish signing in.
@@ -75,7 +70,7 @@ The capture script blocks saved map-workspace reads and writes. When `EXPECT_COM
 
 A picture that needs something saved in the account (a well of your own, a correction, an Ask answer, a published page) makes it inside its own shot and takes it away again in the shot's `after`: the shot lets only that route through the write block (`allowWrites`), names what it makes **Help demo — …** (a well: lease *HELP DEMO*), and records it in `screenshots/.auth/fixtures.json` until it is gone. A run that dies part-way leaves the record behind: remove what it lists by hand (a trashed page stays in the account's Trash for 30 days). Ask turns use the account's credits, so the Ask shots spend one turn per run.
 
-The capture script can still display private information: keep account email, property rows, uploaded layer names and other projects out of frame. Enterprise captures open one demo project, which changes the account's active project. Use an account and project suitable for public screenshots.
+Keep account email, property rows, uploaded filenames, private layer names and projects out of frame. The Import walkthrough types example API numbers and stops before submitting the list.
 
 ## Labels
 
@@ -90,7 +85,7 @@ Inspect new images for loading placeholders, clipped controls and private data. 
 ## Layout
 
 - `docs.json`: site configuration and navigation.
-- `get-started/`, `maps/`, `tools/`, `enterprise/`, `owners/`: MDX guides.
+- `get-started/`, `maps/`, `tools/`, `owners/`: current MDX guides. `enterprise/` preserves the retired workspace guides.
 - `images/`: reviewed screenshots.
 - `logo/`, `favicon.svg`: brand assets.
 - `AUDIT.md`: maintainer coverage and verification record.

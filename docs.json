@@ -41,6 +41,8 @@
           "maps/search",
           "maps/search-results",
           "maps/layers",
+          "maps/injection-wells",
+          "maps/enterprise-layers",
           "maps/settings",
           "maps/drilling-timeline",
           "maps/well-labels",
@@ -107,27 +109,6 @@
         ]
       },
       {
-        "group": "Enterprise",
-        "hidden": true,
-        "pages": [
-          "enterprise/overview",
-          "enterprise/projects",
-          "enterprise/wells",
-          "enterprise/areas",
-          "enterprise/home",
-          "enterprise/activity",
-          "enterprise/watchlist",
-          "enterprise/economics",
-          "enterprise/charts",
-          "enterprise/deals",
-          "enterprise/well-logs",
-          "enterprise/alerts",
-          "enterprise/credits",
-          "enterprise/files",
-          "enterprise/datasets"
-        ]
-      },
-      {
         "group": "Mineral owners",
         "pages": [
           "owners/overview"
@@ -155,5 +136,67 @@
       "chatgpt",
       "claude"
     ]
-  }
+  },
+  "redirects": [
+    {
+      "source": "/enterprise/overview",
+      "destination": "/maps/enterprise-layers"
+    },
+    {
+      "source": "/enterprise/projects",
+      "destination": "/maps/tour#left-rail"
+    },
+    {
+      "source": "/enterprise/wells",
+      "destination": "/maps/data-panel"
+    },
+    {
+      "source": "/enterprise/areas",
+      "destination": "/maps/selection"
+    },
+    {
+      "source": "/enterprise/home",
+      "destination": "/maps/tour"
+    },
+    {
+      "source": "/enterprise/activity",
+      "destination": "/maps/alerts"
+    },
+    {
+      "source": "/enterprise/watchlist",
+      "destination": "/maps/tour#watch-a-record"
+    },
+    {
+      "source": "/enterprise/economics",
+      "destination": "/maps/records#leases"
+    },
+    {
+      "source": "/enterprise/charts",
+      "destination": "/maps/charts"
+    },
+    {
+      "source": "/enterprise/deals",
+      "destination": "/maps/data-panel#tabs"
+    },
+    {
+      "source": "/enterprise/well-logs",
+      "destination": "/maps/well-logs"
+    },
+    {
+      "source": "/enterprise/alerts",
+      "destination": "/maps/alerts"
+    },
+    {
+      "source": "/enterprise/credits",
+      "destination": "/get-started/billing#ask-credits"
+    },
+    {
+      "source": "/enterprise/files",
+      "destination": "/maps/my-data"
+    },
+    {
+      "source": "/enterprise/datasets",
+      "destination": "/maps/my-data"
+    }
+  ]
 }

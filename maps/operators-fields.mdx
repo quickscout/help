@@ -14,13 +14,29 @@ To keep an operator or field on the map, choose its name in [Filters](/maps/filt
 
 ## Operators
 
+### Read a company across states
+
+Open an operator from a well, search or a table. When several state filings belong to the same company, **Totals** combines them. In **Production**, use the source menu to choose all states or a single state. Select a **By state** row for that registration’s own records. The back link returns to the company.
+
+**Same company** lists the filings included. If you can edit the grouping, select a filing under **Might be the same company** or clear one under **In this company**. Choose **Review…** to see which wells would move and who would see the change before you confirm.
+
+With valuation access, open **Valuation** on a state filing to see its producing wells or reporting units valued on that state’s price deck. Check the month shown before comparing two states. A **Disposal** block links to systems reported under the company’s Texas registrations where available.
+
+### Look up a public operator page
+
+Open the [operator directory](https://quickscout.io/operators) without signing in. Look under the state where the company works most and choose its name. The page maps its wells and lists production, recent drilling and registrations. **See every well on the map** opens Maps. Under **About this data**, you can download the public page’s monthly production, counties or filings as CSV.
+
+<Frame>
+  <img src="/images/live-public-operator.webp" width="500" alt="Scout Energy Management’s public profile describes where it operates and links to See every well on the map." />
+</Frame>
+
 An operator is listed separately for each state where it appears. In Texas, its production is totalled from its leases. Where another state reports by well, the table can total the operator’s wells from that state’s records.
 
 <Frame>
   <img src="/images/live-operators-table.webp" width="840" alt="The Operators tab over Midland County: each operator totalled over its leases in view, biggest boe/d first" />
 </Frame>
 
-In Texas, the operator is the one on the lease’s current **P-4**, or on the last production report if the lease has no P-4 operator. Elsewhere, the well’s own operator identifies it. On a device with the wells data available, you can see the other states’ totals alongside Texas. A state that reports no lease figure for a row leaves it blank.
+In Texas, the operator is the one on the lease’s current **P-4**, or on the last production report if the lease has no P-4 operator. Elsewhere, the well’s own operator identifies it. The list includes the states represented by the wells and leases in its scope. A state that reports no lease figure for a row leaves it blank.
 
 ### What in view means
 
@@ -155,7 +171,7 @@ While the card is open, or a lease you opened from it, the field stays drawn on 
 - **Show on map** sets how the field is drawn while its card is open. Its switch is on at first. Under it:
   - **Oil**, **Gas** or **boe**: what the wells are sized by and the labels say. A field starts on what it mostly makes.
   - **Wells**, each sized by what it has made, and **Polygons**, the survey tracts the field sits on and, zoomed in, its leases' outlines. Each has **Show** and **Labels**.
-- **Add filter** adds this field to the shared map and table conditions. The [acreage layer](/maps/operator-field-layers) can shade the ground beneath its matching wells.
+- **Add filter** adds this field to the shared map and table conditions. [Active tracts](/maps/operator-field-layers) can shade the ground beneath its matching producing wells.
 - **Show leases** and **Show wells** list every one of the field's leases or wells in a tab of their own, the [Record tab](/maps/data-panel#record-tab). The card stays open, and your own Leases and Wells tabs and their filters stay as they are.
 - **Compare** puts the field in the [compare tray](/maps/compare), to set beside other fields.
 

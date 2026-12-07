@@ -1,10 +1,28 @@
-import { H, MIDLAND, around, box, mapIdle, ready, withMap } from '../lib.mjs';
+import { H, MIDLAND, around, mapIdle, ready, settledUi } from '../lib.mjs';
 
 // Public records and interface help, captured at the deployment checked by the runner.
 export default [
     {
+        name: 'live-public-operator', path: '/operators/scout-energy-management-llc',
+        alt: 'Scout Energy Management’s public profile describes where it operates and links to See every well on the map.',
+        async run(page) {
+            const section = page.locator('section[aria-labelledby="name"]');
+            const link = section.getByRole('link', { name: 'See every well on the map' });
+            await link.waitFor();
+            await page.evaluate(() => document.fonts.ready);
+            await section.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+            const heading = await section.getByRole('heading', { level: 1 }).boundingBox();
+            const actions = await link.locator('..').boundingBox();
+            return around({
+                x: heading.x, y: heading.y, width: heading.width,
+                height: actions.y + actions.height - heading.y,
+            }, { left: 8, top: 10, right: 8, bottom: 10 });
+        },
+        annotate: [{ at: page => page.getByRole('link', { name: 'See every well on the map' }) }],
+    },
+    {
         name: 'live-map-sign-in', path: '/maps?' + MIDLAND,
-        alt: 'The Profile menu on the left rail offers Sign in and Create account.',
+        alt: 'The Account menu on the Maps rail offers Sign in and Create account.',
         annotate: [{ at: page => page.getByRole('menuitem', { name: 'Create account' }) }],
         async run(page) {
             await ready(page);
@@ -17,17 +35,17 @@ export default [
     },
     {
         name: 'live-place-entry', path: '/maps?' + MIDLAND,
-        alt: 'The Midland County place control opens This view. Zoom to county fits the county, and Sign in opens access to the production figures.',
-        annotate: [{ at: page => page.getByRole('button', { name: 'Zoom to county' }) }],
+        alt: 'The place control opens a Sign in link for the records in this view.',
+        annotate: [{ at: page => page.getByRole('link', { name: 'Sign in', exact: true }).last() }],
         async run(page) {
             await ready(page);
             await page.locator(H.place).click();
-            const card = page.getByRole('dialog', { name: 'This view' });
+            const card = page.locator('[aria-label="This view"]').filter({ has: page.getByRole('link', { name: 'Sign in' }) }).last();
             await card.getByRole('link', { name: 'Sign in' }).waitFor();
-            await card.getByRole('button', { name: 'View county' }).waitFor();
             await card.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
             await mapIdle(page);
-            return around(await card.boundingBox(), { left: 50, top: 65, right: 50, bottom: 28 });
+            await settledUi(page, '[aria-label="This view"]');
+            return around(await card.boundingBox(), { left: 6, top: 6, right: 6, bottom: 6 });
         },
     },
     {
@@ -56,23 +74,6 @@ export default [
             await page.evaluate(() => document.fonts.ready);
             return { x: 125, y: 112, width: 1190, height: 633 };
         },
-    },
-    {
-        name: 'live-oklahoma-pooling', path: '/maps?' + box(-97.54, 34.55, -97.36, 34.65),
-        alt: 'Pooling near Garvin County, Oklahoma. The layer colors sections by last filing and offers Cash bonus for Oklahoma orders.',
-        async run(page) {
-            await ready(page);
-            await page.locator(H.layers).click();
-            await page.getByLabel('Filter layers', { exact: true }).fill('pooling');
-            await page.getByText('Pooling', { exact: true }).last().click();
-            await page.getByRole('button', { name: 'Pooling options' }).click();
-            await page.getByRole('radiogroup', { name: 'What the pooled sections are coloured by' }).waitFor();
-            await mapIdle(page);
-            const sections = await withMap(page, map => map.queryRenderedFeatures({ layers: ['pooling-fill'] }).length);
-            if (!sections) throw new Error('No pooled sections drawn in frame');
-            return { x: 380, y: 5, width: 1060, height: 650 };
-        },
-        annotate: [{ at: page => page.getByRole('radiogroup', { name: 'What the pooled sections are coloured by' }) }],
     },
     {
         name: 'live-cli-help', auth: true, path: '/cli',

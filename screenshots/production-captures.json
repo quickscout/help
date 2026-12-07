@@ -1,6 +1,6 @@
 {
-  "reviewedOn": "2026-11-28",
-  "note": "38 reviewed captures from production 4.0.1, plus earlier reviewed images. Each entry records its capture revision and date.",
+  "reviewedOn": "2026-12-07",
+  "note": "13 reviewed captures from production 4.1.0, plus earlier reviewed images. Each entry records its capture revision and date.",
   "images": [
     {
       "name": "live-3d-area",
@@ -58,6 +58,29 @@
       "width": 792,
       "height": 654,
       "sha256": "f606c4ef2afc42b0ecf03d8e2f588cfcc239225fcc316339f3b207ef0c7f9343"
+    },
+    {
+      "name": "live-active-tracts",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 736,
+        "y": 141,
+        "width": 618,
+        "height": 181
+      },
+      "alt": "Active tracts is in Wells. Its options let you choose the color of the tracts under producing wells.",
+      "annotated": true,
+      "capturedAt": "2026-12-07T16:21:39.028Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "cc6818f",
+      "file": "images/live-active-tracts.webp",
+      "width": 1236,
+      "height": 362,
+      "sha256": "bfb2ccfa1ff096750fa16815e6d39dc7c826cdb6a822d1a14e49dae0eb4da6dd"
     },
     {
       "name": "live-alert-form",
@@ -505,6 +528,29 @@
       "sha256": "edaa6d0d9827e86c3bb4a7ae937ba4cca6f40f01174d024d965ac4cc702b2818"
     },
     {
+      "name": "live-duc-key",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 736,
+        "y": 141,
+        "width": 618,
+        "height": 298
+      },
+      "alt": "The DUCs key distinguishes a solid mark for a well filed as uncompleted from a ring where a completion may still be filed.",
+      "annotated": true,
+      "capturedAt": "2026-12-07T16:21:39.028Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "cc6818f",
+      "file": "images/live-duc-key.webp",
+      "width": 1236,
+      "height": 596,
+      "sha256": "57f78b25851639650a6e6c818b4b7039c4d57e75a10c45555423c39eab53ef6d"
+    },
+    {
       "name": "live-export-leases",
       "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
       "viewport": {
@@ -843,6 +889,75 @@
       "sha256": "b4d0a67ecb07c4d7aaf9daa4053963f781ac1be147db7bee831baa5d715239f7"
     },
     {
+      "name": "live-import-list",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 92,
+        "y": 213,
+        "width": 374,
+        "height": 340
+      },
+      "alt": "Import accepts files or a pasted list of API numbers. The Import button below the list starts the lookup.",
+      "annotated": true,
+      "capturedAt": "2026-12-07T16:21:39.028Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "cc6818f",
+      "file": "images/live-import-list.webp",
+      "width": 748,
+      "height": 680,
+      "sha256": "5d6054f9ae391c4fc7cf499e0f49d8387901d6e5a8a34a782515c97cf95f8f5b"
+    },
+    {
+      "name": "live-injection-options",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 736,
+        "y": 141,
+        "width": 618,
+        "height": 328
+      },
+      "alt": "Injection wells options show the What it does colors, Volume and Same size, and the Names switch.",
+      "annotated": true,
+      "capturedAt": "2026-12-07T16:21:39.028Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "cc6818f",
+      "file": "images/live-injection-options.webp",
+      "width": 1236,
+      "height": 656,
+      "sha256": "9347ee027a89063246dcca18283ce1d71219b7596a2479f3990da9ddf82b8bba"
+    },
+    {
+      "name": "live-injection-record",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 444,
+        "y": 228,
+        "width": 331,
+        "height": 592
+      },
+      "alt": "A Texas injection well popup shows its last filed month, water and gas volumes, and reported rate and pressure alongside the permit.",
+      "annotated": true,
+      "capturedAt": "2026-12-07T16:08:19.366Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "cc6818f",
+      "file": "images/live-injection-record.webp",
+      "width": 662,
+      "height": 1184,
+      "sha256": "2578f31942f081e8bb8536406cd68941118dc999b4f36650f9eef8b923f320e8"
+    },
+    {
       "name": "live-layers",
       "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
       "viewport": {
@@ -857,13 +972,13 @@
       },
       "alt": "Layers in the production map: 1 opens Layers; 2 filters the list by name.",
       "annotated": true,
-      "capturedAt": "2026-11-28T19:58:06.836Z",
+      "capturedAt": "2026-12-07T16:00:52.569Z",
       "baseUrl": "https://quickscout.io",
-      "commit": "ab4e52b",
+      "commit": "cc6818f",
       "file": "images/live-layers.webp",
       "width": 860,
       "height": 1800,
-      "sha256": "0dcc278396de7271148b5c84a17041e9603d02ef11af0c4dfc4cf5a1d8c53351"
+      "sha256": "164ac28383f6216afcd399948af3f033ed465fe8c4165ccb7aa47e65a15789ec"
     },
     {
       "name": "live-lease-card",
@@ -983,19 +1098,19 @@
       },
       "clip": {
         "x": 5,
-        "y": 741,
-        "width": 239,
-        "height": 159
+        "y": 706,
+        "width": 266,
+        "height": 194
       },
-      "alt": "The Profile menu on the left rail offers Sign in and Create account.",
+      "alt": "The Account menu on the Maps rail offers Sign in and Create account.",
       "annotated": true,
-      "capturedAt": "2026-11-28T20:20:23.384Z",
+      "capturedAt": "2026-12-07T16:21:39.028Z",
       "baseUrl": "https://quickscout.io",
-      "commit": "ab4e52b",
+      "commit": "cc6818f",
       "file": "images/live-map-sign-in.webp",
-      "width": 478,
-      "height": 318,
-      "sha256": "24635eb3af204eec9901dc1dce42b41eb068f56935ed1858e7d56d2a935a647f"
+      "width": 532,
+      "height": 388,
+      "sha256": "7b6fdc0ea31c69658a2472ea1fb1c97264e3bf6f2e3094b20700f97b8cd44ee7"
     },
     {
       "name": "live-midland-depth-paused",
@@ -1070,29 +1185,6 @@
       "width": 2380,
       "height": 1266,
       "sha256": "d2887678c5ba802ce6085125682f780cb1f86f2df557ecf97dfd84afe8a86c34"
-    },
-    {
-      "name": "live-oklahoma-pooling",
-      "path": "/maps?box2d=BOX(-97.54%2034.55%2C-97.36%2034.65)",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "clip": {
-        "x": 380,
-        "y": 5,
-        "width": 1060,
-        "height": 650
-      },
-      "alt": "Pooling near Garvin County, Oklahoma. The layer colors sections by last filing and offers Cash bonus for Oklahoma orders.",
-      "annotated": true,
-      "capturedAt": "2026-11-28T20:08:52.711Z",
-      "baseUrl": "https://quickscout.io",
-      "commit": "ab4e52b",
-      "file": "images/live-oklahoma-pooling.webp",
-      "width": 2120,
-      "height": 1300,
-      "sha256": "5709cdbf09d78cae87c0046eff1ea0f63817c1c00bfad53b564380b0294281ba"
     },
     {
       "name": "live-open-a-log-1",
@@ -1229,13 +1321,13 @@
       },
       "alt": "The current Maps screen: 1 left rail with Filters; 2 search; 3 place; 4 Layers, Settings and Print; 5 Cross section; 6 Ask; 7 basemap and status; 8 Select, draw and zoom tools; 9 Tables; 10 3D.",
       "annotated": true,
-      "capturedAt": "2026-11-28T20:02:14.725Z",
+      "capturedAt": "2026-12-07T16:21:39.028Z",
       "baseUrl": "https://quickscout.io",
-      "commit": "ab4e52b",
+      "commit": "cc6818f",
       "file": "images/live-overview.webp",
       "width": 2880,
       "height": 1800,
-      "sha256": "705033068030c0fb4e26968e21b69a6d2495bf6e81b79c6885a7ead79b48491a"
+      "sha256": "bf6c0b5771e236086f7d186ceb5b37db97223cab3685a0877df637cdc6c86eb3"
     },
     {
       "name": "live-owner-entry",
@@ -1349,19 +1441,19 @@
       },
       "clip": {
         "x": 552,
-        "y": 137,
+        "y": 70,
         "width": 408,
-        "height": 456
+        "height": 267
       },
       "alt": "How wells here produce shows the middle well and the band containing eight in ten wells. Well type and time on production set the comparison.",
       "annotated": true,
-      "capturedAt": "2026-11-28T21:02:46.680Z",
+      "capturedAt": "2026-12-07T16:00:52.569Z",
       "baseUrl": "https://quickscout.io",
-      "commit": "ab4e52b",
+      "commit": "cc6818f",
       "file": "images/live-place-curves.webp",
       "width": 816,
-      "height": 912,
-      "sha256": "8901753b647f9d3872dfffc45d3211182acc6af29d5082624811842705448c40"
+      "height": 534,
+      "sha256": "dc8eb316c3adea8d375b11028874f469d657adb1f16f16c700b0c51ac0b0fb56"
     },
     {
       "name": "live-place-entry",
@@ -1371,20 +1463,20 @@
         "height": 900
       },
       "clip": {
-        "x": 506,
-        "y": 5,
-        "width": 500,
-        "height": 309
+        "x": 550,
+        "y": 64,
+        "width": 412,
+        "height": 88
       },
-      "alt": "The Midland County place control opens This view. Zoom to county fits the county, and Sign in opens access to the production figures.",
+      "alt": "The place control opens a Sign in link for the records in this view.",
       "annotated": true,
-      "capturedAt": "2026-11-28T20:21:17.670Z",
+      "capturedAt": "2026-12-07T16:21:39.028Z",
       "baseUrl": "https://quickscout.io",
-      "commit": "ab4e52b",
+      "commit": "cc6818f",
       "file": "images/live-place-entry.webp",
-      "width": 1000,
-      "height": 618,
-      "sha256": "dcbee05798b6ce0a1f6bb41ec4bd0e58e4b884c1d4395a4fb8ced3e78827a438"
+      "width": 824,
+      "height": 176,
+      "sha256": "30134b4184b1e81b0052107e5fa9edcfd32bc6704ed7146a683e3fa98cb29a03"
     },
     {
       "name": "live-plan-options",
@@ -1394,20 +1486,20 @@
         "height": 900
       },
       "clip": {
-        "x": 95,
-        "y": 86,
-        "width": 1250,
-        "height": 642
+        "x": 120,
+        "y": 112,
+        "width": 1200,
+        "height": 212
       },
-      "alt": "Public pricing shows Independent for one person, Company for up to ten people and Larger teams. The trial and coverage link appear above the choices.",
+      "alt": "The public pricing page shows Free with no card, Personal for one person, Team for five and Enterprise for ten.",
       "annotated": true,
-      "capturedAt": "2026-11-28T20:05:32.102Z",
+      "capturedAt": "2026-12-07T16:21:39.028Z",
       "baseUrl": "https://quickscout.io",
-      "commit": "ab4e52b",
+      "commit": "cc6818f",
       "file": "images/live-plan-options.webp",
-      "width": 2500,
-      "height": 1284,
-      "sha256": "4d06e9353e296efdd0b911aab628fa44fab3559baec1504862cefe05858f122c"
+      "width": 2400,
+      "height": 424,
+      "sha256": "1c56f977ee3659367b5f940e6ba17decb2cde2a11bc74851749470b2e0ed938d"
     },
     {
       "name": "live-popup",
@@ -1465,6 +1557,29 @@
       "width": 2880,
       "height": 1800,
       "sha256": "55c589853193aaf3a18b9c4142a42cf99cc7e8d8954937ff01780e94a9049075"
+    },
+    {
+      "name": "live-public-operator",
+      "path": "/operators/scout-energy-management-llc",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 132,
+        "y": 184,
+        "width": 515,
+        "height": 362
+      },
+      "alt": "Scout Energy Management’s public profile describes where it operates and links to See every well on the map.",
+      "annotated": true,
+      "capturedAt": "2026-12-07T16:41:52.235Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "cc6818f",
+      "file": "images/live-public-operator.webp",
+      "width": 1030,
+      "height": 724,
+      "sha256": "2c2886197eb61c11732072b9de96a92689e9ad0b643473ef57955fbe5620c987"
     },
     {
       "name": "live-record-export",
@@ -1808,6 +1923,29 @@
       "width": 892,
       "height": 1362,
       "sha256": "35f182f678d88a65911344a556c04e30968ddc9cbe461c464029391c96f50ebe"
+    },
+    {
+      "name": "live-spike-key",
+      "path": "/maps?box2d=BOX(-102.25%2031.88%2C-101.9%2032.12)",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "clip": {
+        "x": 736,
+        "y": 141,
+        "width": 618,
+        "height": 217
+      },
+      "alt": "Production spikes options show the marks for oil, gas and both, and the dot sizes for added monthly production.",
+      "annotated": true,
+      "capturedAt": "2026-12-07T16:21:39.028Z",
+      "baseUrl": "https://quickscout.io",
+      "commit": "cc6818f",
+      "file": "images/live-spike-key.webp",
+      "width": 1236,
+      "height": 434,
+      "sha256": "6490de192eae425693b4092a8cf159b21c87cd6c47423a4a240db92e16fb4079"
     },
     {
       "name": "live-start",

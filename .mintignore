@@ -14,3 +14,8 @@ package-lock.json
 
 # Maintainer coverage record, not a help page
 AUDIT.md
+
+# Retired workspace guides and screenshots, kept only in the repository.
+enterprise/
+images/enterprise-*.webp
+images/live-oklahoma-pooling.webp

@@ -41,6 +41,7 @@ test('capture requests block account changes but allow read requests', async () 
         ['POST', '/api/v1/tops', 'blocked'],
         ['POST', '/api/v1/snapshots/search/public', 'read'],
         ['POST', '/api/v1/snapshots/query', 'read'],
+        ['POST', '/api/v1/snapshots/bits', 'read'],
         ['POST', '/api/v1/an-unrecognized-write', 'blocked'],
         ['DELETE', '/api/v1/snapshots/query', 'blocked'],
     ]) {
