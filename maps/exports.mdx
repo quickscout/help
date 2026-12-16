@@ -75,12 +75,12 @@ Looking for something else, like your own wells or layers, what's producing in v
     Search for the lease by name and click it, or click the lease's name in a well's popup. You can also click a production spike on the map, or a row in the Leases table.
   </Step>
   <Step title="Find Export in the Lease record block">
-    Scroll the card to the **Lease record** block. At its foot, beside **Export**, are two buttons: **Production** and **Wells**.
+    Find **Production** and **Wells** at the bottom of **Lease record**.
 
     If the block isn't on the card, choose the **Overview** layout, or add **Lease record** from **Blocks**.
 
     <Frame>
-      <img src="/images/lease-record-export.webp" width="460" alt="The Texas lease record with its Production and Wells export buttons." />
+      <img src="/images/live-lease-export-buttons.webp" width="440" alt="The Production and Wells buttons at the foot of Lease record." />
     </Frame>
   </Step>
   <Step title="Pick a format">
@@ -91,7 +91,7 @@ Looking for something else, like your own wells or layers, what's producing in v
     </Frame>
   </Step>
   <Step title="Check what was written">
-    The file downloads. A line at the bottom of the menu confirms it, for example *Production CSV written — 247 months, every reported month*.
+    Check the month count at the bottom of the menu.
 
     <Frame>
       <img src="/images/lease-production-written.webp" width="398" alt="The export menu confirms how many months were written." />
@@ -112,9 +112,7 @@ Set the [Production window](#choose-the-months) at the top of the menu first, if
 
 ### Wells
 
-<Frame>
-  <img src="/images/lease-export-wells.webp" alt="A lease card’s Wells export menu, from its Lease record block: Wells CSV, GeoGraphix ASCII4, OpenWorks OWX and Copy API numbers" />
-</Frame>
+Choose **Wells** at the foot of **Lease record**.
 
 | Format | What you get |
 |---|---|
@@ -134,6 +132,11 @@ The lease's **Production** block has two more downloads at its foot: **Export CS
 The lease's production split between its wells is an estimate, because Texas reports production by lease. To download it, **Expand** the lease card's **Production** block, choose **By well**, then **Export** → **By well CSV · monthly (estimate)**. The file has every well's estimated production, month by month. See [By well](/maps/row-cards#by-well).
 
 ### Valuation and cash flow
+
+Expand **Valuation & EUR** on a Texas lease.
+
+- For a printable report, choose **Print report**. In the new tab, choose **Print or save as PDF**.
+- For a spreadsheet, choose **Value**, **Cash flow**, **Reserves** or **Range**, then **Export CSV**.
 
 **Full valuation**, in the lease card's **Valuation & EUR** block, opens the lease's full valuation report. **Export**, at the top of the report, has:
 
@@ -314,7 +317,7 @@ Open a lease, operator, field, county, P-4 or frac [card](/maps/row-cards), or t
   <img src="/images/card-production-foot.webp" alt="An operator’s card with its Production block in view: the chart with Monthly and Log chosen, Expand and Hide in the block’s header, and Export CSV and Save PNG at its foot" />
 </Frame>
 
-A well's card has no production chart. For a well's numbers, export its lease's production, or print its [well report](/tools/well-report).
+For a Texas well, export the lease’s production or print the [well report](/tools/well-report). Elsewhere, look for **Export CSV** on the well’s own chart.
 
 On an injection well's card, **Export CSV** at the foot of its **Volume & pressure** block has the monthly injected volumes and pressures: `month`, `inj_bbl`, `inj_mcf`, `avg_inj_pressure_psi` and `max_inj_pressure_psi`.
 
@@ -394,7 +397,7 @@ CSV files are made to open cleanly in Excel, a database or a GIS:
 
     On a lease's card, **Export** is at the foot of the **Lease record** block, with **Production** and **Wells** beside it. If the block isn't showing, add it from **Blocks**.
 
-    On a card's chart, **Export CSV** and **Save PNG** are at the foot of the **Production** block. A well's card has no production chart; see [Find your export](#find-your-export).
+    Look for **Export CSV** and **Save PNG** at the bottom of **Production**. For a Texas well, open its lease. [Find your export](#find-your-export).
 
     On a **Selected area** card or a county's card, **Export** is among the buttons under its name. See [Export an area or a county](#export-an-area-or-a-county).
   </Accordion>
@@ -438,17 +441,16 @@ CSV files are made to open cleanly in Excel, a database or a GIS:
 | What | Where |
 |---|---|
 | The leases, operators or fields producing in view | Place card → **All production in view** → **Export CSV**, for the list you're on. See [Production in view](/maps/production-panel) |
-| Your corrected and added wells, or your team's | **My Data** → *My wells*: choose **Mine** or **Team**, then **Export CSV**, **Export Excel** or **Export GeoJSON**. The Wells table's **Export** has **Your edits (Excel)**. See [Export your wells](/maps/my-wells#export-your-wells) |
+| Your corrected and added wells, or your team's | **My data** → *My wells*: choose **Mine** or **Team**, then **Export CSV**, **Export Excel** or **Export GeoJSON**. The Wells table's **Export** has **Your edits (Excel)**. See [Export your wells](/maps/my-wells#export-your-wells) |
 | Everything in an area you selected, or in a county | **Export** on the **Selected area** card or the county's card. See [Export an area or a county](#export-an-area-or-a-county) |
 | The wells of an operator, field or lease number you searched for | The search opens them on the [Record tab](/maps/data-panel#record-tab): **Export** there |
 | A land description | Right-click the map → **Copy**. See [Land and owners](/maps/records#land-and-owners) |
 | A scaled map sheet | [Print a map](/maps/printing): **Print**, on the right of the map → **Export PDF**, **Save PNG** or **Export GeoTIFF** |
 | A printable well report | [Well report](/tools/well-report): **Print** → **Save as PDF** |
 | A wellbore diagram | [Wellbore Builder](/tools/wellbore-builder#save-and-export): **File** → **PNG image** or **PDF** |
-| Your own layers | [My Data](/maps/my-data#work-with-a-layer): in the library, a layer's **More** menu has **Export GeoJSON** and **Export CSV**. Tick several layers and click **Export GeoJSON** for a GeoJSON of each |
+| Your own layers | [My data](/maps/my-data#work-with-a-layer): in the library, a layer's **More** menu has **Export GeoJSON** and **Export CSV**. Tick several layers and click **Export GeoJSON** for a GeoJSON of each |
 | What an alert matched | In the [Alerts](/maps/alerts#view-all-and-export) drawer, expand an alert and click **View all** → **Export CSV** |
 | Your properties (mineral owners) | [Owner Portal](/owners/overview#download-a-copy): **Download Report** and **Download CSV** on **Properties**, and **Download CSV** on **Valuation** |
-
 
 ## Print a selected area report
 

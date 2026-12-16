@@ -1,135 +1,102 @@
 ---
 title: "Filters & the map"
 sidebarTitle: "Filters & the map"
-description: "Choose which wells the map draws, combine a search with conditions, and save a filter to use again."
+description: "Find wells by place, operator or depth. Pause a condition or save the filter for later."
 ---
 
-Open **Filters** on the left side of the map. The number on its button tells you how many conditions are on, even with the card closed. **Filters** in a data table or on the Search tab opens the same card. Press <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>K</kbd> on Mac or <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>K</kbd> on Windows.
+Open **Filters** on the left or in a table. Changes apply immediately. The map shows matching wells, and the tables, search and [production in view](/maps/production-panel) follow the same filter.
 
-With a free account you can filter by record identity and location. A locked column or activity table needs a paid Maps plan. A saved condition marked **Kept, not applied** stays in the filter and does not narrow the map with your current access.
+**Missing a well?** Check the count on **Filters**. Press the eye beside a condition to pause it. Press again to restore it.
+
+<Frame>
+  <img src="/images/live-filters-tree.webp" width="455" alt="Filters opens on the left. Use Find a filter to look up a condition or open a group such as Location." />
+</Frame>
 
 ## Add a filter
 
-Sign in for this example. Suppose you want one operator’s wells at least 9,000 feet deep in Midland County, Texas.
+To find Pioneer wells at least 9,000 feet deep in Midland County, Texas, sign in and open **Filters**.
 
-1. Open **Location → County**. Find **Midland** and select the Texas county. Change the value pane from **On screen** to **All states** if the county is outside your view.
-2. Type `depth` in **Find a filter**. Choose **TD** under **Wells**. Type `9000` in **At least**, then press <kbd>Enter</kbd>. The filter updates as you type or finish the entry.
-3. Clear the words in **Find a filter**, then open **Operators → Name**. If Midland is off screen, select **All states** in the name pane. Type `pioneer` and select **PIONEER NATURAL RES. USA, INC.**. Read the sentence at the foot. It names the county, operator and minimum depth, including when you fold those branches. **Zoom to** frames off-screen matches when offered.
-4. Press the eye beside **TD**. The footer names the depth condition you set aside. The map can now also show that operator’s shallower wells in the county, so the count can rise. Press the eye again to restore the depth limit.
-5. Open the Wells table and switch to Leases. Look at the filter sentence again. The table now lists leases, and the map still uses all three conditions. To include a second county, use **Add another** under **County**. Wells in either county qualify if they also meet the operator and depth conditions.
+1. In **Location → County**, find and tick **Midland**. Choose **All states** if it’s outside your view.
+2. In **Operators → Name**, type `pioneer` and tick **PIONEER NATURAL RES. USA, INC.**
+3. Type `depth` in **Find a filter**. Open **Wells → TD**, enter `9000` in **At least** and press <kbd>Enter</kbd>.
 
 <Frame>
-  <img src="/images/live-filters-tree.webp" alt="Filters on the left rail opens one card. Map shows, Find a filter, and the Location branch appear above Wells, Leases, Operators, Fields and Saved filters." />
+  <img src="/images/live-filters-depth.webp" alt="Find a filter searches for depth. The TD range starts at 9,000 feet." />
 </Frame>
 
-<Frame>
-  <img src="/images/live-filters-depth.webp" alt="Finding depth opens the Wells TD panel. Its histogram and At least and At most boxes set the range in feet." />
-</Frame>
-
-**Find a filter** finds attributes by their words or units. Try `pool`, `parish` or `depth`. The box in an attribute’s value pane finds the actual names or values. On a narrow window the value pane takes the card’s place. Use **‹ Filters** to return to the tree.
-
-<Frame>
-  <img src="/images/live-filters-find.webp" alt="Typing depth in Find a filter shows Wells and its matching TD (total depth) row." />
-</Frame>
+Read the conditions and well count at the bottom. If the matches are off screen, choose **Zoom to**. To include shallower wells, pause **TD** with its eye.
 
 ### Choose values
 
-| What you want | What to do |
-|---|---|
-| One or more names or types | Tick each value. Alternatives under one **Is** condition are joined by *or*. On a name list that accepts partial text, type the part you know and press <kbd>Enter</kbd> to include every name containing it. |
-| Leave out several values | Choose **Is not** on a list that offers it, then tick each value to leave out. Records with none of the excluded values can match, including records missing that field. Location and the Operators and Fields **Name** lists select named records directly. |
-| Depth, production, or another number | Click a band in the distribution, or enter **At least**, **At most**, or both. Check the unit beside the value. |
-| A date or a yes/no value | Select a year or use **After** and **Before**. For a yes/no field, tick the answer you want. |
-| A missing measurement | Choose **No value on file** where offered. On a range, this replaces the bounds. A reported zero is a measurement. |
+**Find a filter** finds fields such as depth. Open a field to search its values. Choose **On screen** for nearby values or **All states** to look farther afield.
 
-Counts beside the values use the *other* conditions already on. The pane can count **On screen**, **All states**, or **In the results** when the current search covers that kind of record. Read the unit in the pane. For example, an operator name can show its number of wells. A note explains where a figure is available when states report different information.
+| To find | Choose |
+|---|---|
+| Either of two operators | Tick both under **Operators → Name**. Use **Add another** to reopen the list. |
+| An operator in one county | Choose the operator and the county. Wells must match both. |
+| Names containing a word | Where offered, type the word and press <kbd>Enter</kbd>. |
+| Everything except certain values | Choose **Is not** and tick the values to exclude. |
+| A range | Click a bar or enter **At least** or **At most**. For dates, use **After** or **Before**. |
+| Missing measurements | Choose **No value on file**. A reported zero counts as a value. |
+
+A lock identifies a paid feature. **Kept, not applied** means a saved condition is inactive with your current access.
 
 ### Location
 
-- **State** and **County** hold results to the places you select. If the state list shows only the first few, press **Show all** to see the rest. Choose more than one within the same branch to include either place.
-- **Land grid** lets you find and select a survey, abstract, block or section from the available land records. The filter follows the tract outline.
-- **Map area → Use the map as it is now** fixes the area to the current view. Pan elsewhere and the area stays put. **Show it** takes you back. Choose **Use the map as it is now** again to replace it.
+- **State** or **County** limits results to the places you tick.
+- **Land grid** follows the outline of a survey, abstract, block or section.
+- **Map area → Use the map as it is now** holds the visible bounds as you pan. **Show it** takes you back.
+- Under **Map area → Your areas**, tick a [selection](/maps/selection), saved area or [My data](/maps/my-data) layer. A well qualifies if its surface hole or lateral touches any chosen area. Hiding the layer or clearing the selection leaves the filter in place.
 
 <Frame>
-  <img src="/images/live-filters-map-area.webp" alt="Location’s Map area panel holds the current map view as a fixed condition. Use the map as it is now picks the area." />
+  <img src="/images/live-filters-map-area.webp" alt="Map area offers the current view and Your areas." />
 </Frame>
 
 ## The map follows your filters
 
-Under **Map shows**, choose **Only matches** to hide the other wells or **Highlight** to light the matching wells and dim the rest. The setting applies as you switch ordinary table tabs and after you close the tables. In the Midland example, switching to **Highlight** keeps the same operator, county and depth. The well count stays the same, and you can see the surrounding wells again.
+Location, Wells, Leases, Operators and Fields narrow the map. You can also press **Add filter** on a lease, operator, field, county or selected area card.
 
-<Tabs>
-  <Tab title="Only matches">
-    <Frame>
-      <img src="/images/live-midland-only-matches.webp" alt="Only matches shows Pioneer Natural Resources wells at least 9,000 feet deep in Midland County." />
-    </Frame>
-  </Tab>
-  <Tab title="Highlight">
-    <Frame>
-      <img src="/images/live-midland-highlight.webp" alt="Highlight marks the same matching wells while showing the surrounding wells at the same map scale." />
-    </Frame>
-  </Tab>
-</Tabs>
-
-**Wells**, **Leases**, **Operators** and **Fields** can all narrow the map. For example, choose **Operators → Name** and a minimum depth under **Wells** to see that operator’s wells that reach the depth. An operator, field, lease or county card’s **Add filter** brings its record into the same filter. Turn on **Active tracts** in Layers to [shade the tracts under matching producing wells](/maps/operator-field-layers). For a worked example outside Texas, [find an operator in Utah](/maps/operator-field-layers#find-an-operator-outside-texas).
-
-**Pads**, **Rigs**, **P-4 transfers**, **P-4 filings** and **Frac jobs** have conditions for their own lists. The **Wells** section of Layers follows the result, including permits, DUCs, logs, production spikes and Active tracts. **Places and land** stays drawn when you change the well filter. For permits, volumes and filing dates specific to injection, use **Filters → Injection wells**. [Work with Texas injection permits](/maps/injection-wells#find-the-wells-you-want).
-
-The table footer describes which conditions apply there. Check the value pane for data coverage. For example, only Texas fields have a discovery year on file.
+The **Wells** layers follow the filter, including permits, logs and [Active tracts](/maps/operator-field-layers). **Places and land** stays visible. [Injection wells](/maps/injection-wells) has its own layer and table. Conditions under Pads, Rigs, P-4s and Frac jobs narrow their own lists.
 
 <span id="one-tab-shapes-the-map-at-a-time" />
 
 ### List all rows or only rows in view
 
-In the table footer, **Table lists** switches between **In view** and **All**. The Search tab calls this choice **Search area**. It applies within the places you selected in **Location**. Ordinary tables follow the map as you pan. The Search tab holds the view at the time of your press. Press **In view** again after panning to search the new view. Use **Location → Map area** for a fixed boundary shared by the map and the lists.
+**Table lists → In view** follows the map as you pan. **All** includes off-screen matches. Both keep your filter.
+
+On the Search tab, **Search area → In view** holds the view you chose. Press **In view** again after panning to search the new area.
 
 ### Combine a search with the filter
 
-Run a [map search](/maps/search), then open **Filters**. The **Search** branch shows **Words** and **Looks in**. Pick **Operators** under **Looks in** if you want operator matches. In the Search tab you will see the selected result kinds and their counts.
+[Search](/maps/search) for `operator:canan`, then choose a county in **Location**. You’ll see matches in that county. To widen the search, pause the county with its eye.
 
-A structured search works here too. For example, search for `operator:canan`, then pick a county in **Location**. The map and results must meet both conditions. **In the results** in a value pane counts records found by that search. A county with no matching wells can give a count of zero. To run the search on its own while keeping the filter, choose **Search without them**. Clear its words to end the search.
-
-<Frame>
-  <img src="/images/live-filters-search.webp" alt="Filters keeps the search for pioneer and the chosen Operators result kind together under Search." />
-</Frame>
+In **Filters → Search**, **Looks in** limits the kinds of records searched. The **×** beside **Words** clears the search and keeps your other conditions.
 
 <span id="the-badge-on-the-map" />
 
 ### Pause, remove or clear
 
-Use the eye at the end of a line to set its conditions aside. The eye beside a branch pauses its conditions together. The values stay in the tree, marked **Off**. The sentence above the well count names what was set aside. Press the eye again to bring those conditions back. Use **×** beside one value to remove it permanently from the current filter.
-
-<Frame>
-  <img src="/images/live-filters-paused.webp" alt="The Map area condition is Off and still listed. The eye next to it turns the saved choice back on." />
-</Frame>
-
-<Frame>
-  <img src="/images/live-midland-depth-paused.webp" alt="With TD turned off, the map marks this operator’s wells throughout the same county, including wells below the previous cutoff in total depth." />
-</Frame>
-
-**Clear** at the top clears the filter, including paused conditions and search words. **Undo** brings them back.
+- Press the **eye** beside a field or group to pause it. **Off** means it’s saved for later.
+- Press **×** next to one value to remove it.
+- **Clear** removes all conditions, paused choices and search words. **Undo** restores them.
 
 ### Saved filters
 
-Sign in, build the conditions you want to keep, then press **Save filter** at the foot of the card. QuickScout saves it immediately under a name taken from the conditions. Open **Saved filters** to use it again, rename it or delete it. If you change a filter you restored, a dot marks it. **Update** keeps the changes under its name. Use **Save filter** for another copy. **Undo** is available after applying or deleting a saved filter.
+Sign in and choose **Save filter**. Open **Saved filters** to reuse, rename or delete it from any project. After editing a saved filter, choose **Update** to replace it or **Save filter** for a new copy.
 
-Saved filters follow your account across projects. They keep the table conditions and table search boxes, chosen records, well types and wellbore. Your current map search, **Map shows** choice, list scope and project-specific layers are separate. Older filters saved for a single table still restore that table’s conditions.
+Your current map search and **Table lists** choice stay separate.
 
 <span id="rows-that-are-hidden-until-you-ask" />
 <span id="wells-inside-your-own-areas" />
 
-If a project or My Data area is already narrowing your wells, its condition appears under **Wells**. You can take it off from there. The table’s own choices about additional rows, such as historic wells, can also affect its count.
+To filter by a list of API numbers, use [Import → Add filter](/maps/my-data#import-a-list-of-wells-or-a-tract-file).
 
 ### When the map can't follow
 
-Read the note at the foot of **Filters**. If the map can only show matches around the current view, zoom in or narrow the conditions. When every match is elsewhere, **Zoom to** frames them. While signed out, well type and wellbore can affect the map. Sign in for the other conditions and to save a filter.
+Read the message at the foot of **Filters**. Sign in if prompted. If the filter couldn’t load, press **Try again**. On phones, iPads and low-memory devices, zoom to level 10 for filtered wells.
 
-<Frame caption="In this signed-out example, purple marks the public search matches. The card keeps the chosen map area and asks you to sign in to apply it.">
-  <img src="/images/live-filters-highlight.webp" alt="Highlight is selected with the search for pioneer and a held map area. Public search matches are purple. The signed-out footer asks the reader to sign in to filter the map by area." />
-</Frame>
-
-On a phone the map shows the current filter in a line with **Clear**, followed by **Undo**. Use the desktop or iPad Filters card to edit the tree. On the light map used by phones, iPads and low-memory devices, **Only matches** takes effect on the detailed well map from zoom 10. **Highlight** can mark matches farther out.
+On a phone, **Clear** and **Undo** sit above the search box. Edit conditions on a computer or iPad. The keyboard shortcut is <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>K</kbd> on Mac or <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>K</kbd> on Windows.
 
 ## Show only your selection
 
-To inspect specific rows, tick them on the Wells table and choose **Show N on map**. Use the return button to leave that selection. A [Record tab](/maps/data-panel#record-tab) or [Selected area](/maps/selection) can also temporarily show its own wells. The ordinary Filters card keeps your conditions for your return.
+Tick rows in the Wells table and choose **Show N on map**. Use the return button to leave the selection. A [Record tab](/maps/data-panel#record-tab) or [Selected area](/maps/selection) can also show its own wells temporarily.

@@ -1,86 +1,57 @@
 ---
-title: "Analyze: charts, type curves & more"
-sidebarTitle: "Analyze"
-description: "Chart the rows in your table, build type curves, see who takes the oil and gas, and compare leases."
+title: "Charts and type curves"
+sidebarTitle: "Charts and type curves"
+description: "Chart filtered rows, compare production at the same age and open records from a chart."
 ---
 
-Open **View** in the data table's toolbar, then turn on **Charts and analysis**. The analysis panel opens above the rows, and works on whatever the table is listing: your active conditions and the **Table lists** choice in its footer.
-
-The panel has tabs. Which ones you see depends on the table:
-
-| Tab | On | What it does |
-|---|---|---|
-| [**Charts**](#charts) | Every table | Scatter, histogram, bar and box charts of the rows. |
-| [**Type curves**](#type-curves) | Wells, Leases | How the wells in the map's area perform over their first months. |
-| [**Midstream**](#midstream) | Leases | Who gathers the oil and who takes the gas, over the leases in view. |
-| [**Compare**](#compare-production) | Leases | Production of the leases you ticked, side by side. |
-| [**Production**](#operator-production) | Operators | Monthly production of the operators you ticked. |
-
-The panel and the tab you chose stay open when you switch tables. Close the panel with its **×** (**Close the analysis panel**), or turn off **Charts and analysis** under **View**.
-
-<Tip>
-  When the tables are narrow, the chart's controls sit in a band above the plot that scrolls. Widen the tables, or click **Full screen**, to have them beside it.
-</Tip>
+Choose **Tables**, open a table and click **Charts** beside **View**. The chart uses your filtered rows. Choose **Table lists → In view** to chart nearby records.
 
 ## Charts
 
 <Frame>
-  <img src="/images/live-chart.webp" alt="A scatter of lateral length against cumulative oil above the Wells table" />
+  <img src="/images/live-chart.webp" alt="The Charts button opens a chart above the Wells rows. Use the menu above the chart to change the question." />
 </Frame>
 
 ### Start from a recipe
 
-**Recipes** are ready-made charts. Click one to draw it.
+Open the menu above the chart. Its name tells you what you’re looking at.
 
-| Table | Recipes |
+| To see | Choose |
 |---|---|
-| **Wells** | *Lateral × cum oil*, *Cum oil by operator*, *TD distribution*, *GOR × W-10 gas*, *IP oil by profile*, *Alloc share × cum* |
-| **Leases** | *12-month trend*, *T12 oil × PV-10*, *NAV by operator*, *Decline distribution*, *Acres × NAV*, *Wells by district*, *Daily oil by reservoir* |
-| **Operators** | *Daily boe by operator*, *PV-10 by operator*, *Leases × daily boe*, *Here vs Texas* |
-| **Fields** | *RRC lifetime oil by field*, *Oil this year by field*, *RRC lifetime gas by field*, *Gas this year by field*, *How much the map can place*, *Lost oil by field*, *Older than the archive, by field*, *RRC lifetime × placed* |
-| **P-4** | *Leases acquired by buyer*, *Leases divested by seller*, *Transfer size distribution*, *Held months by era*, *Transfer size × oil today* (on **Filings**, the recipes look at whole filings) |
-| **Frac** | *Proppant intensity × 12-mo boe/kft*, *Same-bench spacing × 12-mo boe/kft*, *Proppant intensity by unit*, *Treatments through time*, *Treatments by pumper (inferred)*, *Treatments by operator*, *Lateral length distribution*, *Water × proppant intensity* |
-| **Pads** | *Detections by what was on record*, *Detections by county*, *The model's readings*, *Area distribution*, *Area by what was on record*, *Area × score* |
-| **Rigs** | *Sites by what we read*, *Sites by operator*, *Sites by county*, *Against the record*, *Peak signal distribution*, *Peak signal × wells on the pad* |
+| Who operates the most wells | **Wells → Wells by operator** |
+| How horizontal lengths have changed | **Wells → Horizontal laterals by year** |
+| Where production comes from | **Leases → Daily production by operator** or **Daily production by field** |
+| Which operators produce the most | **Operators → Daily boe by operator** |
+
+A ranked list groups smaller entries together. **Total** counts the whole set. On a tile chart, **Size by** changes what the tile areas represent.
 
 ### Build your own
 
-1. Pick a chart type from the menu under **Chart**, which reads your choice: **Scatter**, **Histogram**, **Bar by category**, **Box by category**, or **12-month production trend** (Leases only).
-2. Choose what to plot. A scatter has an **X axis** and a **Y axis**. A histogram has **Distribution of**. Bar and box charts have **Group by** and **Measure**.
-3. On a scatter, pick **Color by** to color the points. On a bar chart, pick an **Aggregate**: **Median**, **Average**, **Total** or **Count**.
-4. Turn on **Log Y** for wide ranges (**Log X** on bar charts), or **Selection only** to chart just your ticked rows. **Selection only** stays greyed out until you tick some.
+1. Open the chart menu and choose **Make your own chart…**.
+2. Pick a type. Try **Scatter** for two measurements or **Histogram** for one.
+3. Choose the axes or fields. For **Bar by category**, choose a group and an **Aggregate** such as **Count** or **Total**.
+4. To use just the rows you ticked, turn on **Selection only**.
 
-When more than 30,000 rows match, a scatter plots a random sample of 30,000 and says so under its title. On a table the QuickScout server answers, the sample is 5,000 rows. The server always answers **P-4** and **Frac**, and answers **Wells**, **Leases**, **Operators** and **Fields** while this device has no copy of their data; see [Map data on this device](/maps/offline#answer-from-the-server-instead).
+Your chart comes back after a reload. Click **Charts** again to close it.
 
 ### Select from the chart
 
-- On a scatter, **drag** to select points, or click a point to open that row.
-- On a histogram, bar or box chart, click a bar or box to select its rows.
-- Hover a point or a bar to highlight those rows on the map.
+- Point at a mark to locate its records on the map. Click a dot to open its record.
+- Click a ranked row, bar or box to select its records. Drag a rectangle on a scatter chart to select a range.
+- Check the selected count, then use the [selection bar](/maps/data-panel#select-rows) to show or export those rows.
 
-Selections from a chart work like ticked rows, so you can [export](/maps/exports#shortcuts-for-ticked-rows) them from any tab. **Show on map**, at the top of the chart, shows only the selected rows on the map, or the rows charted when nothing is selected. It stays pressed while it's on; click it again to put the rest back. **Clear *N* selected** drops the selection.
-
-A chart selects at most 10,000 rows (4,999 on a table the server answers). If more match, only the first ones are selected; narrow the view first.
+If only a sample of dots is drawn, a drag still checks all matching rows. Narrow the filter if the selection hits a limit.
 
 ## Type curves
 
-For the Texas place card’s separate **How wells here produce** view, open the place card on the map. Choose horizontal or vertical wells and a one-, two- or five-year window. Its P10, P50 and P90 lines compare the same group throughout the window. The shaded band appears with ten or more qualifying leases. With five to nine, you see the middle line and each lease’s own line. A smaller group shows its count.
+To compare wells at the same age, open **Wells** or **Leases**, then **Charts → Type curves**. The comparison uses leases in the map view that match your filter.
 
-**Type curves** shows how the wells in the map's area perform: cumulative production (or rate) against months online. Pan the map to change the area.
+1. Open the current curve settings. Pick **Horizontal** or **Vertical**, a stream and **Cumulative** or **Rate**. For horizontals, choose **Per well** or **Per 1,000 ft**.
+2. Use **Narrow** for first production year, lateral length, landing depth, reservoir or operator. **Split by** compares groups such as operators or states.
+3. Read **P50** for the middle value at each age. Check the footer for records left out.
+4. To compare specific records, tick up to eight wells or leases and choose **Lay over**.
 
-The controls down the side:
-
-- **Wells**: **Horizontal** or **Vertical**.
-- **Stream · curve**: **Oil**, **Gas** or **boe**, as **Cumulative** or **Rate**.
-- **Normalize** (horizontal wells): **Per 1,000 ft** of lateral, or **Per well**.
-- **Leases**: **Single-well**, **Steady** or **All**. Because the RRC reports oil by lease, single-well leases give the cleanest per-well curve.
-- **Split by**: **Operator**, **Vintage**, **Reservoir**, **Lateral length**, **Landing depth**, **State** or **No split**.
-- **Tighten the cohort**: narrow by **First production** year, **Lateral per well**, **Landing depth (TVD)** (click a bar on the histogram; <kbd>Shift</kbd>-click to widen), **Reservoir** or **Operator**.
-- **Compare**: tick up to 8 wells or leases in the table, then **Lay over *N* ticked wells** (or leases) to draw them over the curve. Each says how it ranks, for example *beats 72% of 310 comparable leases at 12 months*. **Reset every setting** starts over.
-
-For an area that crosses a state line, read the footer for the leases, wells or reporting units included from each state. **Split by → State** draws their curves separately. If a comparison cannot place a selected record on the curve, its state and reason appear beside the comparison.
-
-The headline tiles give the P50 (with the mean underneath) at 6, 12, 24 and 36 months, and an Arps **EUR** with its b-factor and initial decline. **By ‹split›** lists each group's 12-month P50; click a row to draw its line. The footer says what was **Left out** and why.
+For Texas oil, **Single-well** avoids splitting lease production among several wells. To see the calendar months when new wells added production, use [Production in view](/maps/production-panel).
 
 ## Midstream
 
@@ -102,9 +73,7 @@ On Leases, tick up to 12 leases and click **Compare production** in the selectio
 
 With more than 12 ticked, the first 12 in your sort are charted. Close the tab with its **×**.
 
-<Note>
-  This **Compare** belongs to Analyze and charts only ticked leases. It isn't the compare tray at the foot of the map, or the **Compare** tab beside your tables, which set wells, leases, fields, operators and selected areas side by side with their facts. To use those, click **Add to compare** in the selection bar instead. See [Compare](/maps/compare).
-</Note>
+Use **Add to compare** for a [side-by-side comparison](/maps/compare) that stays in the tray.
 
 ## Operator production
 

@@ -19,7 +19,7 @@ The data tables sit beside the map. Sign in for Wells, Leases, Operators and Fie
 | Tab | What it shows |
 |---|---|
 | **Wells** | One row per well. Historic wells can share an API number, so an API may appear more than once. |
-| **Leases** | One row per lease, property or reporting unit in states that file them. In Texas, use its district and lease number. |
+| **Leases** | One row per lease, property or reporting unit. Use **State** to tell filings apart. |
 | **Operators** | Operators and their production within the chosen scope, grouped by state. See [Operators & Fields](/maps/operators-fields#operators). |
 | **Fields** | Fields and pools where the states report them. Texas rows include RRC lifetime totals and the share the map can place. See [Operators & Fields](/maps/operators-fields#fields). |
 | **P-4** | Operator transfers. Choose **Transfers** or **Filings** under **View**. |
@@ -27,7 +27,7 @@ The data tables sit beside the map. Sign in for Wells, Leases, Operators and Fie
 | **Pads** | New ground detected from satellite imagery. |
 | **Rigs** | Sites watched by radar for rigs and frac spreads. |
 | **Injection wells** | Texas wells with an active injection permit. Compare volumes, permit limits, integrity tests and filing dates. [Injection and disposal](/maps/injection-wells). |
-| **My wells** | The wells you and your team have corrected or added in [My Wells](/maps/my-wells). Open it from **Open the grid →** under *My wells* in My Data, **Open the grid** on the **Layers** card, or **My wells table** in the well editor. |
+| **My wells** | The wells you and your team have corrected or added in [My Wells](/maps/my-wells). Open it from **Open the grid →** under *My wells* in My data, **Open the grid** on the **Layers** card, or **My wells table** in the well editor. |
 | Search | What your search found, on the **Search** tab. See [Search results](/maps/search-results). |
 | Record | One record's wells, leases or P-4 transfers, or everything inside an area you selected, on a tab named after it. See [The Record tab](#record-tab). |
 | **Compare** | The records in your compare tray, side by side. See [Compare](/maps/compare). |
@@ -42,7 +42,7 @@ Four tabs come and go: the Search tab, the Record tab, **Compare** and **Log**. 
 
 Use **More** to open another table. In the same picker, **Customize tabs** lets you choose the tables kept in the bar and reorder them with the move controls or by dragging. At least one table stays in the bar. These choices are remembered for your account and project.
 
-**My wells** joins the tables when opened from My Data, the Layers card or the well editor. Search, Record, Compare and Log are temporary tabs for your current work.
+**My wells** joins the tables when opened from My data, the Layers card or the well editor. Search, Record, Compare and Log are temporary tabs for your current work.
 
 ## The Record tab
 
@@ -81,7 +81,7 @@ One record at a time: opening another record's rows replaces the one on the tab.
 The top row holds table tabs, **More**, **Full screen** / **Show map**, and **Close the tables**. The toolbar below belongs to the table you are reading.
 
 <Frame>
-  <img src="/images/live-data-toolbar.webp" width="820" alt="The table toolbar keeps Filters, Sort, View and Export together; 1 opens View settings." />
+  <img src="/images/live-data-toolbar.webp" width="820" alt="The table toolbar has Filters, Sort, View, Charts and Export." />
 </Frame>
 
 ## The toolbar
@@ -89,10 +89,21 @@ The top row holds table tabs, **More**, **Full screen** / **Show map**, and **Cl
 - The filter box searches the table's columns. Several words must all match; quotation marks keep a phrase together. The Search tab has its own controls instead.
 - **Filters** opens the same card as the left rail. Its count includes the active map and table conditions. See [Filters & the map](/maps/filters).
 - **Sort** orders the rows by a column, or by distance where available.
-- **View** holds row type, analysis, column choices and row height. Choose a ready-made view or select individual columns; use **Charts and analysis** there for charts and type curves.
+- **View** changes row type, height and columns.
+- **Charts** opens [charts and type curves](/maps/charts) above the rows.
 - **Export** downloads the rows you are reading. See [Export data](/maps/exports#export-from-the-data-tables).
 
 On P-4, choose Transfers or Filings under **View**. Its transfer window narrows dates, and **Counties** identifies where transfers occurred; use the county filter for an exact county match.
+
+### Choose columns
+
+Open **View**. Choose a preset under **Columns** or use **Find a column**. Tick a column or an entire group. A dash means only part of that group is visible.
+
+**Filled in view** shows the percentage of rows with a value. **Hide all** keeps the column that identifies each row. **Show all** restores all available columns.
+
+<Frame>
+  <img src="/images/live-column-picker.webp" width="410" alt="View lets you find a column, tick a group or see how many rows have a value." />
+</Frame>
 
 ### Column headers
 
@@ -102,13 +113,9 @@ On P-4, choose Transfers or Filings under **View**. Its transfer window narrows 
 
 ## The footer
 
-After the row count, **Table lists → In view / All** changes which records the table lists. It leaves the map’s conditions in place. The footer tells you which rows you're seeing (for example *1–50 of 12,345 wells*) and which filters are on. Click the filter summary to edit them.
+**Table lists → In view** follows the map. **All** includes matches outside the view. Both keep your [Filters](/maps/filters). Use the toolbar to change them.
 
-On the right, a stamp shows the date of the data the table is reading. Click it to open **Map data**, which says what's stored on this device and fixes downloads that are stuck. A dot on the stamp means something there needs attention. See [Map data on this device](/maps/offline).
-
-Exports report here too: while a file is written, and when it's done. A big file is written in batches, and the footer counts them off with **Cancel**. Downloads report here as well, with **Stop**.
-
-Signed in, you can open a record, sort the main record lists and choose values in Filters while map data is still downloading. These actions normally use the server even when this device has a copy. A local copy can answer supported questions if the server is unavailable. Charts can use the downloaded data. [Map data on this device](/maps/offline).
+The footer shows the row count, update date and export progress. Maps handles [data downloads](/maps/offline) automatically.
 
 ## Open a row
 
@@ -126,28 +133,21 @@ The **Tables** handle shows and hides the tables. It doesn't close a card: with 
 
 Hover a row and the map marks it in amber with a pulsing pin: a well's path, a lease's outline and wells, a field's leases. The map doesn't move.
 
-When that spot is out of sight, off the screen or under the tables or a card, a chip at the edge of the map points to it, with the row's name and how far away it is. Click the chip to move the map there. While a card is open, its row keeps its chip, so you can always find the record you're reading.
-
-<Frame>
-  <img src="/images/live-table-hover.webp" alt="A lease row points to its location on the map; the table and map keep the same selection." />
-</Frame>
+If a record is off screen or behind a panel, click its name at the edge of the map to go there.
 
 ## Select rows
 
-Tick the checkboxes to select rows. <kbd>Shift</kbd>-click selects a run of rows. The checkbox in the header selects every row in the view (**Select all *N* wells in this view**).
+Tick a box beside a row. <kbd>Shift</kbd>-click to select a range. Tick the header box, then choose **Select all** with the count to include every match.
 
-A bar opens under the rows, just above the footer, so ticking a row never moves the table. When space is short, **More actions** holds the actions beside **Export CSV**. What it offers depends on the tab:
+The selection bar appears below the rows. Check **More actions** if space is tight.
 
-| Tab | Actions |
+| To do this | Choose |
 |---|---|
-| **Wells** | **Show N on map**, **Export CSV**, **Add to watchlist**, **Add to compare**, **Edit** (one well) or **Edit together**, **Copy APIs** |
-| **Leases** | One row per lease, property or reporting unit in states that file them. In Texas, use its district and lease number. |
-| **Operators** | Operators and their production within the chosen scope, grouped by state. See [Operators & Fields](/maps/operators-fields#operators). |
-| **Fields** | Fields and pools where the states report them. Texas rows include RRC lifetime totals and the share the map can place. See [Operators & Fields](/maps/operators-fields#fields). |
-| **P-4** | **Export CSV**, **Copy filing ids** |
-| **Frac** | **Export CSV**, **Copy disclosure ids** |
-| **Pads** | **Export CSV**, **Copy detection ids** |
-| **Rigs** | **Export CSV**, **Copy site ids**, **Copy APIs** |
+| See the selected wells | **Show N on map** |
+| Download selected rows | **Export CSV** |
+| Follow records in a project | **Add to watchlist** |
+| Chart up to 12 leases together | [Compare production](/maps/charts#compare-production) |
+| Chart selected operators | [Chart production](/maps/charts#operator-production) |
 
 **Clear**, at the end of the bar, unticks everything.
 
@@ -161,6 +161,5 @@ A bar opens under the rows, just above the footer, so ticking a row never moves 
 <Note>
   **Add to watchlist**, **Add to project scope**, **New project from these** and **Add to deal draft** are Maps actions for paid plans. Choose a project first for its watchlist or scope.
 </Note>
-
 
 On Wells, if the map is showing only certain wells and you pan away from all of them, the footer offers **Fly back to them**.

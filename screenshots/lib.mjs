@@ -360,7 +360,7 @@ export const H = {
     navProject: '[data-help="nav.project"]',
     navLogo: '[data-help="nav.logo"]',
     search: 'input[role="combobox"][aria-label="Search the map"]',
-    place: '[data-cb-place-toggle]',
+    place: '[data-cb-place-toggle][aria-expanded]:not([aria-label="Mini map"])',
     layers: '[data-help="rail.layers"]',
     filters: '[data-help="nav.filters"]',
     settings: '[data-help="rail.settings"]',

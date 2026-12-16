@@ -6,16 +6,14 @@ description: "Read what a search found, drill into an operator, field or lease, 
 
 Run a [map search](/maps/search), then choose **All results** at the foot of the search box. The Search tab opens beside the map. If the tables were already open, running the search brings up this tab directly. Sign in to see the full results.
 
-<Frame>
-  <img src="/images/live-search-field-results.webp" alt="After Enter, results for pioneer stay below the search field. All results opens the full Search tab." />
-</Frame>
-
 ## The heading
 
-The heading shows your search words and the area where they matched. A best result is marked **Best match**. A breadcrumb shows the way back after you drill into a record. Use **Search area → In view / All** in the footer to change where this list looks. **In view** takes the current view at the press. After a pan, press it again to search the new view.
+The heading shows your words and where they matched. **Best match** marks the leading result.
 
-<Frame caption="The results are in Midland County and inside the map view held when In view was pressed.">
-  <img src="/images/live-search-tab-scope.webp" alt="The Search tab lists Pioneer results in Midland County, Texas and the map area you searched. In view is selected in its Search area footer." />
+In the footer, **Search area → In view** searches the current view. After panning, press **In view** again. **All** includes off-screen matches within your filter.
+
+<Frame>
+  <img src="/images/live-search-tab-scope.webp" alt="Search results for Pioneer, limited to the map area you searched with In view in the footer." />
 </Frame>
 
 ## Type tabs
@@ -34,7 +32,7 @@ Each type is one list. With **Best match** sorting, records named for your words
 
 Fields and operators use the same list layout. A field can match through its leases, even when its own name differs from your words.
 
-**Exact matches only** keeps records named for your search words. It is a name restriction, not a promise that every other detail is identical. The control does not narrow the members of a record you have drilled into.
+**Exact matches only** keeps records named for your search words. It leaves the rows inside each record unchanged.
 
 ## What a row shows
 
@@ -57,7 +55,7 @@ Rows also work from the keyboard. Reach one with <kbd>Tab</kbd>, then <kbd>Enter
 
 ## Narrow the results
 
-Press **Filters** in the Search tab to open the map’s Filters card. For example, search for `operator:canan`, open **Location → County** and choose a county. The wells must meet the operator and county conditions together. The footer of the card reads the filter back in words. Choose **Search without them** to see the results for the search on its own.
+Open **Filters**. For example, search for `operator:canan`, then choose **Location → County**. Both conditions apply. Press the eye beside **County** to search beyond it.
 
 In **Search → Looks in**, choose the kinds of records to list. Choose **In the results** in a value pane to count values within the current search. A list of your wells and a list of your leases can have different counts for the same county. See [Combine a search with the filter](/maps/filters#combine-a-search-with-the-filter).
 
@@ -70,7 +68,7 @@ In **Search → Looks in**, choose the kinds of records to list. Choose **In the
 1. Search for a lease or operator name, choose **All results**, then open **Leases**.
 2. Open **Filters → Location → Map area** and press **Use the map as it is now** to hold the search and map to those bounds. To keep just one county, use **County** instead.
 3. Under **Leases**, choose a daily production measure and set **At least** to your target. Close the card and choose **Sort** to rank the leases by production.
-4. Use **Zoom to all** to frame what the search found. Change **Map shows** in Filters to switch between **Only matches** and **Highlight**.
+4. Choose **Zoom to all** to frame the matches.
 
 ## Sort
 
@@ -89,14 +87,14 @@ Every type tab is one ranked list. On **All**, each section previews its results
 
 ## On the map
 
-The current Filters card controls how search matches appear alongside other conditions. **Only matches** hides wells outside the combined filter. **Highlight** lights the matching wells against a dimmed map. When you set the search apart, its own marks show where it found wells.
+The map shows wells that match the search and your active conditions. Change either in [Filters](/maps/filters).
 
 The Search footer includes **Show only these on map** for a set the map can isolate and **Zoom to all** to frame the results. If the set is too large to draw, the footer tells you. Narrow it by location or another condition.
 
 ### The map and the list point to each other
 
 - Hover a row, or reach it with <kbd>Tab</kbd>, and its record lights up on the map. A lease's outline and wells, or a well's path, light in amber with a pin; an operator's or field's own wells light among the matches.
-- When a lease or well is out of sight, a chip at the edge of the map points to it, with its name and how far away it is. Click the chip to go there.
+- If a lease or well is hidden, click its name at the edge of the map to go there.
 - Open a record's card from the map, and its row lights up in the list and scrolls into view.
 
 ## Add to compare
@@ -105,10 +103,10 @@ Hover a row and click **Compare** at its right end, or press <kbd>c</kbd> on a r
 
 ## While map data downloads
 
-The search asks the server while your tables download. You can start on a new device without waiting for a wells file or building a search index. If a group cannot be read, check its message. The full results and wells require sign-in. See [Map data on this device](/maps/offline) for the tables’ own download controls.
+Search works while map layers load. Sign in for well matches and full results. [Map data on this device](/maps/offline).
 
 ## Troubleshooting
 
-- **There are no matches.** Check the spelling, the states you search, **Search area**, and the current **Filters**. Try **Search without them** or pause one condition with its eye to see which choice narrowed the search.
+- **No matches?** Check spelling, selected states and **Search area**. Pause filters one at a time with the eye.
 - **A result kind is missing.** Check **Search → Looks in**. Structured terms search only the kinds they can match.
 - **The map cannot mark every result.** Narrow the search to a county or a smaller area and read the note in the footer.

@@ -1,49 +1,37 @@
 ---
 title: "Record cards"
 sidebarTitle: "Record cards"
-description: "What opens when you click a well, lease, operator, field or county, what each card shows, and what still opens in the drawer."
+description: "Open a record, locate a well, compare survey calls and trace a lease’s production and ownership history."
 ---
 
-Click a well, lease, operator or field, and its card opens: one panel with what QuickScout has on that record. Counties have cards too. The card is the same whether you opened it from the map, a popup, search, the data tables or **Recents**.
+Click a well and choose **View well**, or pick a record in search, a table or **Recents**.
 
 <Note>
   Sign in to open a record from the map, search, Recents or the data tables. A free account can read identity, location, depths and current rate where filed. Texas and New Mexico also offer a production line. Monthly figures, lifetime totals, wellbore details, inspections and exports need a paid Maps plan. [Plans & access](/get-started/plans).
 </Note>
 
 <Frame>
-  <img src="/images/live-well-card.webp" alt="A well record card beside the map, with its operator, field and record actions." />
+  <img src="/images/live-well-card.webp" width="450" alt="Well card with Send at the top right and Zoom to below the API number." />
 </Frame>
-
-To find a record by name and open its card, follow [Find a record and open its card](/maps/search#find-a-record).
 
 ## Open a record
 
-- **Click it on the map.** A well, permit or completion shows its popup first. Click **View well** in the popup: the popup closes and the well's card opens. A production spike opens a popup with **View lease** or **View well**. A lease footprint opens the lease. An operator's or field's outline opens its card.
-- **From a well's popup.** Besides **View well**, the operator, lease and field names in the popup open their cards, and the county beside the API opens the county's.
-- **From search.** Every lease, well, field and operator in the search panel opens its card. See [Search](/maps/search).
-- **From the data tables.** Click a row. See [Row cards](/maps/row-cards).
-- **From Recents.** **Recents**, on the left rail, lists the records you’ve looked at with your account. A card you stay on for a second or more is added to it.
-
-Other places open cards too: the [compare tray](/maps/compare), the **Production** panel opened from the place card, and the links inside another card.
-
-<Note>
-  With **Settings** → **WELL POPUP** set to **On hover**, a well's popup shows as you point at the well, and clicking the well opens its card.
-</Note>
+- Choose a [search result](/maps/search#find-a-record), a [table row](/maps/row-cards) or a record in **Recents**.
+- Click a well, permit or completion and choose **View well**. With **Settings → Well popup → On hover**, clicking opens the card directly.
+- Click a name in a well popup to open its operator, lease, field or county. Click a lease footprint or an operator or field outline to open its card.
 
 ## Where the card opens
 
-With the data tables open, the card stands against them. With the tables shut, it floats at the right of the map. Opening or shutting the tables leaves the card where it is, and clicking the map doesn't close it.
+Cards open on the right, beside the tables. To move them, choose [Settings → Record cards → Left](/maps/settings#record-cards).
 
-You can have cards open on the left instead, where records used to open:
+## Send a record
 
-1. Click **Settings**, the gear on the right side of the map.
-2. Under **RECORD CARDS**, pick **Left** (*Where the drawer was*). **Right** (*Beside the tables*) is where cards open at first.
+Sign in and open a well, lease, operator, field or county. Click **Send** beside **×**.
 
-A card on the left takes turns with the drawer: whichever you opened last is in front, and the other waits behind it until you close the front one. Your choice is saved with your account and applies in every project.
+- **Copy link** puts the map link on your clipboard.
+- To email it, pick a teammate or enter an email address, add an optional note and click **Send**.
 
-<Frame>
-  <img src="/images/card-side-setting.webp" alt="The Settings card open from the right side of the map, with its Record cards section: Right, beside the tables, and Left, where the drawer was" />
-</Frame>
+Each person sees what their own plan allows. To send a PDF instead, [email a map](/maps/printing#email-a-map).
 
 ## What every card shows
 
@@ -81,18 +69,7 @@ Opening a record from anywhere else starts afresh. Point at the arrows or the **
 
 ## While a record is read
 
-Most cards fill in at once. When one takes longer, on a slow connection or while the map's data is still downloading to this computer, the card shows the record's name and grey placeholders where its contents will go. The line at the bottom says what it's waiting for, for example *Reading — the lease file is still downloading to this device · 42% · about 3 min left*.
-
-If the record can't be read, the card says why:
-
-| The card says | What to do |
-|---|---|
-| *Not in the wells file* (or the lease or field file) | The record isn't in the current data. Try searching for it by name or number. |
-| *The lease file is not on this device* | Its download was stopped. Click **Download**. |
-| *The lease file could not be downloaded* | Click **Try again**. |
-| *This lease could not be read* | Click **Try again**. |
-
-**×** or <kbd>Esc</kbd> closes the placeholder. To see what's stored on this computer, see [Map data on this device](/maps/offline).
+If a record won’t open, check your connection and press **Try again** if offered. **×** or <kbd>Esc</kbd> closes the card. [Troubleshoot map data](/maps/offline#map-data).
 
 ## Synopsis
 
@@ -147,7 +124,7 @@ The **Overview** layout has:
 
 A gas well leads with its gas: its figures put gas first, and **Latest test** shows its G-10.
 
-The well card has no production chart. The well's own volumes are in **Allocated totals**, and month by month in **Monthly volumes**; **Leases** has its leases' totals. For a chart, open the lease's card.
+For Texas wells, read **Allocated totals** or **Monthly volumes**. Open the lease for its production chart. Other states may report production directly on the well card.
 
 <Note>
   The RRC reports oil by lease, so a well's share of its lease's oil is an **estimate**, split from well tests. The note under **Allocated totals** says how this well's share was worked out.
@@ -169,9 +146,13 @@ Their buttons are the same as a producing well's. Each kind keeps its own arrang
 
 ### Where the well is
 
-While a well's card is open, the well is marked in amber on the map at every zoom, with a pin naming it. A horizontal's bore is traced in amber too. If the well is off screen, or behind the drawer, the tables or the card, a chip at the edge of the map points to it and says how far away it is. Click the pin or the chip to fly to the well.
+Click the well’s pin or its name at the map edge to zoom to it. **Highlight** switches the amber marking on or off.
 
-**Highlight**, on the card's id line, turns this marking off, and on again, for every well card.
+### Check Texas survey calls
+
+In the well card’s **Location** section, compare **Survey lines** (filed distances) with **Measured** (distances from the mapped surface hole).
+
+**Off its calls** shows the gap between the mapped spot and the position implied by the filing. **Calls from** identifies the survey. Where available, turn on **Show on map** to see filed lines in red and measured distances in blue.
 
 ### Site
 
@@ -207,11 +188,12 @@ The Texas lease card is made of blocks you can rearrange. Its **Overview** layou
 
 - **Totals**: its bores, then oil and gas to date, per day now and over the last 12 months.
 - **Production**: the lease's whole life, month by month. Expand it to open the [decline workbench](/maps/row-cards#decline-workbench).
-- **Lease record**: field, county, type, footprint and the RRC's own figures. **Export**, at its foot, downloads the lease's production or its wells. See [Export one lease](/maps/exports#export-one-lease).
-- **Valuation & EUR**, with **Full valuation** for the full report: decline, cash flow and assumptions.
+- **Lease record**: field, county, type, footprint and the RRC's own figures. Choose **Production** or **Wells** at the bottom to download a file. See [Export one lease](/maps/exports#export-one-lease).
+- Expand **Valuation & EUR** to compare value, cash flow, reserves and range. **Print report** opens a new tab. [Print or export a valuation](/maps/exports#valuation-and-cash-flow).
 - **Wells on lease**: every bore, with its status, test and share. Click one to open its card.
-- **Related leases**, below **Wells on lease**: other leases its wells have belonged to, what each produced, and the combined total.
-- **Filings & events** and **Operator history**. Click an operator in the history to open its card.
+- Expand **Related leases** to compare production across leases that shared wells. Choose **Each month** or **Cumulative**. The dashed line marks this lease’s first month.
+- Expand **Filings & events** for **Every filing** or **By well**.
+- Expand **Operator history** to compare production by operator, open a P-4 transfer or see **Purchasers**.
 - **Production forecast**.
 - **Mineral owners**: the county appraisal roll for the lease.
 - **Synopsis**, at the foot. See [Synopsis](#synopsis).
@@ -231,7 +213,7 @@ While a lease's card is open, its wells stay lit on the map.
 Open an operator from a well's popup, search, the operator's name on a well's or lease's card, or the [Operators table](/maps/operators-fields#operators).
 
 - **Zoom to** flies the map to where the operator works now: its live leases.
-- **Show on map** opens the operator's map settings. Its switch draws the operator on the map while its card is open, and is on at first. Under it, **Wells**, **Polygons** (its leasehold) and **Dim the rest of the map** choose what's drawn.
+- **Show on map** toggles the operator’s marks. Use the arrow beside it to choose wells, polygons or dimming.
 - **Add filter** adds this operator to the filter shared by the map and tables. Click it again to remove it. See [Operator and field acreage](/maps/operator-field-layers).
 - **Show leases** and **Show wells** list every one of the operator's leases or wells in a tab of their own beside the card. Your own tabs and their filters stay as they are. See [The Record tab](/maps/data-panel#record-tab).
 - **Compare** puts the operator in the [compare tray](/maps/compare).
@@ -245,7 +227,7 @@ For a Texas operator, the card covers its whole Texas record, including **Totals
 Open a field from a well's popup, search, the field's name on a well's or lease's card, or the [Fields table](/maps/operators-fields#fields). Where a field's outline is on the map, click it.
 
 - **Zoom to** flies the map to the field's wells.
-- **Show on map** opens the field's map settings. Its switch draws the field while its card is open, and is on at first. **Oil**, **Gas** or **boe** sets what the wells are sized by and the labels say. **Wells**, and **Polygons** (the survey tracts the field sits on and, zoomed in, its leases' outlines), each have **Show** and **Labels**.
+- **Show on map** toggles the field’s marks. The arrow beside it opens settings for oil, gas, boe, wells, polygons and labels.
 - **Add filter** keeps the field as a map and table condition after its card closes. Find it under **Fields** in the shared Filters card.
 - **Show leases** and **Show wells** list the field's leases or wells in a tab of their own. See [The Record tab](/maps/data-panel#record-tab).
 - **Compare** puts the field in the [compare tray](/maps/compare).
@@ -255,6 +237,12 @@ The Copy icon beside the field number copies it.
 Its blocks are **Totals**, **Production**, **By lease**, **On the map**, **Record** and **Operators**, then **Coverage** for an older field the map can't fully place, and **Synopsis** at the foot. See [The field card](/maps/operators-fields#the-field-card).
 
 ## Counties
+
+Below zoom 9, click an empty spot on the map. The popup shows monthly oil and gas where available. Choose **View county** for its record, **Zoom to** for its boundary or **Add filter** to narrow the map and tables.
+
+<Frame>
+  <img src="/images/live-county-popup.webp" width="445" alt="The county popup shows oil and gas by month, with View county, Zoom to and Add filter." />
+</Frame>
 
 County cards follow their state’s available records. **Add filter**, where offered, holds the map and tables to this county. A Texas county’s card shows what it produces, what's being drilled there, and who is busy in it. To open one:
 

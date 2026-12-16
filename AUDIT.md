@@ -2,6 +2,30 @@
 
 Maintainer record, excluded from publishing by `.mintignore`.
 
+## December 16, 2026 · 4.1.0
+
+[Production health](https://quickscout.io/api/health) and the Playwright runs reported `15df504`. Reviewed Strawn from `cc6818f` through that build. The 31 edited pages keep their paths and existing section anchors.
+
+| Reader task | Checked in Strawn |
+|---|---|
+| Find a well, pause a condition, filter by an area or import a long API list | Filters, Location, search results and footer, project menu, Import and the table and map filter readers |
+| Chart matching rows, compare wells at the same age or change columns | Tables toolbar, View, Charts and Type curves |
+| Check production by start year, change counties or adjust the map | Place card, Production panel, mini map, Settings, Wells and the label editor |
+| Copy an API, check survey calls or review a lease or operator | Well menu, county popup, record cards, expanded history, filings, deals, production and valuation blocks |
+| Email a record or sheet, export a lease, find a file or ask with purchased credits | Send, Print map, lease header exports, Files, Ask, SMS instructions and billing |
+
+### Screenshots and publication
+
+Captured and reviewed 24 images from the deployed app. The production walkthroughs block workspace access and unrecognized writes. No email was sent and no credits were spent. The Enterprise guide stays text-only. Public pricing shows plan names and prices.
+
+The Layers capture ends after Wells. The lease export example shows the two buttons alone. Three older lease images exposed a bench row or part of a value. They stay in the repository with the archived screenshots. Only images used in current public guides pass the publication list in `.mintignore`.
+
+### Verification
+
+Mintlify validation and internal link checks passed. The screenshot tests and complete capture check passed. In a clean local preview, all 106 allowed image URLs returned the reviewed files, all 190 other WebP URLs returned 404 and all 15 retired guide paths redirected correctly. Checked the 46 public pages at 1440 and 390 pixels in both themes. Reviewed the label report against the deployed source. Example values, generated labels and browser print commands can fall outside a literal source search.
+
+Before documenting the next build, recheck Watchlist email frequency, additional import formats, satellite monitoring, range sliders, name searches outside the view and filtering from checked rows. Those local changes were outside this deployed revision.
+
 ## December 7, 2026 · 4.1.0
 
 QuickScout’s production health endpoint and screenshot runs reported **4.1.0, `cc6818f`**. This review begins at the preceding help audit’s app revision, `ab4e52b`. The release list, deployed controls and Strawn at the production revision were used to distinguish shipped features from work in progress. [App health](https://quickscout.io/api/health)

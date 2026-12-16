@@ -1,34 +1,32 @@
 ---
 title: "Production in view"
 sidebarTitle: "Production in view"
-description: "See what the leases in the map view produce: the area's totals, how its wells perform with age, and every lease, operator and field ranked, with a CSV export."
+description: "Read production by start year, see which leases contribute most and export the list."
 ---
 
-Click the place name or pin at the top of Maps. With a paid Maps plan, the first row lets you choose **Oil**, **Gas** or **BOE**, **Horizontal** or **Vertical**, and **1 yr**, **2 yr** or **5 yr**. Read the middle well’s cumulative production at the end of the line. Point at a month for its figures.
+Click the **place name** at the top of Maps. The chart shows daily production for each month in boe/d. Each band groups wells by when they first produced. Newer wells are at the top.
 
-The band runs from P10 to P90, with P50 as the middle line. It follows records old enough to reach the whole window. A stopped record keeps its final total. In Texas the chart estimates per-well production from a lease’s volume and reported well count. Where another state reports by well, the curve uses well records. A band needs at least ten qualifying records. With five to nine, the chart shows their individual lines and the middle line.
-
-<Frame>
-  <img src="/images/live-place-curves.webp" width="408" alt="How wells here produce shows the middle well and the band containing eight in ten wells. Well type and time on production set the comparison." />
-</Frame>
-
-For rates and the ranked lists, choose **All production in view**, or **All** with the count beside **Leases in view, counted whole**. The resulting panel follows the map as you pan or zoom.
-
-The area total and record names are available without a paid plan. Rates for individual rows, the production curves and the CSV export come with a paid Maps plan.
+Point at a month for the breakdown. To compare wells at the same age, open [Type curves](/maps/charts#type-curves) in the Wells or Leases table.
 
 <Frame>
-  <img src="/images/production-lock-and-totals.webp" width="394" alt="The Production panel offers Lock to this area and Export CSV above the area totals and producing lease count." />
+  <img src="/images/live-place-history.webp" width="415" alt="Monthly production in Midland County grouped by when wells started producing. Newer wells are at the top." />
 </Frame>
+
+Choose **All production in view** to rank leases, operators and fields. The card and panel follow your [filter](/maps/filters) as you move the map.
+
+Sign in for record names. A paid Maps plan adds individual rates, charts and CSV export.
 
 ## The totals
 
-At the top, a line says what the panel covers, like *Map view · Midland County*. Under it:
+The place name shows the rate for wells in view. The panel counts **whole leases**, including wells outside the view. That’s why the numbers can differ.
 
-- The area's production in boe/d (oil plus gas, 6 mcf to the barrel), and how much it has changed over the last 12 months, like *+4.2% vs Sep 2025*.
-- How it splits between oil, in bbl/d, and gas, in mcf/d.
-- How many producing leases and wells make it, and the latest month the RRC has reported, like *812 producing leases, counted whole · 2,904 wells · RRC through Aug 2026*.
+A lease counts if a producing well or its center is in view. With a filter, the panel counts qualifying leases. If your plan only shows the unfiltered total, that total disappears while a filter is on.
 
-A lease is in view when one of its producing wells is in view, or its center is. It counts whole: its full rate, including its wells off screen. The [place control](/maps/tour#the-place-control) at the top of the map adds up only the wells in view, so the two figures can differ.
+The panel shows the reporting month, oil and gas rates and change over 12 months. One boe counts one barrel of oil or six mcf of gas.
+
+<Frame>
+  <img src="/images/production-lock-and-totals.webp" width="394" alt="Lock to this area and Export CSV above the panel’s production totals." />
+</Frame>
 
 ## The chart
 
@@ -37,7 +35,7 @@ Choose **Per well** or **Area rate**, and **boe**, **Oil** or **Gas**.
 - **Per well** shows how the wells here perform with age. Texas reports production by lease, so each faint line is one lease's cumulative production per well, by months online. Choose **2 yr**, **5 yr**, **10 yr** or **All** for how many months online to show.
 - **Area rate** shows the whole view's daily rate over the last 12 months. With **boe** chosen, it draws oil and gas on their own lines. **Log** or **Linear** sets the scale.
 
-Point at a row below to light it on the chart: its leases' curves on **Per well**, its share of the area's rate on **Area rate**. Click the row to keep it lit: the line under the chart then names it, with **View** and **Clear**. While you filter the rows, the **Per well** chart lights the leases of every match.
+Point at a row to see its leases’ curves or its share of the area’s rate. Click to keep it selected. **View** opens the record and **Clear** releases the selection.
 
 ## The rows
 
@@ -53,13 +51,13 @@ Each row shows the name, where it is, its rate in boe/d (or *Not producing*), an
 
 ## Lock to this area
 
-To pan around without the numbers changing, click **Lock to this area** at the top of the panel. It stays pressed while the panel is locked, and the top line reads *Locked*. Click **Lock to this area** again, or **Unlock** beside *Locked*, to follow the map once more.
+Choose **Lock to this area** to keep the totals steady while you pan. Choose **Unlock** to follow the map again.
 
-To add up an area you draw instead of the whole view, use the **Select** tool. See [Select an area](/maps/selection).
+For a custom boundary, [select an area](/maps/selection).
 
 ## Export the rows as CSV
 
-**Export CSV**, at the top of the panel, downloads every row on the tab you're on, not just the rows showing, in the current filter and sort. While the panel is locked, the export covers the locked area.
+**Export CSV** downloads all matching rows on the current tab in your chosen order. Lock the area first if you want to keep its boundary as you pan.
 
 | Tab | Columns |
 |---|---|

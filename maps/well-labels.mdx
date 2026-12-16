@@ -4,11 +4,11 @@ sidebarTitle: "Well labels"
 description: "Choose the text around each well, its position and appearance."
 ---
 
-Open **Layers** and choose the style button on the **Wells** row. Under **Labels**, switch on the fields to show beside each well. For a custom layout, choose **Edit labels…**. You can also get here from **Settings → Wells → Colour, size and labels…**.
+Open **Layers → Wells** and choose **Edit labels…**. You can also start at **Settings → Appearance → Colour, size and labels**.
 
 <Steps>
   <Step title="Start with a preset">
-    Choose **Default**, **Scout ticket**, **Production** or **Minimal**, or work from your current layout.
+    Choose **Well & lease** for a bold well number, **Scout ticket** for the API or **Well production** for the well’s daily rate. **Minimal** shows just the well number.
   </Step>
   <Step title="Place the fields">
     Drag a field onto a position around the well symbol, or choose its position from the field's menu. Multiple fields can share a position, and you can reorder them there. They're **Stacked** one to a line at first; switch **Stacked** off in that position to put them on one line.
@@ -23,18 +23,16 @@ Open **Layers** and choose the style button on the **Wells** row. Under **Labels
 </Steps>
 
 <Frame>
-  <img src="/images/maps-well-labels.webp" alt="The Well labels editor with presets, fields and label positions around the symbol" />
+  <img src="/images/live-label-presets.webp" alt="The Well production preset in Edit labels, with fields around the well symbol." />
 </Frame>
 
 ## What can a label show?
 
-Fields include operator, lease, well number, API, field, well type and status; total depth and drilling dates; permit information; and lease oil, gas or boe per day.
+Choose identifiers, dates, depth, permit details or daily well production. Sign in to see production on the map.
 
-<Note>
-  **Lease production is not per-well production.** It is the lease's latest-month daily rate. Texas reports oil by lease, so every well on that lease shows the same figure. Lease boe counts the gas at 6 mcf to the barrel.
-</Note>
+**Well production** shows boe/d where available. A **~** marks an estimate split from a shared total. **avg** marks an average over a longer reporting period. Six mcf of gas counts as one boe.
 
-For horizontal wells, **Anchor labels at** puts the labels at the **Surface**, **Along lateral** or at the **Bottom hole**, and **Rotate to follow lateral** turns them with the lateral. If labels are hard to read, zoom in, use fewer fields, or reduce their size. Changing **WELL MARKS** in [Settings](/maps/settings#well-marks) adjusts symbols separately.
+For horizontal wells, **Anchor labels at** puts the labels at the **Surface**, **Along lateral** or at the **Bottom hole**, and **Rotate to follow lateral** turns them with the lateral. If labels are hard to read, zoom in, use fewer fields, or reduce their size. Use [Mark size](/maps/settings#well-marks) to resize symbols separately.
 
 Your layout is remembered for your account and project, and survives basemap changes. Printed maps have [their own label controls](/maps/printing).
 

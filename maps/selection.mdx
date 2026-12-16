@@ -1,15 +1,10 @@
 ---
 title: "Select an area"
 sidebarTitle: "Select an area"
-description: "Draw a box or a shape, or pick wells, survey tracts or owner blocks, and see everything inside it on one card: its production, operators, fields and wells, with the rows in the data tables."
+description: "Draw an area or pick wells, tracts or owner blocks. See production, open the rows or export a report."
 ---
 
-**Select** gathers everything inside an area of the map: its wells, leases, operators, fields, frac jobs and Texas P-4 transfers. They're added up on one card, the **Selected area** card, and listed in the data tables on a tab of their own.
-
-<Note>
-  - The **Select** tool is there for everyone.
-  - The card opens with a [paid plan](/get-started/plans). Without one, you'll be asked to sign in or choose a plan.
-</Note>
+Hold <kbd>Shift</kbd> and drag a box on the map. With a [paid plan](/get-started/plans), the **Selected area** card shows its production and records. Choose **Table** for the rows.
 
 ## Select an area
 
@@ -29,13 +24,10 @@ description: "Draw a box or a shape, or pick wells, survey tracts or owner block
     - **Box**: drag a box over the area. Its size rides beside the pointer, such as *1.5 × 1.4 mi · 1,344 acres*.
     - **Shape**: click to place each corner. Double-click, or click the first corner, to finish. **Undo corner** takes the last corner back.
     - **Wells**: click wells to pick them, and click one again to drop it. Click **Done** when you have them all. The selection is exactly those wells.
-    - **Survey**: click tracts of the original Texas land survey, then **Done**. If the bar says *Zoom in to see the survey grid*, zoom in until the tracts are drawn.
-
+    - **Survey**: click tracts of the original Texas land survey, then **Done**. Zoom in if the grid is missing.
     - **Owner blocks**: click contiguous owner blocks, then **Done**. Land inside a block that belongs to someone else is excluded. You can also click **Select owner’s land** in the tract box when an owner block is drawn there.
 
     **Cancel**, or <kbd>Esc</kbd>, stops without selecting. **Saved** appears beside the modes once you've [saved an area](#add-reshape-save-and-compare).
-
-    You don't need the tool for a box: hold <kbd>Shift</kbd> and drag on the map at any time.
   </Step>
   <Step title="Read the card">
     The **Selected area** card opens as soon as you finish. The map keeps the outline, and the rest of the map is dimmed.
@@ -56,9 +48,7 @@ Read the states and sources on the card. In the Permian, for example, a box can 
 
 ## The Selected area card
 
-<Frame>
-  <img src="/images/selected-area-actions.webp" width="461" alt="Selected area actions above the acreage, well count and production totals." />
-</Frame>
+To filter Maps to your outline, choose **Add filter** on the area card. The boundary stays active after you clear the selection. Pause or remove it under [Filters → Location → Map area](/maps/filters#location).
 
 At the top:
 
@@ -71,7 +61,7 @@ At the top:
 The buttons:
 
 - **Zoom to** fits the map to the area.
-- **Show on map** sets how the area is drawn. See [Show it on the map](#show-it-on-the-map).
+- **Show on map** toggles the area’s marks. Its arrow opens [display settings](#show-it-on-the-map).
 - **Narrow** narrows the selection. See [Narrow the selection](#narrow-the-selection).
 - **Table** lists the area's rows in the data tables. See [Its rows in the data tables](#its-rows-in-the-data-tables).
 - **Cross section** puts the area's wells in a [cross section](/maps/cross-section), ordered along the area's longer side. With more than 30 wells, you pick 30 of them: the section's picker opens with *Pick up to 30 of the 412 wells in the area*.
@@ -120,7 +110,7 @@ Narrowing changes everything at once: every block, the rows in the tables, and t
 
 **Producing wells**, under **Production**, sizes a ring at each producing well by its allocated daily oil, gas or boe. This starts on. These well estimates can add to less than the card’s Totals, which count each lease whole. Use the measure and label controls to choose what the map shows.
 
-**Show on map** also controls the outline and the other wells:
+Use the arrow beside **Show on map** for the outline and other wells.
 
 - **Outline**: the area's edge.
 - **Dim the rest**: the map outside the area, faded.
@@ -136,10 +126,6 @@ For picked wells, **Rings** marks each one instead of an outline, and **Only mat
 - Under **View**, **Rows** switches between the area's **Wells**, **Leases**, **Operators**, **Fields**, **Frac jobs** and **Transfers**.
 - **Map shows**: **Only its wells** (or **Only its leases**) shows just those records while you're on the tab. **Every well** (or **Every lease**) leaves the map to your own tabs and filters.
 - **Close** ends the tab. Your own tab comes back as you left it.
-
-<Frame>
-  <img src="/images/live-area-tab.webp" alt="The Selected area tab lists the area’s wells. 1 opens View, where Rows switches to leases and other record types." />
-</Frame>
 
 ## Export
 

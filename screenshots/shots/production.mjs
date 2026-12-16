@@ -25,11 +25,17 @@ export default [
         alt: 'The start drawer lets you choose which states to search, jump to a county and look up a Texas record by number after signing in.',
         run: async p => { await ready(p); await parkPointer(p); const drawer = p.locator('.mantine-Drawer-content').first(); return around(await drawer.boundingBox(), { left: 0, top: 0, right: 36, bottom: 0 }); },
         annotate: [{ at: p => p.getByText('Search looks in', { exact: true }), n: 1, side: 'right' }, { at: p => p.getByPlaceholder('Any Texas county'), n: 2, side: 'right' }] },
-    publicChrome('maps-settings', 'live-settings'),
     { name: 'live-popup', path: `/maps?${box(-102.34, 31.86, -102.20, 31.925)}`, alt: 'A well popup: 1 identifies the operator; 2 identifies the field; 3 opens the well card. This screenshot shows a signed-out visit.',
         run: async (p) => { await ready(p); const at = await onPage(p, [-102.2549057006836, 31.88892709286806]); await p.mouse.click(at.x, at.y); const pop = p.locator('.qs-wp').first(); await pop.waitFor(); await p.waitForFunction(() => !document.querySelector('.qs-wp .qs-wp-bar'), null, { timeout: 60000 }); await settle(p); return around(await pop.boundingBox(), { left: 60, right: 60, top: 40, bottom: 50 }); },
         annotate: [{ at: '.qs-wp [data-h="operator"]', n: 1, side: 'left' }, { at: '.qs-wp [data-h="field"]', n: 2, side: 'left' }, { at: H.popupViewWell, n: 3, side: 'bottom' }] },
-    { name: 'live-layers', path: `/maps?${MIDLAND}`, alt: 'Layers in the production map: 1 opens Layers; 2 filters the list by name.', run: async (p) => { await layers(p); await settle(p); return { x: 1010, y: 0, width: 430, height: 900 }; }, annotate: [{ at: H.layers, n: 1, side: 'bottom' }, { at: p => p.getByLabel('Filter layers'), n: 2, side: 'bottom' }] },
+    { name: 'live-layers', path: `/maps?${MIDLAND}`, alt: 'Use Filter layers to find a layer in the Wells section.',
+        async run(p) {
+            await layers(p);
+            await settle(p);
+            const next = await p.getByText('Geology', { exact: true }).first().boundingBox();
+            return { x: 1010, y: 0, width: 430, height: Math.floor(next.y - 6) };
+        },
+        annotate: [{ at: H.layers }, { at: p => p.getByLabel('Filter layers') }] },
     { name: 'live-reference-layers', path: `/maps?${MIDLAND}`, alt: 'Reference layers: Surface owners and Seismic coverage, below the other map layers.', run: async (p) => { await layers(p); await p.getByLabel('Surface owners', { exact: true }).scrollIntoViewIfNeeded(); await settle(p); return { x: 1010, y: 0, width: 430, height: 900 }; }, annotate: [{ at: p => p.getByLabel('Surface owners', { exact: true }), n: 1, side: 'left' }, { at: p => p.getByLabel('Seismic coverage', { exact: true }), n: 2, side: 'left' }] },
     { name: 'live-surface-owners', path: `/maps?${MIDLAND_BASIN}`, alt: 'Surface owners: 1 opens its options for owner blocks, smallest size and parcels.', run: async (p) => { await layers(p); await layer(p, 'Surface owners'); await btn(p, 'Surface owners options').click(); await mapIdle(p, 25000); await settle(p); }, annotate: [mark('Surface owners options', 1, 'bottom')] },
     { name: 'live-seismic', path: `/maps?${box(-104, 30, -99, 33)}`, alt: 'Seismic coverage on the production map, with the matching layer enabled in Layers.', run: async (p) => { await layers(p); await layer(p, 'Seismic coverage'); await mapIdle(p, 25000); await settle(p); }, annotate: [{ at: p => p.getByLabel('Seismic coverage', { exact: true }), n: 1, side: 'left' }] },
@@ -38,7 +44,21 @@ export default [
     { name: 'live-ask', path: '/ask', alt: 'Ask before sign-in: the new-chat examples and the question box; Sign in to ask begins sign-in.', run: async (p) => { await p.getByText('What do you want to know?', { exact: true }).waitFor(); await settle(p); }, annotate: [{ at: p => p.getByRole('textbox', { name: 'Your question' }), n: 1, side: 'top' }] },
     { name: 'live-phone', path: `/maps?${SAMPLE_WELL}`, device: devices['iPhone 13'], viewport: { width: 390, height: 844 }, alt: 'Maps on a phone: the map fills the screen above the search-or-ask box and Layers and Account controls.', run: async (p) => { await p.locator('canvas.mapboxgl-canvas').waitFor(); await p.waitForTimeout(12000); }, annotate: [{ at: p => p.locator('input,textarea').first(), n: 1, side: 'top' }] },
     { name: 'live-selection-tools', path: `/maps?${MIDLAND}`, alt: '1: Select offers Box, Shape, Wells, Survey and Owner blocks; choose a mode before drawing or picking.', run: async (p) => { await select(p); await settle(p); return around(await p.getByRole('group', { name: 'Select by' }).boundingBox(), { left: 25, top: 35, right: 25, bottom: 25 }); }, annotate: [{ at: p => p.getByRole('group', { name: 'Select by' }), n: 1, side: 'top' }] },
-    { name: 'live-well-card', auth: true, path: `/maps?${SAMPLE_WELL}&api=${SAMPLE_API}`, alt: 'A well record card beside the map, with its operator, field and record actions.', run: async (p) => { await ready(p); await cardReady(p); }, annotate: [{ at: p => card(p).getByRole('button', { name: 'Zoom to', exact: true }), n: 1, side: 'bottom' }] },
+    {
+        name: 'live-well-card', auth: true, path: `/maps?${SAMPLE_WELL}&api=${SAMPLE_API}`,
+        alt: 'Well card with operator, field, API number and record actions.',
+        async run(p) {
+            await ready(p);
+            const bar = p.getByRole('button', { name: 'Close the card', exact: true }).locator('..');
+            const head = bar.locator('xpath=following-sibling::*[1]');
+            await head.getByRole('button', { name: 'Zoom to', exact: true }).waitFor();
+            await settle(p);
+            const top = await bar.boundingBox();
+            const bottom = await head.boundingBox();
+            return around({ ...top, height: bottom.y + bottom.height - top.y }, { top: 0, left: 0, right: 0, bottom: 0 });
+        },
+        annotate: [{ at: p => btn(p, 'Zoom to') }],
+    },
     { name: 'live-area', auth: true, path: `/maps?${MIDLAND}`, steps: [
             { name: 'live-area-card', alt: 'The Selected area card: its narrowing, record actions and production totals beside the selected map area.', run: area, annotate: [{ at: p => card(p).getByRole('button', { name: 'Export', exact: true }), n: 1, side: 'bottom' }] },
             { name: 'live-area-export', alt: 'The selected area Export card: 1 opens the report; the rows below offer data and map files.', run: async (p) => { await card(p).getByRole('button', { name: 'Export', exact: true }).click(); await p.getByRole('dialog', { name: 'Export', exact: true }).last().waitFor(); await settle(p); }, annotate: [mark('Open report', 1, 'bottom')] },
@@ -55,7 +75,7 @@ export default [
     // Signed-in production walkthroughs; the capture runner blocks saved workspace changes.
     { name: 'live-tables', auth: true, path: `/maps?${MIDLAND}`, steps: [
             { name: 'live-data-panel', alt: 'Data tables: 1 opens more tables; 2 opens the current table’s Filters.', run: async (p) => { await ready(p); await openTables(p); await settle(p); }, annotate: [mark('More tables', 1, 'right'), { at: p => p.locator('#maps-data-panel').getByRole('button', { name: /^Filters/ }).first(), n: 2, side: 'bottom' }] },
-            { name: 'live-data-toolbar', alt: 'The table toolbar keeps Filters, Sort, View and Export together; 1 opens View settings.', run: async (p) => { await settle(p); const pane=await p.locator('#maps-data-panel').boundingBox(); return { x: Math.floor(pane.x), y: 0, width: Math.floor(1440-pane.x), height: 230 }; }, annotate: [mark('View settings', 1, 'bottom')] },
+            { name: 'live-data-toolbar', alt: 'The table toolbar has Filters, Sort, View, Charts and Export.', run: async (p) => { await settle(p); const pane=await p.locator('#maps-data-panel').boundingBox(); return { x: Math.floor(pane.x), y: 0, width: Math.floor(1440-pane.x), height: 230 }; }, annotate: [{ at: p => btn(p, 'View settings') }] },
             { name: 'live-data-scope', alt: 'Table lists at the foot of the table chooses In view or All for the list.', run: async p => {
                 const scope = p.getByRole('radiogroup', {name:'Table lists'}); await scope.waitFor(); await settle(p);
                 return around(await scope.boundingBox(), {left:190, top:105, right:275, bottom:22});

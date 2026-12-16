@@ -1,6 +1,6 @@
-// Production walkthroughs for the unified Filters card and the shared land box.
+// Production walkthroughs for Filters and search.
 // SHOTS_MODULE=mapChanges EXPECT_COMMIT=<deployed revision> npm run shots -- live-filters-tree
-import { H, MIDLAND, around, mapIdle, noOwnWells, parkPointer, ready, settledUi, widenPanel, withMap } from '../lib.mjs';
+import { H, MIDLAND, around, noOwnWells, parkPointer, ready, settledUi, widenPanel } from '../lib.mjs';
 
 const areaPath = '/maps?' + MIDLAND;
 const tree = page => page.locator('[data-filter-card]');
@@ -8,7 +8,7 @@ const values = page => page.locator('[data-filter-values]');
 
 async function openTree(page) {
     await ready(page);
-    if (!(await tree(page).isVisible())) await page.locator(H.filters).click();
+    if (!(await tree(page).isVisible())) await page.keyboard.press('ControlOrMeta+Shift+k');
     await tree(page).getByLabel('Find a filter').waitFor();
 }
 
@@ -25,138 +25,20 @@ async function fieldResults(page) {
     await search.press('Enter');
     await page.getByRole('button', { name: 'All results', exact: true }).waitFor({ timeout: 30000 });
     await parkPointer(page);
-}
-
-async function openLeaf(page, branch, key) {
-    const button = tree(page).locator('button[aria-controls="filters-root-' + branch + '"]');
-    if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click();
-    await tree(page).locator('button[data-column="' + branch + ':' + key + '"]').click();
-    await values(page).waitFor();
-}
-
-async function closeValues(page) {
-    await values(page).getByRole('button', { name: /^Close / }).click();
-}
-
-// The three frames use the same tab, filters and camera. Counts change when records change.
-async function comparisonReady(page, paused = false) {
-    await page.waitForFunction(isPaused => {
-        const card = document.querySelector('[data-filter-card]');
-        const words = card?.querySelector('p[aria-label]')?.textContent ?? '';
-        const count = card?.querySelector('[aria-live="polite"] b')?.textContent ?? '';
-        return /midland/i.test(words) && /pioneer/i.test(words)
-            && (isPaused ? /set aside/i.test(card.textContent) : /9,000/.test(words))
-            && Number(count.replace(/,/g, '')) > 0;
-    }, paused, { timeout: 120000 });
-    await stable(page, '[data-filter-card]');
-    await mapIdle(page);
-    const sameCamera = await withMap(page, map => {
-        const center = map.getCenter();
-        return Math.abs(center.lng + 102.1) < 0.00001 && Math.abs(center.lat - 31.95) < 0.00001
-            && Math.abs(map.getZoom() - 10.5) < 0.0001;
-    });
-    if (!sameCamera) throw Error('The camera moved during the filter comparison');
-    await noOwnWells(page);
-}
-
-async function setMidlandConditions(page) {
-    await openTree(page);
-    await withMap(page, map => { map.jumpTo({ center: [-102.10, 31.95], zoom: 10.5, bearing: 0, pitch: 0 }); });
-    const clear = tree(page).getByRole('button', { name: 'Clear', exact: true }).first();
-    if (await clear.isEnabled()) await clear.click();
-    await openLeaf(page, 'location', 'county');
-    await values(page).getByRole('radio', { name: 'All states' }).click();
-    await values(page).getByLabel('Search the county values').fill('Midland');
-    await values(page).getByRole('checkbox', { name: /^Midland(?:\s|$)/i }).first().click();
-    await closeValues(page);
-
-    await openLeaf(page, 'wells', 'td');
-    const bound = values(page).getByLabel('TD, at least');
-    await bound.fill('9000');
-    await bound.press('Enter');
-    await closeValues(page);
-
-    await openLeaf(page, 'operators', '@name');
-    await values(page).getByRole('searchbox').fill('Pioneer');
-    await values(page).getByRole('checkbox', { name: /^PIONEER NATURAL RES\. USA, INC\./i }).first().click();
-    await closeValues(page);
-    await tree(page).getByRole('radio', { name: 'Only matches', exact: true }).click();
-    await comparisonReady(page);
+    await page.getByText('Marking every match on the map', { exact: true }).waitFor({ state: 'hidden', timeout: 60000 });
+    await settledUi(page);
 }
 
 const mark = (at, n, side = 'right') => ({ at, n, side });
 
 export default [
     {
-        name: 'live-utah-operator', auth: true, path: '/maps?box2d=BOX(-110.21%2040.14%2C-109.75%2040.38)',
-        alt: 'The filter shows KODA GNB, LLC wells in Utah. The footer names both conditions and offers Save filter.',
-        async run(page) {
-            await openTree(page);
-            await openLeaf(page, 'location', 'state');
-            await values(page).getByRole('radio', { name: 'All states' }).click();
-            const more = values(page).getByRole('button', { name: /^Show all/ });
-            if (await more.isVisible()) await more.click();
-            await values(page).getByRole('checkbox', { name: /^Utah\b/i }).click();
-            await closeValues(page);
-            await openLeaf(page, 'operators', '@name');
-            await values(page).getByRole('searchbox').fill('KODA');
-            await values(page).getByRole('checkbox', { name: /^KODA GNB, LLC\b/i }).first().click();
-            await closeValues(page);
-            await page.waitForFunction(() => {
-                const card = document.querySelector('[data-filter-card]');
-                const words = card?.querySelector('p[aria-label]')?.textContent ?? '';
-                const count = card?.querySelector('[aria-live="polite"] b')?.textContent ?? '';
-                return /Utah/i.test(words) && /KODA/i.test(words) && Number(count.replace(/,/g, '')) > 0;
-            }, null, { timeout: 60000 });
-            await noOwnWells(page);
-            await stable(page, '[data-filter-card]');
-            const zoom = tree(page).getByRole('button', { name: 'Zoom to', exact: true });
-            if (await zoom.isVisible()) await zoom.click();
-            await tree(page).locator('button[aria-controls="filters-root-location"]').click();
-            await stable(page, '[data-filter-card]');
-            await mapIdle(page);
-            return around(await tree(page).boundingBox(), { left: 5, top: 3, right: 680, bottom: 4 });
-        },
-        annotate: [mark(p => tree(p).getByRole('button', { name: 'Save filter', exact: true }), 1, 'left')],
-    },
-    {
-        name: 'live-midland-filter-comparison', auth: true, path: areaPath, viewport: { width: 1920, height: 1100 },
-        steps: [
-            {
-                name: 'live-midland-only-matches',
-                alt: 'Only matches shows Pioneer Natural Resources wells at least 9,000 feet deep in Midland County.',
-                run: setMidlandConditions,
-                annotate: [mark(p => tree(p).getByRole('radio', { name: 'Only matches', exact: true }), 1, 'bottom')],
-            },
-            {
-                name: 'live-midland-highlight',
-                alt: 'Highlight marks the same matching wells while showing the surrounding wells at the same map scale.',
-                async run(page) {
-                    await tree(page).getByRole('radio', { name: 'Highlight', exact: true }).click();
-                    await tree(page).getByText('The rest is dimmed', { exact: true }).waitFor();
-                    await comparisonReady(page);
-                },
-                annotate: [mark(p => tree(p).getByRole('radio', { name: 'Highlight', exact: true }), 2, 'bottom')],
-            },
-            {
-                name: 'live-midland-depth-paused',
-                alt: 'With TD turned off, the map marks this operator’s wells throughout the same county, including wells below the previous cutoff in total depth.',
-                async run(page) {
-                    await tree(page).getByRole('button', { name: /^Turn TD off/ }).click();
-                    await tree(page).getByRole('button', { name: /^Turn TD back on/ }).waitFor();
-                    await comparisonReady(page, true);
-                },
-                annotate: [mark(p => tree(p).getByRole('button', { name: /^Turn TD back on/ }), 3)],
-            },
-        ],
-    },
-    {
         name: 'live-filters-tree', path: areaPath,
-        alt: 'Filters on the left rail opens one card. Map shows, Find a filter, and the Location branch appear above Wells, Leases, Operators, Fields and Saved filters.',
+        alt: 'Filters opens on the left. Use Find a filter to look up a condition or open a group such as Location.',
         async run(page) {
             await openTree(page);
             await stable(page, '[data-filter-card]');
-            return { x: 0, y: 36, width: 535, height: 862 };
+            return { x: 0, y: 0, width: 506, height: 556 };
         },
         annotate: [mark(H.filters, 1), mark(p => tree(p).getByLabel('Find a filter'), 2)],
     },
@@ -187,7 +69,7 @@ export default [
         annotate: [mark(p => p.getByRole('group', { name: 'Leases', exact: true }).getByRole('option').first(), 1)],
     },
     {
-        name: 'live-search-field-results', path: areaPath,
+        name: 'live-search-field-results', auth: true, path: areaPath,
         alt: 'After Enter, results for pioneer stay below the search field. All results opens the full Search tab.',
         async run(page) {
             await fieldResults(page);
@@ -199,15 +81,8 @@ export default [
     },
     {
         name: 'live-search-tab-scope', auth: true, path: areaPath,
-        alt: 'The Search tab lists Pioneer results in Midland County, Texas and the map area you searched. In view is selected in its Search area footer.',
+        alt: 'Search results for Pioneer, limited to the map area you searched with In view in the footer.',
         async run(page) {
-            await openTree(page);
-            await openLeaf(page, 'location', 'county');
-            await values(page).getByRole('radio', { name: 'All states' }).click();
-            await values(page).getByLabel('Search the county values').fill('Midland');
-            await values(page).getByRole('checkbox', { name: /^Midland(?:\s|$)/i }).first().click();
-            await closeValues(page);
-            await page.locator(H.filters).click();
             await fieldResults(page);
             await page.getByRole('button', { name: 'All results', exact: true }).click();
             await widenPanel(page);
@@ -217,7 +92,6 @@ export default [
             await inView.click();
             await panel.locator('[data-results-where]')
                 .filter({ hasText: /[\d,]+ results? in the map area you searched/i })
-                .filter({ hasText: /MIDLAND County, Texas/i })
                 .waitFor({ timeout: 120000 });
             await panel.getByText(/PIONEER NATURAL RES/i).first().waitFor();
             await panel.locator('[data-search-footer]').getByText(/(once|until) .*data has loaded/i).waitFor({ state: 'hidden', timeout: 180000 });
@@ -230,12 +104,12 @@ export default [
         annotate: [{ at: p => p.getByRole('radiogroup', { name: 'Search area' }) }],
     },
     {
-        name: 'live-filters-search', path: areaPath,
+        name: 'live-filters-search', auth: true, path: areaPath,
         alt: 'Filters keeps the search for pioneer and the chosen Operators result kind together under Search.',
         async run(page) {
             await fieldResults(page);
             await page.keyboard.press('Escape');
-            await page.locator(H.filters).click();
+            await page.keyboard.press('ControlOrMeta+Shift+k');
             await tree(page).getByRole('button', { name: /^Looks in/ }).click();
             await values(page).getByRole('checkbox', { name: /^Operators/ }).click();
             await values(page).getByRole('button', { name: 'Close Looks in' }).click();
@@ -245,22 +119,6 @@ export default [
         annotate: [mark(p => tree(p).getByRole('button', { name: /^Looks in/ }), 1)],
     },
     {
-        name: 'live-filters-acreage', auth: true, path: areaPath,
-        alt: 'Picking a Texas operator in Filters adds the operator to the tree and shades its acreage on the map.',
-        async run(page) {
-            await openTree(page);
-            await tree(page).getByRole('button', { name: 'Operators', exact: true }).click();
-            await tree(page).locator('[data-column="operators:@name"]').click();
-            const tick = values(page).getByRole('checkbox').first();
-            await tick.waitFor({ timeout: 90000 });
-            await tick.click();
-            await closeValues(page);
-            await stable(page, '[data-filter-card]');
-            await noOwnWells(page);
-        },
-        annotate: [mark(p => tree(p).getByRole('button', { name: /^Turn Operators off/ }), 1)],
-    },
-    {
         name: 'live-filters-map-area', path: areaPath,
         alt: 'Location’s Map area panel holds the current map view as a fixed condition. Use the map as it is now picks the area.',
         async run(page) {
@@ -268,9 +126,9 @@ export default [
             await tree(page).getByRole('button', { name: /^Map area/ }).click();
             await values(page).getByRole('button', { name: 'Use the map as it is now' }).waitFor();
             await stable(page, '[data-filter-values]');
-            return { x: 60, y: 42, width: 855, height: 382 };
+            return { x: 70, y: 70, width: 755, height: 300 };
         },
-        annotate: [mark(p => values(p).getByRole('button', { name: 'Use the map as it is now' }), 1, 'bottom')],
+        annotate: [{ at: p => values(p).getByRole('button', { name: 'Use the map as it is now' }) }],
     },
     {
         name: 'live-filters-paused', path: areaPath,
@@ -288,44 +146,24 @@ export default [
     },
     {
         name: 'live-filters-depth', auth: true, path: areaPath,
-        alt: 'Finding depth opens the Wells TD panel. Its histogram and At least and At most boxes set the range in feet.',
+        alt: 'Find a filter searches for depth. The TD range starts at 9,000 feet.',
         async run(page) {
-            await setMidlandConditions(page);
+            await openTree(page);
             await tree(page).getByLabel('Find a filter').fill('depth');
-            await tree(page).getByRole('button', { name: /^TD/ }).click();
-            await values(page).getByLabel('How TD spreads').waitFor({ timeout: 90000 });
+            await tree(page).locator('[data-column="wells:td"]').click();
+            const bound = values(page).getByLabel('TD, at least');
+            await bound.fill('9000');
+            await bound.press('Enter');
+            await values(page).getByLabel('How TD spreads').waitFor({ timeout: 60000 });
             await stable(page, '[data-filter-values]');
-            await comparisonReady(page);
-            return { x: 74, y: 66, width: 738, height: 320 };
+            const card = await tree(page).boundingBox();
+            const pane = await values(page).boundingBox();
+            const row = await bound.boundingBox();
+            const clip = around({ ...card, width: pane.x + pane.width - card.x, height: row.y + row.height - card.y },
+                { left: 6, top: 5, right: 6, bottom: 60 });
+            await noOwnWells(page, clip);
+            return clip;
         },
-        annotate: [mark(p => values(p).getByLabel('TD, at least'), 1, 'bottom')],
-    },
-    {
-        name: 'live-filters-highlight', path: areaPath,
-        alt: 'Highlight is selected with the search for pioneer and a held map area. Public search matches are purple. The signed-out footer asks the reader to sign in to filter the map by area.',
-        async run(page) {
-            await fieldResults(page);
-            await page.keyboard.press('Escape');
-            await page.locator(H.filters).click();
-            await tree(page).getByRole('button', { name: /^Map area/ }).click();
-            await values(page).getByRole('button', { name: 'Use the map as it is now' }).click();
-            await values(page).getByRole('button', { name: /^Close / }).click();
-            await tree(page).getByRole('radio', { name: 'Highlight', exact: true }).click();
-            await stable(page, '[data-filter-card]');
-        },
-        annotate: [mark(p => tree(p).getByRole('radio', { name: 'Highlight', exact: true }), 1)],
-    },
-    {
-        name: 'live-place-curves', auth: true, path: areaPath,
-        alt: 'How wells here produce shows the middle well and the band containing eight in ten wells. Well type and time on production set the comparison.',
-        async run(page) {
-            await ready(page);
-            await page.locator(H.place).click();
-            const curve = page.getByRole('region', { name: 'How wells here produce' });
-            await curve.getByText('8 in 10 wells fall in the band').waitFor({ timeout: 120000 });
-            await stable(page, '[aria-label="How wells here produce"]');
-            return around(await curve.boundingBox(), { left: 4, top: 0, right: 4, bottom: 0 });
-        },
-        annotate: [{ at: p => p.getByRole('radiogroup', { name: 'How long on production' }) }],
+        annotate: [{ at: p => values(p).getByLabel('TD, at least') }],
     },
 ];

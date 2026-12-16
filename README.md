@@ -31,21 +31,22 @@ With the preview running on port 3333, `npm run preview:check` checks five repre
 
 ## Enterprise map guides
 
-The current Enterprise guide is `maps/enterprise-layers.mdx`. Document the controls, the path from a tract to its record, and where a reader can find a filed source. Keep maps, rankings, bench diagrams, predictions, case details and customer examples from Enterprise out of public screenshots. A public price or a locked control can identify the plan by name.
+The current Enterprise guide is `maps/enterprise-layers.mdx`. Document the controls, the path from a tract to its record, and where a reader can find a filed source. Keep maps, rankings, bench diagrams, predictions, case details and customer examples from Enterprise out of public screenshots. A public price can identify the plan. Keep even locked Enterprise features and partial values behind menus out of frame.
 
-The former workspace at `/prospect` has been retired for readers. The old `/enterprise/*` help addresses redirect to their current guides in `docs.json`. The archived guides, their screenshots and the earlier Oklahoma pooling capture are excluded from publishing by `.mintignore`. Check the redirects and the direct image URLs in the local preview when changing these rules.
+The former workspace at `/prospect` has been retired for readers. The old `/enterprise/*` help addresses redirect to their current guides in `docs.json`. The archived guides and screenshots stay in the repository. By default `.mintignore` excludes everything in `images/`. After checking the whole screenshot, add its exact path as a sorted `!images/…` exception. Remove that exception with the last public link. `npm run shots:check` checks both directions. Check the redirects and the direct image URLs in the local preview when changing these rules.
 
 ## Screenshots
 
-`screenshots/shots.mjs` captures the running app with Playwright and writes WebP images at 2× resolution. Controls are opened by their accessible button names. Use production for public guides. The default run selects the production, mapChanges, publicTools, accountEntry and wellLayers modules. They cover Maps, Filters, multi-state records and account tools. Set `SHOTS_EMBED=0` to inspect captures before updating their MDX placements. Select a historical module explicitly to reproduce an older walkthrough.
+`screenshots/shots.mjs` captures the running app with Playwright and writes WebP images at 2× resolution. Controls are opened by their accessible button names. Use production for public guides. The default run selects the production, mapChanges, mapTools, publicTools, accountEntry and wellLayers modules. They cover Maps, Filters, multi-state records and account tools. Set `SHOTS_EMBED=0` to inspect captures before updating their MDX placements. Select a historical module explicitly to reproduce an older walkthrough.
 
 ```bash
 npx playwright install chromium
 npm run shots:login
-SHOTS_MODULE=production EXPECT_COMMIT=cc6818f npm run shots -- live-layers live-logs-options live-phone
-SHOTS_MODULE=mapChanges EXPECT_COMMIT=cc6818f npm run shots -- live-filters-tree
-SHOTS_MODULE=wellLayers EXPECT_COMMIT=cc6818f npm run shots -- live-spike-key live-injection-options live-import-list
-SHOTS_MODULE=publicTools EXPECT_COMMIT=cc6818f npm run shots -- live-public-operator
+SHOTS_MODULE=production EXPECT_COMMIT=15df504 npm run shots -- live-layers live-logs-options live-phone
+SHOTS_MODULE=mapChanges EXPECT_COMMIT=15df504 npm run shots -- live-filters-tree
+SHOTS_MODULE=mapTools EXPECT_COMMIT=15df504 npm run shots -- live-map-settings live-place-history live-well-menu live-table-options
+SHOTS_MODULE=wellLayers EXPECT_COMMIT=15df504 npm run shots -- live-spike-key live-injection-options live-import-list
+SHOTS_MODULE=publicTools EXPECT_COMMIT=15df504 npm run shots -- live-public-operator
 ```
 
 Sign-in allows ten minutes by default. Run `npm run shots:login -- --wait` to keep the window open until you finish signing in.

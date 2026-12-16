@@ -6,6 +6,16 @@ description: "The biggest changes to QuickScout Maps in this update, each with a
 
 ## December 2026
 
+### December 8–16
+
+- **Find a missing well.** The map, tables, search and production in view share [one filter](/maps/filters). Pause a condition with its eye. Use **Location → Map area → Your areas** to filter by a shape.
+- **See when wells came online.** Click the place name for [monthly production by start year](/maps/production-panel). Click the [mini map](/maps/tour#the-place-control) to jump to a county.
+- **Chart a table.** Click [Charts](/maps/charts) beside **View**. Choose **Type curves** to compare wells at the same age.
+- **Send a link or PDF.** Choose **Send** on a [record card](/maps/records#send-a-record) or in [Print map](/maps/printing#email-a-map).
+- **Check a location.** Right-click a well to copy its API. Compare [Texas survey calls](/maps/records#check-texas-survey-calls) or turn on [Legal description](/maps/settings#status-bar) to read the land under your pointer.
+- **Make room on the map.** [Hide the sidebar automatically](/maps/settings#appearance), pick an accent color or [label wells by production](/maps/well-labels).
+- **Use Ask with a free account.** [Buy credits](/tools/ask) and open [Files](/maps/pages) from the left side of Maps.
+
 ### December 7 · 4.1.0
 
 - **Check an injection well.** Compare water volumes and pressure with its permit, filter the Texas injection table, and follow a P-18 system to the leases sending it water. [Injection and disposal](/maps/injection-wells).
@@ -16,7 +26,6 @@ description: "The biggest changes to QuickScout Maps in this update, each with a
 - **Read a company across state lines.** Open a company card, pick its **By state** filing, or browse a public operator page. Color wells by operator or field in Layers. [Operator records](/maps/operators-fields#read-a-company-across-states) · [Well colors](/maps/layers#style-wells-by-your-data).
 - **Follow recent activity.** DUCs show time since spud. Texas well and lease cards carry inspections, violations and spills. Alerts draws its watched areas and findings while the panel is open. [DUCs](/maps/layers#drilled-but-uncompleted-wells) · [Inspection records](/maps/records#inspections-violations-and-spills) · [Alerts](/maps/alerts#your-alerts).
 - **Find and reopen records.** Pan or zoom with results still under the search box. Sort matching wells by date. Recents and the start drawer’s record lookups open with any account. [Search](/maps/search) · [Sort results](/maps/search-results#sort).
-- **Compare wells at the same age.** The place card opens on its production band. Choose the fluid, well direction and time window in its top row. [How wells here produce](/maps/ask-the-map#how-wells-here-produce).
 - **Find a pad across all eleven states.** Turn on **Well pads** to group wells drilled from one location. On a signed-in desktop map, search and filter results also appear on wells at national and local zoom levels. [Map layers](/maps/layers#wells).
 - **Choose your level of access.** Start Free without a card, or choose Personal, Team or Enterprise. Existing plans keep their terms. [Plans and access](/get-started/plans).
 
@@ -29,7 +38,6 @@ For release updates by email, sign up in the site footer or under **What’s new
 - **Find records from any page.** Use the header’s Search box or ⌘K. On Maps, Enter shows results under the box and **All results** opens the list. [Search](/maps/search).
 - **Filter by field or operator across states.** Open the shared Filters tree. The value pane tells you when a state lacks the figure you picked. [Filters](/maps/filters).
 - **Read the land under a point.** Right-click or use Surface owners for the tract box. With Enterprise in Oklahoma and New Mexico, the Pooling layer takes you from a section to its cases and filed documents. [Map layers](/maps/layers#pooling-cases).
-- **Compare wells by age.** The Texas place card shows the middle horizontal or vertical well and a production band over the first 1, 2 or 5 years. [Production in view](/maps/production-panel).
 - **Keep track of filings.** Alerts opens on the week’s findings, and a day on the chart lights its finds on the map. Watchlist groups your project’s records by kind. [Alerts](/tools/alerts) · [Watchlist](/maps/tour#watch-a-record).
 - **Select an area.** Select stays above the draw tools, including on short windows. [Select an area](/maps/selection).
 - **Work from a command line.** Run a question in plain words or SQL, inspect the records, and export the answer. [The CLI](/tools/cli).
@@ -45,13 +53,13 @@ For release updates by email, sign up in the site footer or under **What’s new
 ## Records open as cards
 
 - A well, lease, operator, field or county now opens as its card, wherever you click it: the map, a popup's **View well**, search, the tables or **Recents**. The card sits beside the tables, or on its own at the right of the map. See [Record cards](/maps/records).
-- Would you rather have records on the left, where the drawer was? Choose **Settings** → **RECORD CARDS** → **Left**.
+- Would you rather have records on the left, where the drawer was? Choose **Settings** → **Record cards** → **Left**.
 - One card shows at a time. A card you open from another card has a link back to it above its name, and <kbd>Esc</kbd> goes back too.
 - Every card is made of blocks. Add and remove them with **Blocks**, drag them into place, and switch arrangements with **Layout**. A well's card starts with its **Header**: the well as the RRC files it. See [card layouts](/maps/row-cards).
 - Every button shows its word, and cards have no **More** menu. A block has **Expand** and **Hide** at its top, and its own buttons, such as **Export CSV** and **Save PNG**, at its foot.
 - **Write synopsis**, in the **Synopsis** block at the foot of a well, lease, operator or field card, writes a few plain sentences about the record from the RRC filings. It uses credits the first time.
 - On a lease card, **Expand** the **Production** block and choose **By well** to see each well's estimated share of the lease's production.
-- On a field's or an operator's card, **Show on map** opens its map settings: draw it on the map while its card is open, and choose what's drawn.
+- On an operator or field card, **Show on map** switches its marks on or off. Use the arrow beside it to choose what to draw.
 
 ## Select an area
 
@@ -86,7 +94,7 @@ Type a name or identifier on Maps. Pick a suggestion to open its record, or pres
 
 - Turn on **Logs** in **Layers** to mark every well with a log on record. In a well popup, **More** → **Logs** opens the well's log in a **Log** tab beside the map. See [Well logs on the map](/maps/well-logs).
 - Click **Cross section** on the right of the map (or press <kbd>X</kbd>), then click wells in order. The section shows their tops, perforations, tests and cores side by side. You can flatten it on a formation, show the rock, and pick your own tops with **Pick tops**. See [Cross-sections](/maps/cross-section).
-- The **Formation tops** layer maps a formation's **Structure**, its thickness (**Isopach**) or its **Depth** from the tops in view. On a well's card, **Edit tops** (or **Add a top**) adds your own picks. **My Data** lists your picks and formations. See [Formation tops](/maps/formation-tops).
+- The **Formation tops** layer maps a formation's **Structure**, its thickness (**Isopach**) or its **Depth** from the tops in view. On a well's card, **Edit tops** (or **Add a top**) adds your own picks. **My data** lists your picks and formations. See [Formation tops](/maps/formation-tops).
 - The **Records** block on a well's card keeps tests, cores, completions, casing, shows and notes at their depths, shared with your team. Add them with **Edit** on the block, or by dragging along a well in a cross-section. See [Well records](/maps/depth-records).
 
 ## Ask draws on the map, and makes pages you can share
@@ -98,7 +106,7 @@ Type a name or identifier on Maps. Pick a suggestion to open its record, or pres
 ## My Wells
 
 - **Edit** on a well's card lets you correct its operator, status, location, depths, dates and more. Your team sees your values, and you see theirs. If you're not part of an organization, your values are yours alone. See [Your values and your team's](/maps/my-wells#your-values-and-your-teams).
-- In **My Data**, open the *My wells* row to add a well the RRC doesn't have (**Add well**), or to import wells and records: IHS / S&P Global scout tickets as a PDF, or a table (CSV, Excel, GeoJSON, KML or a zipped shapefile). Your wells show on the map, in the tables and in search. See [My Wells](/maps/my-wells).
+- In **My data**, open the *My wells* row to add a well the RRC doesn't have (**Add well**), or to import wells and records: IHS / S&P Global scout tickets as a PDF, or a table (CSV, Excel, GeoJSON, KML or a zipped shapefile). Your wells show on the map, in the tables and in search. See [My Wells](/maps/my-wells).
 
 ## Color wells by your data, and production units
 
@@ -107,15 +115,13 @@ Type a name or identifier on Maps. Pick a suggestion to open its record, or pres
 
 ## Operator and field layers, and the Production panel
 
-Use **Add filter** on an operator or field card to narrow the map. Named operators and fields can show their acreage. Open the place card’s **All production in view** to rank producing leases, fields and operators. [Operator and field acreage](/maps/operator-field-layers) · [Production in view](/maps/production-panel).
+Use **Add filter** on an operator or field card, then turn on [Active tracts](/maps/operator-field-layers) to see where its wells produce. **All production in view** on the place card [ranks leases, fields and operators](/maps/production-panel).
 
 ## The place card, map data, the status bar and the well popup
 
-- The place control sits at the top centre of the map. Its card opens on the production curve, with the lists and suggested questions below. [The place card and Ask](/maps/ask-the-map).
-- **Settings** → **SUPPORT** → **Map data…** tells you in one sentence what's stored on this device, with **Download all** and **Clear all map data**. It replaces the old switch for keeping a copy. The tables can use the server while a copy downloads. Name search starts on the server. P-4 and Frac aren't downloaded at all: the server always answers them. See [Map data on this device](/maps/offline).
-- To keep no map data on a computer at all, switch off **Keep map data on this device** under **Where answers come from** in **Map data**. The server then answers the tables, search and cards. See [Answer from the server instead](/maps/offline#answer-from-the-server-instead).
-- The status bar at the bottom left shows the scale and your pointer's coordinates. Click it to add the zoom, a scale ratio, or the county, abstract and survey under your pointer. See [Map settings](/maps/settings).
-- The well popup is new: the lease's production, the well's depths and dates, then **View well** and **Compare**. **More** holds **Logs**, **Documents**, **Land & owners** and **RRC GIS**. Under **Settings** → **WELL POPUP**, **Standard** is the default size; **Large** and **Extra large** draw the same popup bigger. See [The well popup](/maps/tour#the-well-popup).
+- Choose **Mini map** or **Trend** in [Settings → Place control](/maps/settings#place-production).
+- Check the date at the bottom of a table to see [how current the data is](/maps/offline).
+- In [Settings](/maps/settings), customize the **Status bar** or choose whether **Well popup** opens on click or hover.
 
 ## Drilling timeline, W-1 plats and printing in Safari
 
@@ -134,18 +140,18 @@ Use **Add filter** on an operator or field card to narrow the map. Named operato
 
 | Before | Now |
 |---|---|
-| Records opened in a drawer on the left | They open as cards. **Settings** → **RECORD CARDS** → **Left** puts them on the left. |
+| Records opened in a drawer on the left | They open as cards. **Settings** → **Record cards** → **Left** puts them on the left. |
 | Open full lease record, and Open in the drawer | Gone. The card is the whole record. |
 | Builder on a well | **Open in the wellbore builder**, at the foot of the well card's **Wellbore** block |
 | Claim Your Interest under a lease's name | In the [Owner Portal](/owners/overview#find-your-properties): **Add a property**, then **Add Claim** on your lease. A lease's card in Maps doesn't offer one. |
-| Production and Wells under a lease's name | The lease card's **Lease record** block → **Export** |
+| Production and Wells under a lease’s name | Choose **Production** or **Wells** at the foot of **Lease record**. |
 | The gear on a production chart | **Export CSV** and **Save PNG**, at the foot of a lease, operator, field or county card's **Production** block |
 | A card's or a block's ⋯ menu | Gone. Each button is on the card with its word: a block has **Expand** and **Hide** at its top, and its own buttons at its foot. |
 | An operator's Wells tab | **Show wells** on the operator's card |
-| The county drawer, from Open county on the place control | Click the county name on a well or lease card, or beside the API in a well popup. Choose **Zoom to** on the county card to frame it. |
+| The county drawer | Zoom out below level 9, click an empty spot and choose **View county**. |
 | Up to four cards, in tabs | One card at a time, with a link back to the card before |
 | Profile → Manage Subscription | **Account** → **Billing**, or **See plans** on a free account |
-| Keep a copy, under Settings → Keep on this device | **Settings** → **SUPPORT** → **Map data…**. To keep nothing on this device, switch off **Keep map data on this device** under **Where answers come from**. |
+| Map data and Keep a copy | Maps manages downloads automatically. [Troubleshoot missing data](/maps/offline). |
 | Search in one state or county | Choose where to look under **Search looks in**. Set a place for the map, tables and Search with **Filters** → **Location**. |
 | The search controls formerly below the field | Use **All results** to open the Search tab and **Filters** to edit its conditions. |
 | A number lookup | Choose a result to open the record. Use the state’s record lookup in the start drawer when you have a filed identifier. |

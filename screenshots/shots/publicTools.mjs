@@ -40,12 +40,12 @@ export default [
         async run(page) {
             await ready(page);
             await page.locator(H.place).click();
-            const card = page.locator('[aria-label="This view"]').filter({ has: page.getByRole('link', { name: 'Sign in' }) }).last();
+            const card = page.getByRole('dialog', { name: 'This view' });
             await card.getByRole('link', { name: 'Sign in' }).waitFor();
             await card.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
             await mapIdle(page);
             await settledUi(page, '[aria-label="This view"]');
-            return around(await card.boundingBox(), { left: 6, top: 6, right: 6, bottom: 6 });
+            return around(await card.boundingBox(), { left: 6, top: 100, right: 6, bottom: 6 });
         },
     },
     {

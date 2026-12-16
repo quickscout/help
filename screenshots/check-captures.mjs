@@ -24,17 +24,33 @@ for (const file of mdxFiles(ROOT)) {
 
 const navigation = JSON.parse(readFileSync(join(ROOT, 'docs.json'))).navigation;
 const pending = [];
+const publicImages = new Set();
+// A historical lease export menu left a bench visible behind it. Keep the whole file private.
+const restricted = /^images\/(?:enterprise-[\w-]+|live-oklahoma-pooling|lease-record-export|lease-export-wells|export-a-lease-2)\.webp$/;
 for (const group of navigation.groups.filter((g) => !g.hidden)) {
     for (const page of group.pages) {
         const guide = readFileSync(join(ROOT, `${page}.mdx`), 'utf8');
         if (page === 'maps/enterprise-layers') {
             assert.doesNotMatch(guide, /<img\b|!\[|screenshot:|<video\b|<iframe\b/i, 'Keep the public Enterprise walkthrough text-only');
         }
-        assert.doesNotMatch(guide, /\/images\/(?:enterprise-[\w-]+|live-oklahoma-pooling)\.webp/, `${page}: retired Enterprise screenshot`);
+        for (const [, image] of guide.matchAll(/\/(images\/[\w.-]+\.webp)/g)) {
+            assert.doesNotMatch(image, restricted, `${page}: retired Enterprise screenshot`);
+            assert.ok(existsSync(join(ROOT, image)), `${page}: missing ${image}`);
+            publicImages.add(image);
+        }
         const names = [...guide.matchAll(/screenshot: ([\w-]+)/g)].map((m) => m[1]);
         if (names.length) pending.push({ page, names });
     }
 }
+// Removing a link leaves a screenshot reachable by URL unless Mintlify also excludes it.
+const rules = readFileSync(join(ROOT, '.mintignore'), 'utf8').split(/\r?\n/).map(line => line.trim());
+assert.ok(rules.includes('images/*'), 'Exclude screenshots by default in .mintignore');
+assert.deepEqual(
+    rules.filter(line => line.startsWith('!images/')),
+    [...publicImages].sort().map(file => '!' + file),
+    'Keep the .mintignore exceptions in sync with the reviewed screenshots in public guides',
+);
+console.log(`${publicImages.size} screenshots approved for the public guides.`);
 console.log(`${manifest.images.length} reviewed production captures match their hashes; every linked image exists.`);
 const count = pending.reduce((sum, p) => sum + p.names.length, 0);
 console.log(`${count} screenshot placements remain pending on ${pending.length} public pages. See AUDIT.md.`);

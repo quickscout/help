@@ -4,119 +4,61 @@ sidebarTitle: "Place card & Ask"
 description: "See what the map view holds at a glance, and ask the map assistant about it. Ask can move the map, switch layers, mark wells and open records when its answer is ready."
 ---
 
-Click the place name or pin to see the records in view. **Ask** opens a conversation beside the map. Its answer can move the camera, change a layer or open a record.
-
-Sign in for the place card’s lists. Individual production figures and the production band need a paid Maps plan. Sending a question uses Ask credits. [Plans & access](/get-started/plans).
+Click **Ask** on the right to ask about the map. To see what’s producing without spending credits, click the place name at the top.
 
 <span id="the-summary" />
 
 ## The place card
 
-The place control sits at the top centre of the map. It names the county you're looking at, with its district where available, or the basin or play when you're zoomed out. Beside the name is what the wells in view produce, like *Oil 632 bbl/d · Gas 40 mcf/d*. Where applicable, it can name water or carbon dioxide separately.
+The place name opens the card. The mini map beside it lets you [jump to another county](/maps/tour#the-place-control). Choose the units and picture in [Settings → Place control](/maps/settings#place-production).
 
-Click it to open the place card. Click it again, click outside the card, press <kbd>Esc</kbd> or click the card's **✕** to close it. Opening a card on the right side of the map, such as **Layers**, closes it too.
+### How wells here produce
 
-On a narrow window the control shrinks to its 📍 pin. Tap the pin to open the same card.
+The chart groups wells by when they first produced. Point at a month to see how much each group contributes. The chart and lists follow your [filter](/maps/filters). [Read the chart](/maps/production-panel).
+
+<span id="fit-county-and-open-county" />
+<span id="zoom-to-county-and-view-county" />
+
+### Open a county
+
+Click a county name in a well popup. Or zoom out below level 9, click an empty spot and choose **View county**.
+
+### Two questions to ask
+
+Scroll below the lists. Click a suggested question to send it to Ask.
+
+### Leases in view
+
+Point at a lease to locate it. If the card covers the pin, a small map beside your pointer shows the spot. Click the lease to open its card or expand its well count to see each well’s share.
+
+The list counts whole leases, including wells outside the view. The rate beside the place name counts only wells in view. **≈** marks an estimate.
+
+### Wells in view
+
+Where nothing produces, open a well from the list. **Show more** reveals more records.
+
+### Busiest here
+
+Click a leading operator or field to open its card. **All production in view** opens the [full rankings](/maps/production-panel).
+
+### Signed out
+
+Sign in to see names. Individual rates and the production chart require a paid Maps plan.
 
 <Frame>
   <img src="/images/live-place-entry.webp" width="412" alt="The place control opens a Sign in link for the records in this view." />
 </Frame>
 
-### How wells here produce
-
-The chart at the top of the card compares cumulative production per well at the same number of months on production. Choose **Oil**, **Gas** or **BOE**, then **Horizontal** or **Vertical**, and **1 yr**, **2 yr** or **5 yr**. Read the middle well’s total at the end of its line. P50 is the middle, and the band from P10 to P90 contains the middle eight in ten.
-
-The chart follows one group through the whole window. Each record must be old enough to reach that window. In Texas, the chart divides each month’s lease volume by the reported well count. A stopped lease stays at its last total. Leases that added wells during the window are left out. Where a state reports by well, each qualifying well contributes its own production. Ten qualifying records are needed for a band. With five to nine, you see individual lines and the middle line. With fewer, the card explains why a curve is unavailable.
-
-<Frame>
-  <img src="/images/live-place-curves.webp" width="408" alt="How wells here produce shows the middle well and the band containing eight in ten wells. Well type and time on production set the comparison." />
-</Frame>
-
-<span id="fit-county-and-open-county" />
-
-<span id="zoom-to-county-and-view-county" />
-
-### Open a county
-
-Click the county name beside the API in a well’s popup to open the county card. Choose **Zoom to** on that card to frame the county. To go straight to a place, choose its state and county in the [start drawer](/maps/tour#the-start-drawer).
-
-### Two questions to ask
-
-Below the lists and **All production in view**, the card offers two questions written for this view, like *What produces around here?* or *Who is most active in Midland County?* Click one to put it to [Ask](#ask-a-question).
-
-### Leases in view
-
-**LEASES IN VIEW, COUNTED WHOLE** lists the producing leases in the view, highest rate first, in barrels of oil equivalent a day (boe/d). A lease is in view when one of its producing wells is, or its centre is. Each rate is the whole lease's, its wells off screen included; the place control counts only the wells in view. The number beside the heading is how many leases there are. When there are more than eight, **All ‹N›** opens [Production in view](/maps/production-panel) with every one of them.
-
-- Click a lease to open its [card](/maps/records). The map doesn't move.
-- Point at a lease to light it up on the map.
-- Click a lease's well count at the right of its row, like *3 wells*, to list its wells: each well's number, API and share of the lease's rate. Click a well to open its card.
-
-A rate marked ≈ is an estimate. Texas reports oil by lease, so a lease's rate is split between its wells by each well's allocated share.
-
-A lease that produced this year but has no current rate shows a dash and sorts last.
-
-### Wells in view
-
-Where nothing in view is producing, the card lists **WELLS IN VIEW** instead: permits that can still be drilled come first, then shut-in, plugged and dry holes. The heading says when anything in view last produced, like *No production since Mar 2019*.
-
-Click a well to open its card. **Show ‹N› more** adds the next wells to the list.
-
-### Busiest here
-
-**BUSIEST HERE** lists the top three operators and the top three fields in view, each with its number of wells and its rate in boe/d. Click one to open its [card](/maps/records).
-
-**All production in view** opens [Production in view](/maps/production-panel), with every operator and field in the view ranked.
-
-Neither appears where nothing in view is producing.
-
-### Signed out
-
-Choose **Sign in** on the place card to see leases and wells by name and the busiest operators and fields in view. The production band is available with a paid Maps plan.
-
-<Tip>
-  To see one rate in boe/d instead of oil and gas side by side, open **Settings** on the right side of the map and choose **boe/d** under **PLACE PRODUCTION**. **Oil & gas** goes back. See [Map settings](/maps/settings).
-</Tip>
-
 ## Ask a question
-
-On a phone, type into **Search or ask** at the foot of the map. The answer appears over the map, with its follow-up questions. For files Ask can make, use [Ask on the web](/tools/ask). The steps below use the desktop Ask column.
-
-Ask reads what's on your screen: the map view, the layers that are on, the table that's open and its filters, the record card that's open, and your compare tray. So frame the area first, then ask.
-
-You can start a question from:
-
-- **Ask**, on its own at the bottom of the controls on the right side of the map. On a short window, it moves up into the group with **Layers** and **Print**.
-- One of the two questions on the [place card](#the-place-card).
-- The search box. Type a question and click **Ask about “‹what you typed›”**, or press <kbd>⌘</kbd> <kbd>Enter</kbd> (<kbd>Ctrl</kbd> <kbd>Enter</kbd> on Windows). With nothing typed, the search panel suggests questions under **ASK ABOUT THIS VIEW**, and **Ask anything about this view…** opens the column.
-- A follow-up question under an answer.
 
 <span id="ask-the-view" />
 
-<Steps>
-  <Step title="Frame the area, then click Ask">
-    Pan and zoom until the map shows what you want to ask about. Then click **Ask** on the right side of the map. The Ask column opens beside the map, ready for your question.
+1. Frame the area. Open a record or filter the wells if needed.
+2. Click **Ask** on the right. On a phone, use **Search or ask**.
+3. Type a question such as *Which operators permitted horizontal wells here in the last 90 days?* Press <kbd>Enter</kbd> to send.
+4. Click a numbered label for its record, or ask a follow-up in the same chat.
 
-  </Step>
-  <Step title="Type your question and press Enter">
-    Ask in plain words, like *Which operators permitted horizontal wells here in the last 90 days?* Press <kbd>Enter</kbd> to send it. <kbd>Shift</kbd> <kbd>Enter</kbd> starts a new line.
-
-    You can also click one of the suggested questions above the box.
-
-  </Step>
-  <Step title="Read the answer and look at the map">
-    While Ask works, one line says what it is doing. Its map changes arrive with the completed answer: the final search's drawings, requested records and tables, and one final camera position. Earlier search steps can offer a button to show their results if you want them.
-
-  </Step>
-  <Step title="Open what it found, or ask a follow-up">
-    Click a numbered label to open its card. In a ranked set of wells, whose labels carry each well's rank and value, click the well itself, then **View well** in its popup. Under the answer, click a follow-up question, or type your own. The agent remembers everything earlier in the thread.
-
-  </Step>
-  <Step title="Take its changes off when you're done">
-    **Undo** on the answer's map line takes that answer's changes off. To take off everything the agent changed, click **Undo** on the **Ask** row at the bottom of the map, or start a **New thread**.
-
-  </Step>
-</Steps>
+Map changes appear when the answer finishes. From the map search box, send a question with <kbd>⌘</kbd> <kbd>Enter</kbd> or <kbd>Ctrl</kbd> <kbd>Enter</kbd>.
 
 ## The Ask column
 
@@ -166,7 +108,7 @@ When the agent adds a layer of its own, a legend card for it appears under the a
 
 - **On map**, a switch: lit while the layer is drawn. Click it to take the layer off the map, and again to put it back.
 - **Zoom to** moves the map to the layer.
-- **Save** keeps the layer in your [My Data](/maps/my-data) library.
+- **Save** keeps the layer in your [My data](/maps/my-data) library.
 - **Remove** takes the layer off the map and out of the list.
 
 Inside the steps, some changes have their own button: **Undo**, **Put wells back**, **Clear marks**, **Remove alert** or **Close**, and **Zoom to** for a move that waited. On a reopened thread, **Run again** does a step again.
@@ -224,11 +166,7 @@ The row is saved with your map, so it's still there after you reload the page, o
 
 ## Credits
 
-<Note>
-  Asking costs credits. The place card is free. If your credits run out, the column says so and may offer a lighter model: click it to ask again with that model.
-
-</Note>
-
+Use your plan’s credits or [buy Ask credits](/get-started/billing#ask-credits) with a free or Alerts-only account. Opening the place card uses no credits.
 
 ## Troubleshooting
 

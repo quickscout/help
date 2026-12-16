@@ -11,7 +11,7 @@
 // the marker is swapped for a <Frame> showing the image. Re-running a shot overwrites the image
 // and updates its alt text wherever it is used.
 //
-// Public captures may show a plan name or a locked control. Keep paid-only Enterprise results,
+// Public pricing can show a plan name. Keep all Enterprise features (even locked controls),
 // Owner Portal property rows, account identifiers and private upload names out of the frame.
 
 // The shots live in shots/*.mjs, one module per group of pages; the shared helpers in lib.mjs.
@@ -42,7 +42,7 @@ const only = process.argv.slice(2);
 const MODULES = join(ROOT, 'screenshots', 'shots');
 const pick = process.env.SHOTS_MODULE;
 // Historical and account-writing demonstration recipes remain available by module or shot name.
-const productionModules = new Set(['production.mjs', 'mapChanges.mjs', 'publicTools.mjs', 'accountEntry.mjs', 'wellLayers.mjs']);
+const productionModules = new Set(['production.mjs', 'mapChanges.mjs', 'publicTools.mjs', 'accountEntry.mjs', 'wellLayers.mjs', 'mapTools.mjs']);
 const SHOTS = [];
 for (const file of readdirSync(MODULES).filter((f) => f.endsWith('.mjs')).sort()) {
     if (file === 'enterprise.mjs') continue; // Archived recipes for the retired workspace.
@@ -142,7 +142,7 @@ for (const shot of todo) {
                 await drawAnnotations(page, marks, clip);
             }
             // WebP, not PNG: a map is a photograph to a compressor, and a PNG of one runs to 5 MB.
-            const png = await page.screenshot({ clip });
+            const png = await page.screenshot({ clip, timeout: 90000 });
             await clearAnnotations(page);
             // Mintlify watches images as they change. A reader should only see a complete WebP.
             const imagePath = join(ROOT, 'images', `${step.name}.webp`);

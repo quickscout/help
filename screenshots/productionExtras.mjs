@@ -1,6 +1,5 @@
 // Read-only production captures reused from the established walkthroughs.
 import cards from './shots/cards.mjs';
-import search from './shots/search.mjs';
 import subsurface from './shots/subsurface.mjs';
 import { H, MIDLAND, around, SAMPLE_OPERATOR, ready, parkPointer, settledUi, openTables, openTab, rowsSteady } from './lib.mjs';
 
@@ -19,7 +18,7 @@ function reuse(source, oldName, name, annotate) {
 export default [
     {
         name: 'live-style-wells', path: '/maps?' + MIDLAND,
-        alt: 'Wells options in Layers contains Mark size and Labels. Edit labels opens the full layout editor.',
+        alt: 'The Wells panel has the Laterals choices and Edit labels.',
         async run(page) {
             await ready(page);
             await button(page, 'Layers').click();
@@ -28,9 +27,12 @@ export default [
             await labels.waitFor();
             await settled(page);
             const panel = page.locator('[class*="flyout"]').filter({ has: labels }).first();
-            return around(await panel.boundingBox(), { left: 30, top: 18, right: 260, bottom: 25 });
+            const laterals = await panel.getByText('Laterals', { exact: true }).boundingBox();
+            const last = await panel.getByText('Well numbers', { exact: true }).boundingBox();
+            return around({ ...await panel.boundingBox(), y: laterals.y, height: last.y + last.height - laterals.y },
+                { left: 0, top: 12, right: 0, bottom: 12 });
         },
-        annotate: [{ at: p => button(p, 'Edit labels…'), n: 1, side: 'right' }],
+        annotate: [{ at: p => button(p, 'Edit labels…') }],
     },
     reuse(subsurface, 'open-a-log', 'live-open-a-log'),
     reuse(subsurface, 'maps-logs-tool-menu', 'live-log-tools'),
@@ -47,7 +49,6 @@ export default [
     reuse(cards, 'fields-table', 'live-fields-table', [{ at: p => p.getByRole('tab', { name: /^Fields/ }), n: 1, side: 'bottom' }]),
     reuse(cards, 'fields-hover', 'live-fields-hover', [{ at: p => p.getByText('PARKS (CONSOLIDATED)', { exact: true }).first(), n: 1, side: 'left' }]),
     reuse(cards, 'field-card', 'live-field-card', [{ at: p => card(p).getByRole('button', { name: 'Show leases', exact: true }), n: 1, side: 'bottom' }]),
-    reuse(search, 'data-chart', 'live-chart', [mark('Lateral × cum oil')]),
     {
         name: 'live-record', auth: true, path: `/maps?${MIDLAND}&operator_no=${SAMPLE_OPERATOR}`, steps: [
             { name: 'live-record-tab', alt: 'An operator’s Record tab: its wells, with Table lists and Map shows controls that belong to this record.', run: async p => { await record(p); await card(p).getByRole('button', { name: 'Show wells', exact: true }).click(); await rowsSteady(p); await card(p).getByRole('button', { name: /^Close/ }).first().click(); await button(p, 'Full screen').click(); await settled(p); return { x: 72, y: 0, width: 1368, height: 500 }; }, annotate: [{ at: '[aria-label="Map shows"]', n: 1, side: 'bottom' }] },
